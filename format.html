@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>mava – Formate</title>
+<link rel="icon" href="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg">
+<style>
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:400;font-display:swap;src:url(assets/urbanist-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:500;font-display:swap;src:url(assets/urbanist-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:400;font-display:swap;src:url(assets/urbanist-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:500;font-display:swap;src:url(assets/urbanist-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<style>
+body{margin:0;background:#fafbff}
+a{color:#c4321a}a:hover{color:#0b1a30}
+.lbl{font-size:14px}
+.lift{transition:transform .2s ease}.lift:hover{transform:translateY(-3px)}
+.btn-o:hover{background:#ff6b52 !important}
+a:focus-visible,button:focus-visible{outline:2px solid #ff4527;outline-offset:2px}
+.roll-a{animation:rollA .7s cubic-bezier(.2,.7,.2,1) both}.roll-b{animation:rollB .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rollA{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes rollB{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pop-a{animation:popA .8s cubic-bezier(.3,1.5,.5,1) both}.pop-b{animation:popB .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popA{from{opacity:0;transform:rotate(-10deg) scale(.8)}to{opacity:1;transform:rotate(3deg)}}@keyframes popB{from{opacity:0;transform:rotate(-10deg) scale(.8)}to{opacity:1;transform:rotate(3deg)}}
+.tile{transition:transform .3s cubic-bezier(.2,.8,.2,1)}.tile:hover{transform:translateY(-4px)}
+.fpill{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}
+.lp{transition:background .2s ease,color .2s ease}.lp:hover{background:#0b1a30 !important;color:#fafbff !important}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="assets/preact.umd.js"></script>
+<script src="assets/htm.umd.js"></script>
+<script>
+(function () {
+const { h, render, Component: PC } = window.preact;
+const html = window.htm.bind(h);
+class DCLogic extends PC {
+  constructor(props) { super(props); this.state = {}; }
+  render() { const v = this.renderVals() || {}; return __tpl(v); }
+}
+
+const __tpl = (v) => html`<div style="background: #fafbff; color: #0b1a30; font-family: 'Urbanist', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 14px">← Zur Startseite</a>
+<img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" style="height: 22px; width: auto; display: block" />
+<a href="index.html#v2-kontakt" class="btn-o" style="background: #ff4527; color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 18px; border-radius: 999px">Projekt anfragen</a>
+</header>
+
+<nav aria-label="Formate" style="max-width: 1280px; margin: 0 auto; padding: 0 40px 20px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+${(v?.pills || []).map((p) => html`<button type="button" class="fpill" onClick=${p?.pick} aria-pressed=${p?.on} style="border: 1.5px solid ${p?.border}; background: ${p?.bg}; color: ${p?.fg}">${p?.name}</button>`)}
+</nav>
+
+<section style="background: ${v?.bg}; color: ${v?.fg}; transition: background .5s ease, color .5s ease">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div class=${v?.anim} style="flex: 1.6 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span class="lbl" style="color: ${v?.sub}">${v?.counter} · ${v?.client}</span>
+<h1 style="margin: 0; font-size: clamp(44px, 5.2vw, 76px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 500">${v?.name}</h1>
+<p style="margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.3; max-width: 560px">${v?.claim}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 36px; padding-top: 10px">
+${(v?.facts || []).map((k) => html`<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: clamp(26px, 2.4vw, 34px); line-height: 1; font-weight: 500; letter-spacing: -0.02em">${k?.n}</span><span class="lbl" style="color: ${v?.sub}">${k?.l}</span></div>`)}
+</div>
+</div>
+<div style="flex: 0 1 240px; min-width: 0; display: flex; justify-content: center">
+<img class=${v?.popAnim} src=${v?.cover} alt=${v?.coverAlt} style="width: 100%; max-width: 230px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; display: block; box-shadow: 0 20px 44px rgba(11,26,48,0.3)" />
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 64px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div class=${v?.anim} style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500">${v?.lead}</p>
+<p style="margin: 0; color: #3e4c63">${v?.text}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px">
+${(v?.tags || []).map((t) => html`<span style="border: 1px solid #c9d2e0; color: #0b1a30; font-size: 13px; padding: 5px 12px; border-radius: 999px">${t}</span>`)}
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px">
+${(v?.links || []).map((l) => html`<a href=${l?.url} class="lp" style="background: #eef6ff; color: #0b1a30; text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px">${l?.label} <span style="color: #ff4527">↗</span></a>`)}
+</div>
+</div>
+<div style="flex: 1.1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px">
+${(v?.pieces || []).map((p) => html`
+<figure class="tile" style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<img src=${p?.src} alt=${p?.alt} style="width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; display: block" />
+<figcaption style="font-size: 13px; line-height: 1.35"><strong style="font-weight: 500">${p?.t}</strong><br /><span style="color: #4b5a72">${p?.c}</span></figcaption>
+</figure>
+`)}
+</div>
+</section>
+
+${v?.hasQuote ? html`
+<section style="background: #eef6ff">
+<div style="max-width: 1000px; margin: 0 auto; padding: 44px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<img src=${v?.qPhoto} alt=${v?.qAlt} style="width: 72px; height: 72px; object-fit: cover; border-radius: 999px; display: block; flex: none" />
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 500">${v?.qText}</blockquote>
+<div class="lbl"><span style="font-weight: 500">${v?.qName}</span> <span style="color: #4b5a72">· ${v?.qRole}</span></div>
+</div>
+</div>
+</section>
+` : null}
+
+<section style="background: #0b1a30; color: #fafbff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<nav aria-label="Alle Formate" style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="lbl" style="color: #aab6c8">(Alle Formate)</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+${(v?.pills || []).map((p) => html`<button type="button" class="fpill" onClick=${p?.pick} aria-pressed=${p?.on} style="border: 1.5px solid ${p?.dborder}; background: ${p?.dbg}; color: ${p?.dfg}">${p?.name}</button>`)}
+</div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<span style="font-size: 20px; font-weight: 500">Worauf wartest du?</span>
+<a href="index.html#v2-kontakt" class="btn-o lift" style="background: #ff4527; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 13px 24px; border-radius: 999px">Projekt anfragen →</a>
+</div>
+</div>
+</section>
+
+</div>`;
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const B = 'assets/';
+    const pad = (n) => String(n).padStart(2, '0');
+    const Q = {
+      pamer: { text: 'Die Zusammenarbeit mit mava ist kommunikativ ein echter Mehrwert. Sie verstehen es, meine Botschaften authentisch und wirkungsvoll zu platzieren, ohne zu polarisieren. Ihre frischen Ansätze haben meine Reichweite deutlich erhöht und bringen mich immer wieder zum Schmunzeln.', name: 'Rosmarie Pamer', role: 'Landesrätin und Landeshauptmannstellvertreterin', photo: '6ab09c545d82268306070245d8d64195.jpg' },
+      wind: { text: 'Was ich an der Zusammenarbeit besonders schätze: Sie tauchen wirklich in den Kosmos meiner Figuren ein und verstehen, wie meine Charaktere funktionieren. Das geht weit über reines Filmen hinaus. Sie bringen kreativen Input ein und feilen mit mir an Konzepten – gerade bei Kooperationen mit Werbepartnern ist das eine echte Bereicherung.', name: 'Jakob Windschnur', role: 'Comedian', photo: '14c555e12cceedb68101294109a03c56.jpg' },
+      marth: { text: 'Das Polit-Appdate, das wir gemeinsam mit mava regelmäßig veröffentlichen, begeistert viele junge Menschen – nicht zuletzt dank dem wiedererkennbaren Charakter, den mava durch hochwertige Produktionsqualität und guten Ideen mitbringt.', name: 'Thomas Marth', role: 'Youth App', photo: 'fe47a46ffd70387999ae1662c1855ff9.jpg' },
+      haller: { text: 'Max und Valentin haben tolle Arbeit geleistet – von der sorgfältigen Recherche über die durchdachte Konzeption bis hin zu den hochwertigen Aufzeichnungen. Besonders beeindruckt hat uns ihr Gespür für die Geschichte des Deutschen Ordens.', name: 'Sepp Haller', role: 'Generaldirektor Deutscher Orden', photo: 'c1d3f4b6a63ba50fe31ceb2865f72785.jpg' }
+    };
+    const F = [
+      { name: 'Trenker Talks', client: 'Luis Trenker', claim: 'Wo Südtiroler Mode auf Gespräch trifft.', bg: '#a3232b', fg: '#fafbff', sub: '#f6d3cf', cover: '6f573fd4a7cc1a5256b7a0f67b45dbf1.jpg',
+        facts: [['12', 'Folgen'], ['1 Mio.+', 'Impressionen auf Instagram'], ['25.000+', 'Likes beim stärksten Reel']],
+        lead: 'Eine Marke wird 30. Kein Jubiläumsband, keine Festrede, sondern zwölf Gespräche, die zeigen, wofür Luis Trenker wirklich steht.',
+        body: ['Luis Trenker steht seit 1995 für langlebige Mode und handgefertigte Schuhe. Unsere Antwort auf 30 Jahre Markengeschichte: ein Podcast mit den spannendsten Stimmen der Region. Keine Werbung, echte Gespräche, von Mode über Handwerk bis Lebensphilosophie.', 'Konzept, visuelle Identität, cinematischer Look, Redaktion, Produktion und Social Media: alles aus einer Hand.'],
+        tags: ['Podcast-Produktion', 'Branding', 'Content Strategy', 'Video und Editing', 'Social Media'],
+        pieces: [['6efcb4b1c65bce3328bc17b0a94886ff.jpg', 'Michi Klemera', 'CEO von Luis Trenker'], ['10836240d3b01bdcc702f20781e8859a.jpg', 'Thöni', 'Episoden-Cover'], ['a59c6fc361d2eeff02b1d9feb70dccc2.jpg', 'Hinter den Kulissen', 'bei der Aufzeichnung']],
+        watch: ['80c39372e140a5997b032deedda8460a.jpg', 'Reel auf Instagram', 'https://www.instagram.com/reel/DPMS9nrDQHG/'],
+        links: [['Auf Spotify hören', 'https://open.spotify.com/show/29aDGcE71t7jax7eIZGWSw'], ['Reel auf Instagram ansehen', 'https://www.instagram.com/reel/DPMS9nrDQHG/']],
+        punch: ['30 Jahre Marke. 12 Gespräche.', 'Eine Stimme.'], quote: null },
+      { name: 'Unverblümt', client: 'SVP · Der Edelweiß-Podcast', claim: 'Politik ohne Floskeln. Unverblümt eben.', bg: '#1b1b1b', fg: '#fafbff', sub: '#c4c4c4', cover: '041b32a6c375aa317fbb8a61ce01574a.jpg',
+        facts: [['1×', 'pro Monat'], ['3', 'Formate, eine Mission'], ['100.000+', 'Menschen erreicht']],
+        lead: 'In einer Zeit, in der politische Kommunikation oft laut und polarisierend ist, setzen wir auf Fakten und echte Gespräche.',
+        body: ['Einmal im Monat trifft Landesgeschäftsführer Martin Karl Pircher die Köpfe der Südtiroler Volkspartei. Kein Skript, dafür persönliche Einblicke und klare Positionen. Naming, Cover, Konzept und Produktion kommen von uns.', 'Dazu begleiten wir Events, haben den Wahlkampf von Katharina Zeller als erste Bürgermeisterin Merans unterstützt und bringen die Botschaften von Rosmarie Pamer zu Hunderttausenden.'],
+        tags: ['Podcast-Produktion', 'Wahlkampf-Begleitung', 'Content Creation', 'Politische Kommunikation', 'Branding', 'Event-Begleitung'],
+        pieces: [['5aa385bf3f9028b95561598303f3fc2f.jpg', 'Reel', 'aus dem Videopodcast'], ['fc4f8e3aab8f702db7a6de769ad0a6b7.jpg', 'Event-Begleitung', 'für die SVP'], ['041b32a6c375aa317fbb8a61ce01574a.jpg', 'Cover', 'Der Edelweiß-Podcast']],
+        watch: ['330ce0a34243b88a975cb41f10131e56.jpg', 'Katharina Zeller: Wahlkampf', 'https://www.youtube.com/watch?v=zdNLbGXvbTo'],
+        links: [['Auf Spotify hören', 'https://open.spotify.com/show/6BCrY5Bph3DClZphUIImzB'], ['Videopodcast auf YouTube', 'https://www.youtube.com/watch?v=kRpPvkSFPiY'], ['Rosmarie Pamer auf YouTube', 'https://www.youtube.com/watch?v=76ipevWIYzk'], ['Mehr dazu auf salto.bz', 'https://salto.bz/de/article/27082024/je-mehr-desto-besser']],
+        punch: ['Sachlich, persönlich', 'und ohne Floskeln.'], quote: 'pamer' },
+      { name: 'Windschnur', client: 'Comedian Jakob Windschnur', claim: 'Herzlich, widersprüchlich und manchmal einfach absurd.', bg: '#d9d7d2', fg: '#0b1a30', sub: '#4b5a72', cover: '95639e90f420028a41252d4e929c5e91.jpg',
+        facts: [['600K+', 'erreichte Personen pro Reel, mehrmals']],
+        lead: 'Er schlüpft immer wieder in andere Rollen und unterhält das ganze Land. Südtirols beliebtester Newcomer-Comedian.',
+        body: ['Was wir mit Windschnur machen, geht weit über reines Filmen hinaus. Wir tauchen in den Kosmos seiner Figuren ein und bringen kreativen Input, der seine Handschrift bewahrt und den Content stärker macht.', 'Wir filmen, beraten, schreiben Skripte und entwickeln seine Formate weiter, auch für Kooperationen mit Werbepartnern.'],
+        tags: ['Creative Direction', 'Scripting', 'Content Production', 'Strategie', 'Reel-Formate', 'Werbepartner-Kooperationen'],
+        pieces: [['e5d6334190e80fb75dda64a692632cbd.jpg', 'Reel', '[Titel ergänzen]'], ['', 'Reel', '[folgt]'], ['95639e90f420028a41252d4e929c5e91.jpg', 'Jakob Windschnur', 'Porträt']],
+        watch: null, links: [],
+        punch: ['Comedy trifft Strategie.', 'Content, der knallt.'], quote: 'wind' },
+      { name: 'Polit-Appdate', client: 'mit dem Jugenddienst Bozen', claim: 'Die monatliche Portion Politik auf deine Ohren.', bg: '#f28c28', fg: '#0b1a30', sub: '#3a2410', cover: 'cd181d1df4e0d54e744c78bfeeec1940.jpg',
+        facts: [['100K+', 'erreichte Personen'], ['10.000', 'Streams pro Folge bei Michl Mittendrin'], ['0 €', 'Werbebudget. Nur Inhalt.']],
+        lead: 'Südtirol, 2023. Landtagswahlen, rund 430.000 Wahlberechtigte. Junge Menschen schauen weg, weil politische Inhalte nicht einladend genug sind.',
+        body: ['Angefangen hat alles mit Michl Mittendrin, unserem Podcast zu den Landtagswahlen: sechs Folgen, im Schnitt 10.000 Streams pro Folge. Danach haben wir mit dem Jugenddienst Bozen das Polit-Appdate gebaut.', 'Audio und Instagram, schnelle Schnitte, klare Sprache. Keine Vereinfachung, sondern eine Übersetzung in Sprache und Tempo der Zielgruppe. Konzept, Identität, Redaktion und Produktion: alles mava.'],
+        tags: ['Social Media', 'Content Strategy', 'Editing', 'Politische Kommunikation'],
+        pieces: [['6ad44d93b329632d9ed3aa12609b7f72.jpg', 'Der erste Kuss', 'Folgen-Cover'], ['0fc6ddd85a3b8d79c47b0784b8b5233d.jpg', 'Interview', 'Aufzeichnung vor Ort'], ['39137ca4e2df64575afbeddd9201898d.jpg', 'Michl Mittendrin', 'wo alles begann']],
+        watch: ['da6d8ed280a6e0a348798154199ab654.jpg', 'Michl Mittendrin auf YouTube', 'https://www.youtube.com/watch?v=gLm-_adMs3U&t=57s'],
+        links: [['Jetzt hören', 'https://politappdate.mava-creativemedia.com/'], ['Auch auf salto.bz', 'https://salto.bz/de/polit-appdate'], ['Michl Mittendrin auf YouTube', 'https://www.youtube.com/watch?v=gLm-_adMs3U&t=57s']],
+        punch: ['Die Generation, die sich nicht interessiert …', 'erreicht!'], quote: 'marth' },
+      { name: 'Im Gespräch', client: 'Deutscher Orden und St. Josef', claim: '800 Jahre Geschichte. Kein Staub.', bg: '#e8e0d2', fg: '#0b1a30', sub: '#4b5a72', cover: '34be9142864c5cf0c774538714ce6af3.jpg',
+        facts: [['Film', 'Gespräche und Porträts'], ['Reels', 'für Social Media'], ['St. Josef', 'Gesundheit verständlich']],
+        lead: 'Sorgfältige Recherche, durchdachte Konzeption und hochwertige Aufzeichnungen: So erzählen wir die Geschichte des Deutschen Ordens.',
+        body: ['Wir führen Gespräche mit Hochmeister Frank Bayard, Althochmeister Arnold Wieland und Pater Stefan Walder und machen daraus Filme und Reels.', 'Für St. Josef übersetzen wir Gesundheitsthemen in kurze Formate, von der Augenheilkunde bis zu Allergien. [Details ergänzen]'],
+        tags: ['Recherche', 'Konzeption', 'Interviews', 'Film', 'Reels'],
+        pieces: [['34be9142864c5cf0c774538714ce6af3.jpg', 'Hochmeister Frank Bayard', 'Der Deutsche Orden im Gespräch'], ['c4388b9ee2386069fe19df19c6b09d70.jpg', 'Althochmeister Arnold Wieland', 'Im Gespräch'], ['7ebf1f4bcf520095bd677a7119c4446c.jpg', 'St. Josef', 'Augen lasern?'], ['219d0422bca37ee8a480f41cdcfa988f.jpg', 'St. Josef', 'Allergie: Die Fakten']],
+        watch: ['1296ac3efc8f93086a78b2afe36368c6.jpg', 'Pater Stefan Walder [Link folgt]', '#'],
+        links: [['[Link zum Film ergänzen]', '#']],
+        punch: ['800 Jahre Geschichte.', 'Kein Staub.'], quote: 'haller' }
+    ];
+    const i = st.f ?? Math.max(0, F.findIndex((x) => x.name === new URLSearchParams(location.search).get('name')));
+    const f = F[i];
+    const q = f.quote ? Q[f.quote] : null;
+    const par = (st.n ?? 0) % 2;
+    const go = (k) => this.setState({ f: k, n: (st.n ?? 0) + 1 });
+    const links = f.links.slice();
+    if (f.watch && f.watch[2] !== '#' && !links.some((l) => l[1] === f.watch[2])) links.push([f.watch[1], f.watch[2]]);
+    return {
+      pills: F.map((x, k) => ({ name: x.name, on: k === i ? 'true' : 'false', pick: () => go(k), bg: k === i ? '#0b1a30' : 'transparent', fg: k === i ? '#fafbff' : '#0b1a30', border: k === i ? '#0b1a30' : '#c9d2e0', dbg: k === i ? '#d7ebff' : 'transparent', dfg: k === i ? '#0b1a30' : '#fafbff', dborder: k === i ? '#d7ebff' : '#2a3b57' })),
+      bg: f.bg, fg: f.fg, sub: f.sub,
+      anim: par ? 'roll-b' : 'roll-a',
+      popAnim: par ? 'pop-b' : 'pop-a',
+      counter: pad(i + 1) + ' / ' + pad(F.length),
+      client: f.client, name: f.name, claim: f.claim,
+      facts: f.facts.map((x) => ({ n: x[0], l: x[1] })),
+      cover: B + f.cover, coverAlt: 'Cover von ' + f.name,
+      lead: f.lead, text: f.body[0], tags: f.tags,
+      pieces: f.pieces.filter((p) => p[0]).slice(0, 4).map((p) => ({ src: B + p[0], alt: p[1] + ', ' + p[2], t: p[1], c: p[2] })),
+      links: links.map((l) => ({ label: l[0], url: l[1] })),
+      hasQuote: !!q,
+      qPhoto: q ? B + q.photo : '', qAlt: q ? 'Porträt von ' + q.name : '', qText: q ? '„' + q.text + '“' : '', qName: q ? q.name : '', qRole: q ? q.role : '',
+    };
+  }
+}
+render(h(Component, {}), document.getElementById('app'));
+})();
+</script>
+</body>
+</html>
