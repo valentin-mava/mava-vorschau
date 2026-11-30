@@ -371,7 +371,7 @@ ${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=$
 <p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 380px">Ein kleines Studio in Sinich bei Meran. Wir entwickeln Formate, nehmen sie auf und schneiden sie fertig, für Marken, Institutionen und Menschen mit etwas zu sagen.</p>
 </div>
 <div style="flex: 2.4 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div class="lbl" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>(Partner)</span><span>${v?.wallLabel}</span></div>
+<div class="lbl" style="display: flex; justify-content: flex-end"><span>${v?.wallLabel}</span></div>
 <p class="sr">${v?.partnerNames}</p>
 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
 ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} onMouseLeave=${t?.leave}><div class="fin" style="animation-delay: ${t?.delay}"><img src=${t?.src} alt="" style="height: ${t?.h}px; width: auto; max-width: 78%; display: block" /></div></div>`)}
