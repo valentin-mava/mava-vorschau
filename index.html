@@ -38,8 +38,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes zoomA{from{transform:scale(1.08)}to{transform:none}}@keyframes zoomB{from{transform:scale(1.08)}to{transform:none}}
 .roll-a{animation:rollA .7s cubic-bezier(.2,.7,.2,1) both}.roll-b{animation:rollB .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rollA{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes rollB{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.drop-a{animation:dropA .8s cubic-bezier(.3,1.4,.5,1) both}.drop-b{animation:dropB .8s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes dropA{from{opacity:0;transform:translateY(-70px) scale(.9)}to{opacity:1;transform:none}}@keyframes dropB{from{opacity:0;transform:translateY(-70px) scale(.9)}to{opacity:1;transform:none}}
+.gin-a .gimg{animation:irisA .9s cubic-bezier(.65,0,.35,1) both}.gin-b .gimg{animation:irisB .9s cubic-bezier(.65,0,.35,1) both}
+@keyframes irisA{from{clip-path:circle(0% at 50% 50%);transform:scale(1.3) rotate(-10deg)}to{clip-path:circle(50% at 50% 50%);transform:none}}@keyframes irisB{from{clip-path:circle(0% at 50% 50%);transform:scale(1.3) rotate(-10deg)}to{clip-path:circle(50% at 50% 50%);transform:none}}
+.gin-a .gring{animation:ringA 1.1s ease-out .55s both}.gin-b .gring{animation:ringB 1.1s ease-out .55s both}
+@keyframes ringA{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.45)}}@keyframes ringB{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.45)}}
+.gin-a figcaption{animation:capA .6s cubic-bezier(.2,.7,.2,1) .5s both}.gin-b figcaption{animation:capB .6s cubic-bezier(.2,.7,.2,1) .5s both}
+@keyframes capA{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes capB{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .eq{display:flex;gap:4px;align-items:flex-end;height:24px}
 .eq span{display:block;width:5px;border-radius:3px;background:currentColor;height:6px;animation:eq .9s ease-in-out infinite alternate}
 @keyframes eq{to{height:24px}}
@@ -186,12 +190,13 @@ ${v?.reelClosed ? html`<button type="button" onClick=${v?.openReel} aria-label="
 <figcaption style="font-size: 15px; font-weight: 500; color: #d7ebff">Sarah</figcaption>
 </figure>
 <figure style="margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #d7ebff">
-<img src="assets/ab2f11c7760920ae9b91efcd0bd4baad.jpg" alt="Max Zischg" style="width: 168px; height: 168px; border-radius: 999px; object-fit: cover; display: block; border: 4px solid #2a3b57" />
+<img src="assets/d82c9d0c25a35d6d23b935b3e91aea19.jpg" alt="Max Zischg" style="width: 168px; height: 168px; border-radius: 999px; object-fit: cover; display: block; border: 4px solid #2a3b57" />
 <div class="eq" aria-hidden="true"><span style="animation-delay: .3s"></span><span></span><span style="animation-delay: .6s"></span><span style="animation-delay: .15s"></span></div>
 <figcaption style="font-size: 15px; font-weight: 500; color: #d7ebff">Max</figcaption>
 </figure>
 <figure class=${v?.bzAnim} aria-live="off" style="margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #ff3e9a">
-<img src=${v?.bzGuestImg} alt=${v?.bzGuestAlt} style="width: 168px; height: 168px; border-radius: 999px; object-fit: cover; display: block; border: 4px solid #ff3e9a" />
+<img class="gimg" src=${v?.bzGuestImg} alt=${v?.bzGuestAlt} style="width: 168px; height: 168px; border-radius: 999px; object-fit: cover; display: block; border: 4px solid #ff3e9a" />
+<span class="gring" aria-hidden="true" style="position: absolute; top: 0; left: 50%; width: 168px; height: 168px; margin-left: -84px; border-radius: 999px; border: 3px solid #ff3e9a; box-sizing: border-box; pointer-events: none"></span>
 <div class="eq" aria-hidden="true"><span style="animation-delay: .1s"></span><span style="animation-delay: .5s"></span><span style="animation-delay: .25s"></span><span style="animation-delay: .4s"></span></div>
 <figcaption style="font-size: 15px; font-weight: 500; color: #ff3e9a; text-align: center">${v?.bzGuestName}<br /><span style="font-weight: 400; font-size: 13px; color: #aab6c8">kimmp no dazu</span></figcaption>
 </figure>
@@ -542,7 +547,7 @@ class Component extends DCLogic {
       clock,
       tcText: (() => { const t = 3 * 3600 + 60 + 46 + (st.tc ?? 0); return pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(t % 60); })(),
       frames: Array.from({ length: 24 }, (_, i) => pad(i)),
-      bzAnim: tick % 2 ? 'drop-b' : 'drop-a',
+      bzAnim: tick % 2 ? 'gin-b' : 'gin-a',
       bzGuestImg: B + bg[1],
       bzGuestName: bg[0],
       bzGuestAlt: bg[0] + ', zu Gast bei Bernardi & Zischg',
