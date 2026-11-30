@@ -276,7 +276,7 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 72px; align-items: flex-start">
 <div class=${v?.svcNumAnim} aria-hidden="true" style="flex: 0 0 180px; font-size: 260px; line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; color: #ff4527">${v?.svcNum}</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 ${(v?.services || []).map((s) => html`<button type="button" class="svcw" onMouseEnter=${s?.pick} onFocus=${s?.pick} onClick=${s?.pick} aria-pressed=${s?.on} style="font-size: clamp(56px, 7.4vw, 112px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 500; color: ${s?.color}">${s?.word}<span aria-hidden="true" class="svc-arrow" style="opacity: ${s?.arrow}">→</span></button>`)}
 </div>
 <div style="flex: 0 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
