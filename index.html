@@ -135,11 +135,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes fillA{from{width:0}to{width:100%}}@keyframes fillB{from{width:0}to{width:100%}}
 .ftile{height:140px;background:#ffffff;border-radius:16px;perspective:700px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
 .ftile:hover{transform:translateY(-6px) rotateX(10deg) rotateY(-6deg);box-shadow:0 18px 40px rgba(11,26,48,.12)}
-.pmarq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.pmtrack{display:flex;align-items:center;gap:72px;width:max-content;animation:pmarq 55s linear infinite}
-.pmtrack img{filter:grayscale(1);opacity:.5;transition:filter .3s ease,opacity .3s ease}
-.pmarq:hover .pmtrack{animation-play-state:paused}.pmtrack img:hover{filter:none;opacity:1}
-@keyframes pmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .fin{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%}
 .ftile img{filter:grayscale(1);opacity:.6;transition:filter .3s ease,opacity .3s ease}
 .fi .fin{animation:flipI .75s cubic-bezier(.3,1.5,.5,1) both}
@@ -381,19 +376,15 @@ ${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=$
 </div>
 </section>
 
-<section id="v2-partner" style="padding: 128px 0 112px; overflow: hidden">
+<section id="v2-partner" style="padding: 128px 0; overflow: hidden">
 <div style="max-width: 1440px; margin: 0 auto; padding: 0 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
 <h2 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Unsere Partner</h2>
-<span class="lbl" style="color: #4b5a72">${v?.wallLabel}</span>
 </div>
 <p class="sr">${v?.partnerNames}</p>
 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
 ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} onMouseLeave=${t?.leave}><div class="fin" style="animation-delay: ${t?.delay}"><img src=${t?.src} alt="" style="height: ${t?.h}px; width: auto; max-width: 78%; display: block" /></div></div>`)}
 </div>
-</div>
-<div aria-hidden="true" class="pmarq" style="margin-top: 56px; border-top: 1px solid #dde3ee; border-bottom: 1px solid #dde3ee; padding: 26px 0">
-<div class="pmtrack">${(v?.marquee || []).map((m) => html`<img src=${m?.src} alt="" style="height: ${m?.h}px; width: auto; display: block; flex: none" />`)}</div>
 </div>
 </section>
 
@@ -691,8 +682,6 @@ class Component extends DCLogic {
           leave: () => this.setState({ wallHover: false, tHover: null })
         };
       }),
-      wallLabel: logoData.length + ' Partner',
-      marquee: logoData.concat(logoData).map((l) => ({ src: B + l[1], h: Math.round(l[2] * 0.62) })),
       partnerNames: 'Unsere Partner: ' + logoData.map((l) => l[0]).join(', ') + '.',
       topics: Object.keys(hints).map((t) => ({ label: t, on: topic === t ? 'true' : 'false', pick: setTopic(t), bg: topic === t ? '#d7ebff' : 'transparent', fg: topic === t ? '#0b1a30' : '#fafbff', border: topic === t ? '#d7ebff' : '#2a3b57' })),
       topicHint: hints[topic]
