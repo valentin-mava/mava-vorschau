@@ -64,6 +64,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .arrow-btn{width:48px;height:48px;border-radius:999px;border:1.5px solid #0b1a30;background:transparent;color:#0b1a30;font:inherit;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .arrow-btn:hover{background:#0b1a30;color:#fafbff}
 .fmcard,.fmcard:hover{color:#0b1a30;text-decoration:none}
+.fmscroll{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:48px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.fmscroll::-webkit-scrollbar{display:none}
+.fmscroll.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.fmrow{display:flex;gap:24px;padding:0 48px;width:max-content}
+.fmrow .fmcard{scroll-snap-align:start}
+.fmbar{position:relative;height:3px;margin:44px 48px 0;background:#dde3ee;border-radius:3px;overflow:hidden}
+.fmthumb{position:absolute;left:0;top:0;height:100%;width:44%;background:#0b1a30;border-radius:3px}
 .fmbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;border:1.5px solid #0b1a30;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:500;color:#0b1a30;transition:background .25s ease,color .25s ease}
 .fmarr{display:inline-block;transition:transform .25s ease}
 .fmcard:hover .fmbtn,.fmcard:focus-visible .fmbtn{background:#0b1a30;color:#fafbff}.fmcard:hover .fmarr{transform:translateX(4px)}
@@ -249,13 +256,14 @@ ${v?.reelClosed ? html`<button type="button" onClick=${v?.openReel} aria-label="
 <button type="button" class="arrow-btn" onClick=${v?.fmNext} aria-label="Nächstes Format">→</button>
 </div>
 </div>
-<div style="max-width: 1440px; margin: 0 auto; padding: 0 0 0 48px; box-sizing: border-box; overflow: hidden">
-<div class="track" style="transform: ${v?.fmTransform}">
+<div style="max-width: 1440px; margin: 0 auto">
+<div class="fmscroll" onScroll=${v?.fmScroll} onMouseDown=${v?.fmDown} onMouseMove=${v?.fmMove} onMouseUp=${v?.fmUp} onMouseLeave=${v?.fmUp}>
+<div class="fmrow">
 ${(v?.formats || []).map((f) => html`
-<a href="format.html?name=${f?.name}" class="fmcard" onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} aria-label="${f?.name}: Format ansehen" style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px; color: #0b1a30; text-decoration: none">
+<a href="format.html?name=${f?.name}" class="fmcard" onClick=${f?.click} onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} aria-label="${f?.name}: Format ansehen" style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px; color: #0b1a30; text-decoration: none">
 <div style="position: relative; height: 420px; border-radius: 24px; overflow: hidden; background: ${f?.bg}">
 ${(f?.pieces || []).map((p) => html`
-${p?.isImg ? html`<img class="pc" src=${p?.src} alt=${p?.alt} style="width: ${p?.w}px; height: ${p?.h}px; transform: ${p?.t}; z-index: ${p?.z}" />` : null}
+${p?.isImg ? html`<img class="pc" src=${p?.src} alt=${p?.alt} draggable="false" style="width: ${p?.w}px; height: ${p?.h}px; transform: ${p?.t}; z-index: ${p?.z}" />` : null}
 ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; transform: ${p?.t}; z-index: ${p?.z}; box-sizing: border-box; border: 1.5px dashed #6b6b66; box-shadow: none; background: #e9e8e4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #3c3c38; text-align: center">Reel<br />folgt</div>` : null}
 `)}
 <span style="position: absolute; left: 18px; top: 18px; z-index: 10; background: #fafbff; color: #0b1a30; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px">${f?.count}</span>
@@ -269,6 +277,8 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 </a>
 `)}
 </div>
+</div>
+<div class="fmbar" aria-hidden="true"><span class="fmthumb"></span></div>
 </div>
 </section>
 
@@ -497,10 +507,9 @@ class Component extends DCLogic {
         return { isImg: kind !== 'ph', isPh: kind === 'ph', src: id ? B + id : '', alt: 'Content Piece aus ' + f.name, w: sq ? 210 : 170, h: sq ? 210 : 302, z: i + 1, t: 'translate(-50%, -50%) translate(' + dx + 'px, ' + dy + 'px) rotate(' + r + 'deg)' };
       });
       const real = f.pieces.filter((p) => p[1] !== 'ph').length;
-      return { name: f.name, client: f.client, line: f.line, fact: f.fact, bg: f.bg, pieces, count: real + ' Content Pieces', enter: () => this.setState({ fmHover: fi }), leave: () => this.setState({ fmHover: null }) };
+      return { name: f.name, client: f.client, line: f.line, fact: f.fact, bg: f.bg, pieces, count: real + ' Content Pieces', click: (e) => { if (this._fmMoved) e.preventDefault(); }, enter: () => this.setState({ fmHover: fi }), leave: () => this.setState({ fmHover: null }) };
     });
     const fm = st.fm ?? 0;
-    const fmMax = fmData.length - 2;
 
     const svcData = [
       { word: 'PODCAST', label: '(Podcast)', line: 'Vom Konzept bis zur letzten Folge.', items: ['Konzept und Redaktion', 'Aufnahme im Studio oder vor Ort', 'Schnitt, Sound und Jingles', 'Veröffentlichung auf allen Plattformen'], cta: 'Podcast anfragen →', img: '068b22dca1075ca80964f82ec635c7f0.jpg', alt: 'Eine Hand richtet ein Podcast-Mikrofon am Schwenkarm aus', topic: 'Podcast produzieren', loop: '5f7698eb972a18505b61ee8672f1d8d6.png' },
@@ -585,10 +594,42 @@ class Component extends DCLogic {
       bzGuestName: bg[0],
       bzGuestAlt: bg[0] + ', zu Gast bei Bernardi & Zischg',
       formats,
-      fmTransform: 'translateX(-' + (fm * 624) + 'px)',
+      fmScroll: (e) => {
+        const el = e.currentTarget;
+        const max = el.scrollWidth - el.clientWidth;
+        const ratio = el.clientWidth / el.scrollWidth;
+        const th = el.parentNode && el.parentNode.querySelector('.fmthumb');
+        if (th) { th.style.width = (ratio * 100) + '%'; th.style.transform = 'translateX(' + (max > 0 ? (el.scrollLeft / max) * (1 / ratio - 1) * 100 : 0) + '%)'; }
+        const i = el.scrollLeft >= max - 4 ? fmData.length - 1 : Math.min(fmData.length - 1, Math.round(el.scrollLeft / 624));
+        if (i !== ((this.state || {}).fm ?? 0)) this.setState({ fm: i });
+      },
+      fmDown: (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        const el = e.currentTarget;
+        this._fd = { x: e.clientX, sl: el.scrollLeft, moved: false, el };
+        this._fmMoved = false;
+      },
+      fmMove: (e) => {
+        const d = this._fd;
+        if (!d) return;
+        const dx = e.clientX - d.x;
+        if (!d.moved && Math.abs(dx) > 6) { d.moved = true; d.el.classList.add('drag'); }
+        if (d.moved) d.el.scrollLeft = d.sl - dx;
+      },
+      fmUp: () => {
+        const d = this._fd;
+        if (!d) return;
+        this._fd = null;
+        if (!d.moved) return;
+        this._fmMoved = true;
+        d.el.classList.remove('drag');
+        d.el.scrollTo({ left: Math.round(d.el.scrollLeft / 624) * 624, behavior: 'smooth' });
+        setTimeout(() => { this._fmMoved = false; }, 0);
+      },
       fmCounter: pad(fm + 1) + ' / ' + pad(fmData.length),
-      fmPrev: () => this.setState({ fm: Math.max(0, fm - 1) }),
-      fmNext: () => this.setState({ fm: Math.min(fmMax, fm + 1) }),
+      fmPrev: (e) => { const el = e.currentTarget.closest('section').querySelector('.fmscroll'); if (el) el.scrollBy({ left: -624, behavior: 'smooth' }); },
+      fmNext: (e) => { const el = e.currentTarget.closest('section').querySelector('.fmscroll'); if (el) el.scrollBy({ left: 624, behavior: 'smooth' }); },
       services: svcData.map((s, i) => ({ word: s.word, on: i === si ? 'true' : 'false', color: i === si ? '#0b1a30' : '#6a7f9c', arrow: i === si ? '1' : '0', pick: () => { if (i !== si) this.setState({ svc: i, svcN: sp + 1 }); } })),
       svcNum: String(si + 1),
       svcAnim: sp ? 'roll-b' : 'roll-a',
