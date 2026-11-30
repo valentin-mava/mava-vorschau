@@ -51,6 +51,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .track{display:flex;gap:24px;transition:transform .7s cubic-bezier(.65,0,.35,1)}
 .arrow-btn{width:48px;height:48px;border-radius:999px;border:1.5px solid #0b1a30;background:transparent;color:#0b1a30;font:inherit;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .arrow-btn:hover{background:#0b1a30;color:#fafbff}
+.fmcard,.fmcard:hover{color:#0b1a30;text-decoration:none}
+.fmbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;border:1.5px solid #0b1a30;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:500;color:#0b1a30;transition:background .25s ease,color .25s ease}
+.fmarr{display:inline-block;transition:transform .25s ease}
+.fmcard:hover .fmbtn,.fmcard:focus-visible .fmbtn{background:#0b1a30;color:#fafbff}.fmcard:hover .fmarr{transform:translateX(4px)}
 .svcw{display:block;background:none;border:none;padding:0;font:inherit;text-align:left;cursor:pointer;transition:color .35s ease}
 .floaty{animation:floaty 7s ease-in-out infinite alternate}
 @keyframes floaty{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-14px) rotate(3deg)}}
@@ -227,7 +231,7 @@ ${v?.reelClosed ? html`<button type="button" onClick=${v?.openReel} aria-label="
 <div style="max-width: 1440px; margin: 0 auto; padding: 0 0 0 48px; box-sizing: border-box; overflow: hidden">
 <div class="track" style="transform: ${v?.fmTransform}">
 ${(v?.formats || []).map((f) => html`
-<article onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px">
+<a href="format.html?name=${f?.name}" class="fmcard" onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} aria-label="${f?.name}: Format ansehen" style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px; color: #0b1a30; text-decoration: none">
 <div style="position: relative; height: 420px; border-radius: 24px; overflow: hidden; background: ${f?.bg}">
 ${(f?.pieces || []).map((p) => html`
 ${p?.isImg ? html`<img class="pc" src=${p?.src} alt=${p?.alt} style="width: ${p?.w}px; height: ${p?.h}px; transform: ${p?.t}; z-index: ${p?.z}" />` : null}
@@ -240,8 +244,8 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 <span style="background: #d7ebff; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 999px">${f?.fact}</span>
 </div>
 <p style="margin: 0; font-size: 20px; line-height: 1.35">${f?.line}</p>
-<a href="format.html?name=${f?.name}" class="lift" style="align-self: flex-start; color: #0b1a30; font-weight: 500; text-decoration: none; border-bottom: 2px solid #ff4527; padding-bottom: 2px">Format ansehen →</a>
-</article>
+<span class="fmbtn">Format ansehen <span class="fmarr" aria-hidden="true">→</span></span>
+</a>
 `)}
 </div>
 </div>
@@ -308,16 +312,10 @@ ${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #a9c6e6; 
 <div style="max-width: 1280px; margin: 0 auto; padding: 128px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 12px"><span class="lbl" style="color: #aab6c8">(Gäste)</span><h2 style="margin: 0; font-size: clamp(32px, 3vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Wer schon bei mava war</h2></div>
-<div style="display: flex; align-items: center; gap: 16px; font-size: 14px; color: #aab6c8">
-<span style="font-variant-numeric: tabular-nums">${v?.gCounter}</span>
-<button type="button" onClick=${v?.togglePause} aria-label=${v?.pauseLabel} style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #2a3b57; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
-${v?.running ? html`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="#fafbff"></path></svg>` : null}
-${v?.paused ? html`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#ff4527"></path></svg>` : null}
-</button>
-</div>
+
 </div>
 <p class="sr">${v?.guestNames}</p>
-<div aria-hidden="true" style="min-height: clamp(150px, 15vw, 210px); display: flex; flex-direction: column; justify-content: flex-end">
+<div aria-hidden="true" onMouseEnter=${v?.pauseOn} onMouseLeave=${v?.pauseOff} style="min-height: clamp(150px, 15vw, 210px); display: flex; flex-direction: column; justify-content: flex-end">
 <div class=${v?.gAnim} style="display: flex; flex-direction: column; gap: 18px">
 <div style="font-size: clamp(44px, 6.4vw, 96px); line-height: 1; letter-spacing: -0.035em; font-weight: 500">${v?.gName}</div>
 <div style="font-size: clamp(18px, 1.6vw, 22px); color: #ff4527">${v?.gFormat}</div>
@@ -595,6 +593,8 @@ class Component extends DCLogic {
       paused,
       pauseLabel: paused ? 'Namen wieder wechseln lassen' : 'Namen anhalten',
       togglePause: () => this.setState({ paused: !paused }),
+      pauseOn: () => this.setState({ paused: true }),
+      pauseOff: () => this.setState({ paused: false }),
       guestNames: 'Bei mava zu Gast waren unter anderem: ' + guestList.map((g) => g[0] + ' (' + g[1] + ')').join(', ') + '.',
       refAnim: rp ? 'roll-b' : 'roll-a',
       refClip: rp ? 'clip-b' : 'clip-a',
