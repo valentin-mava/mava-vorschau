@@ -180,15 +180,16 @@ const __tpl = (v) => html`<div style="position: relative; overflow: hidden; back
 ${v?.introOn ? html`<div class="intro" aria-hidden="true"><div class="lockrow"><img class="ic" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="height: 96px; width: auto; display: block" /><img class="wm" src="assets/ef303fa4db3039e46866c36e74037803.svg" alt="" style="height: 71px; width: auto; display: block" /></div></div>` : null}
 
 
-<header style="max-width: 1440px; margin: 0 auto; padding: 24px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="min-height: 100vh; min-height: min(100svh, 1600px); display: flex; flex-direction: column">
+<header style="width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" style="height: 28px; width: auto; display: block" />
 <span class="lbl">Sinich, Meran · ${v?.clock}</span>
 <a href="#v2-kontakt" class="btn-o" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 22px; border-radius: 999px">Projekt anfragen</a>
 </header>
 
-<section style="max-width: 1440px; margin: 0 auto; padding: 56px 48px 0; box-sizing: border-box">
-<h1 class="heroh" aria-label="Erzählen, was zählt." style="margin: 8px 0 0; font-size: clamp(40px, calc((100vw - 96px) / 8.1), 166px); line-height: 1; letter-spacing: -0.045em"><span aria-hidden="true"><span class="hw"><i style="animation-delay: 2.30s">E</i><i style="animation-delay: 2.33s">r</i><i style="animation-delay: 2.37s">z</i><i style="animation-delay: 2.41s">ä</i><i style="animation-delay: 2.44s">h</i><i style="animation-delay: 2.48s">l</i><i style="animation-delay: 2.51s">e</i><i style="animation-delay: 2.55s">n</i><i style="animation-delay: 2.58s">,</i></span> <span class="hw"><i style="animation-delay: 2.56s">w</i><i style="animation-delay: 2.60s">a</i><i style="animation-delay: 2.63s">s</i></span> <span class="slamw"><b style="animation-delay: 2.74s">z</b><b style="animation-delay: 2.80s">ä</b><b style="animation-delay: 2.86s">h</b><b style="animation-delay: 2.92s">l</b><b style="animation-delay: 2.98s">t</b></span><span class="hdot"><b>.</b><span class="hring"></span><span class="hring r2"></span></span></span></h1>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 40px 0 48px">
+<section style="flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 48px 56px; box-sizing: border-box; display: flex; flex-direction: column">
+<h1 class="heroh" aria-label="Erzählen, was zählt." style="margin: auto 0; font-size: clamp(40px, calc((100vw - 96px) / 8.1), 166px); line-height: 1; letter-spacing: -0.045em"><span aria-hidden="true"><span class="hw"><i style="animation-delay: 2.30s">E</i><i style="animation-delay: 2.33s">r</i><i style="animation-delay: 2.37s">z</i><i style="animation-delay: 2.41s">ä</i><i style="animation-delay: 2.44s">h</i><i style="animation-delay: 2.48s">l</i><i style="animation-delay: 2.51s">e</i><i style="animation-delay: 2.55s">n</i><i style="animation-delay: 2.58s">,</i></span> <span class="hw"><i style="animation-delay: 2.56s">w</i><i style="animation-delay: 2.60s">a</i><i style="animation-delay: 2.63s">s</i></span> <span class="slamw"><b style="animation-delay: 2.74s">z</b><b style="animation-delay: 2.80s">ä</b><b style="animation-delay: 2.86s">h</b><b style="animation-delay: 2.92s">l</b><b style="animation-delay: 2.98s">t</b></span><span class="hdot"><b>.</b><span class="hring"></span><span class="hring r2"></span></span></span></h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 0">
 <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #4b5a72; max-width: 620px">Schluss mit Buzzword-Bingo und Algorithmus-Akrobatik! Wir haben ein Auge für inspirierende Geschichten, die Scrollern eine Reaktion abverlangen und sie von ihrer Lieblingsbeschäftigung abhalten. Wie man eine Kamera bedient, wissen wir auch.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#v2-kontakt" class="btn-o lift" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 16px 28px; border-radius: 999px">Projekt anfragen →</a>
@@ -196,8 +197,33 @@ ${v?.introOn ? html`<div class="intro" aria-hidden="true"><div class="lockrow"><
 </div>
 </div>
 </section>
+</div>
 
-<div style="max-width: 1440px; margin: 0 auto; padding: 0 48px; box-sizing: border-box">
+<section style="background: #0b1a30; color: #fafbff; position: relative; overflow: hidden">
+<p class="sr">Weniger Blabla, mehr mava. Weniger So-la-la, mehr mava. Weniger Jajaja, mehr mava.</p>
+<div aria-hidden="true" class="flash-stage" style="position: relative; height: 620px">
+<span class="fbg" style="animation-delay: 1.5s"></span><span class="fbg" style="animation-delay: 3.5s"></span><span class="fbg" style="animation-delay: 5.5s"></span>
+<span class="fw" style="animation-delay: 0.0s; color: #fafbff">weniger</span>
+<span class="fw" style="animation-delay: 0.5s; color: #fafbff">blabla,</span>
+<span class="fw" style="animation-delay: 1.0s; color: #fafbff">mehr</span>
+<span class="fw" style="animation-delay: 1.5s"><span class="flock"><img class="fico" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="animation-delay: 1.5s" /><img src="assets/15d70d9f0a29aee2b5d0df4f99536005.svg" alt="" class="fwm" /></span></span>
+<span class="fw" style="animation-delay: 2.0s; color: #fafbff">weniger</span>
+<span class="fw" style="animation-delay: 2.5s; color: #fafbff">so lala,</span>
+<span class="fw" style="animation-delay: 3.0s; color: #fafbff">mehr</span>
+<span class="fw" style="animation-delay: 3.5s"><span class="flock"><img class="fico" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="animation-delay: 3.5s" /><img src="assets/15d70d9f0a29aee2b5d0df4f99536005.svg" alt="" class="fwm" /></span></span>
+<span class="fw" style="animation-delay: 4.0s; color: #fafbff">weniger</span>
+<span class="fw" style="animation-delay: 4.5s; color: #fafbff">jajaja,</span>
+<span class="fw" style="animation-delay: 5.0s; color: #fafbff">mehr</span>
+<span class="fw" style="animation-delay: 5.5s"><span class="flock"><img class="fico" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="animation-delay: 5.5s" /><img src="assets/15d70d9f0a29aee2b5d0df4f99536005.svg" alt="" class="fwm" /></span></span>
+</div>
+<div aria-hidden="true" class="flash-static" style="max-width: 1440px; margin: 0 auto; padding: 128px 48px; box-sizing: border-box; flex-direction: column; gap: 8px; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500">
+<span>weniger blabla, <span style="color: #ff3e9a">mehr mava.</span></span>
+<span>weniger so lala, <span style="color: #ff3e9a">mehr mava.</span></span>
+<span>weniger jajaja, <span style="color: #ff3e9a">mehr mava.</span></span>
+</div>
+</section>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 128px 48px 0; box-sizing: border-box">
 <div style="position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 2400 / 1266; background: #0b1a30">
 ${v?.reelClosed ? html`<video class="heroimg" src="assets/570e0fb9cf498f8986686d7713396654.mp4" poster="assets/a076edb08072289c6c79631e40eb7061.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel von mava, ohne Ton" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>` : null}
 ${v?.reelOpen ? html`<video src="assets/570e0fb9cf498f8986686d7713396654.mp4" poster="assets/a076edb08072289c6c79631e40eb7061.jpg" autoplay controls playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b1a30; display: block"></video><button type="button" onClick=${v?.closeReel} aria-label="Showreel schließen" style="position: absolute; top: 18px; right: 18px; z-index: 3; font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 999px; border: none; background: #fafbff; color: #0b1a30; cursor: pointer">✕ Schließen</button>` : null}
@@ -287,30 +313,6 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 </div>
 </section>
 
-<section style="background: #0b1a30; color: #fafbff; position: relative; overflow: hidden">
-<p class="sr">Weniger Blabla, mehr mava. Weniger So-la-la, mehr mava. Weniger Jajaja, mehr mava.</p>
-<div aria-hidden="true" class="flash-stage" style="position: relative; height: 620px">
-<span class="fbg" style="animation-delay: 1.5s"></span><span class="fbg" style="animation-delay: 3.5s"></span><span class="fbg" style="animation-delay: 5.5s"></span>
-<span class="fw" style="animation-delay: 0.0s; color: #fafbff">weniger</span>
-<span class="fw" style="animation-delay: 0.5s; color: #fafbff">blabla,</span>
-<span class="fw" style="animation-delay: 1.0s; color: #fafbff">mehr</span>
-<span class="fw" style="animation-delay: 1.5s"><span class="flock"><img class="fico" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="animation-delay: 1.5s" /><img src="assets/15d70d9f0a29aee2b5d0df4f99536005.svg" alt="" class="fwm" /></span></span>
-<span class="fw" style="animation-delay: 2.0s; color: #fafbff">weniger</span>
-<span class="fw" style="animation-delay: 2.5s; color: #fafbff">so lala,</span>
-<span class="fw" style="animation-delay: 3.0s; color: #fafbff">mehr</span>
-<span class="fw" style="animation-delay: 3.5s"><span class="flock"><img class="fico" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="animation-delay: 3.5s" /><img src="assets/15d70d9f0a29aee2b5d0df4f99536005.svg" alt="" class="fwm" /></span></span>
-<span class="fw" style="animation-delay: 4.0s; color: #fafbff">weniger</span>
-<span class="fw" style="animation-delay: 4.5s; color: #fafbff">jajaja,</span>
-<span class="fw" style="animation-delay: 5.0s; color: #fafbff">mehr</span>
-<span class="fw" style="animation-delay: 5.5s"><span class="flock"><img class="fico" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="animation-delay: 5.5s" /><img src="assets/15d70d9f0a29aee2b5d0df4f99536005.svg" alt="" class="fwm" /></span></span>
-</div>
-<div aria-hidden="true" class="flash-static" style="max-width: 1440px; margin: 0 auto; padding: 128px 48px; box-sizing: border-box; flex-direction: column; gap: 8px; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500">
-<span>weniger blabla, <span style="color: #ff3e9a">mehr mava.</span></span>
-<span>weniger so lala, <span style="color: #ff3e9a">mehr mava.</span></span>
-<span>weniger jajaja, <span style="color: #ff3e9a">mehr mava.</span></span>
-</div>
-</section>
-
 <section id="v2-leistungen" style="background: #d7ebff; position: relative; overflow: hidden">
 <img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; left: -120px; bottom: -150px; width: 620px; height: auto; opacity: 0.07; pointer-events: none" />
 <div style="position: relative; max-width: 1440px; margin: 0 auto; padding: 128px 48px; box-sizing: border-box">
@@ -392,7 +394,6 @@ ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} 
 </div>
 </div>
 </section>
-
 
 
 <section id="v2-ueber" style="background: #0b1a30; color: #fafbff">
