@@ -20,8 +20,8 @@ html{scroll-behavior:smooth}body{margin:0;background:#fafbff}
 a{color:#c4321a}a:hover{color:#0b1a30}
 .lbl{font-size:14px;color:#4b5a72}
 .lift{transition:transform .2s ease}.lift:hover{transform:translateY(-2px)}
-.btn-o:hover{background:#ff6b52 !important}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ff4527;outline-offset:2px}
+.btn-o:hover{background:#ff66b0 !important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ff3e9a;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .intro{position:absolute;left:0;right:0;top:0;height:100vh;height:min(100svh,1600px);background:#0b1a30;z-index:40;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .lockrow{display:flex;align-items:center;gap:31px}
@@ -34,16 +34,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .hw>i,.slamw>b,.hdot>b{display:inline-block;font-style:normal;font-weight:inherit}
 .ia .hw>i{animation:upA .8s cubic-bezier(.16,1,.3,1) both}.ib .hw>i{animation:upB .8s cubic-bezier(.16,1,.3,1) both}
 @keyframes upA{from{transform:translateY(115%) rotate(6deg)}to{transform:none}}@keyframes upB{from{transform:translateY(115%) rotate(6deg)}to{transform:none}}
-.slamw{position:relative;display:inline-block;color:#ff4527;white-space:nowrap}
+.slamw{position:relative;display:inline-block;color:#ff3e9a;white-space:nowrap}
 .ia .slamw b{animation:slamA .6s cubic-bezier(.2,1.5,.35,1) both}.ib .slamw b{animation:slamB .6s cubic-bezier(.2,1.5,.35,1) both}
 @keyframes slamA{0%{opacity:0;transform:translateY(-.4em) scale(2.8) rotate(-8deg);filter:blur(12px)}55%{opacity:1;transform:translateY(.02em) scale(.88) rotate(0);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @keyframes slamB{0%{opacity:0;transform:translateY(-.4em) scale(2.8) rotate(-8deg);filter:blur(12px)}55%{opacity:1;transform:translateY(.02em) scale(.88) rotate(0);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
-.hdot{position:relative;display:inline-block;color:#ff4527}
+.hdot{position:relative;display:inline-block;color:#ff3e9a}
 .hdot>b{transform-origin:50% 92%}
 .ia .hdot>b{animation:dropA .62s 3.2s both}.ib .hdot>b{animation:dropB .62s 3.2s both}
 @keyframes dropA{0%{opacity:0;transform:translateY(-2.6em) scale(.8,1.25);animation-timing-function:cubic-bezier(.6,0,1,.6)}10%{opacity:1}45%{transform:translateY(0) scale(1.5,.55);animation-timing-function:cubic-bezier(0,.6,.4,1)}65%{transform:translateY(-.2em) scale(.9,1.12);animation-timing-function:cubic-bezier(.6,0,1,.6)}80%{transform:translateY(0) scale(1.12,.9)}100%{opacity:1;transform:none}}
 @keyframes dropB{0%{opacity:0;transform:translateY(-2.6em) scale(.8,1.25);animation-timing-function:cubic-bezier(.6,0,1,.6)}10%{opacity:1}45%{transform:translateY(0) scale(1.5,.55);animation-timing-function:cubic-bezier(0,.6,.4,1)}65%{transform:translateY(-.2em) scale(.9,1.12);animation-timing-function:cubic-bezier(.6,0,1,.6)}80%{transform:translateY(0) scale(1.12,.9)}100%{opacity:1;transform:none}}
-.hring{position:absolute;left:50%;bottom:.205em;width:.2em;height:.2em;margin:0 0 -.1em -.1em;border-radius:999px;border:.04em solid #ff4527;box-sizing:border-box;opacity:0;pointer-events:none}
+.hring{position:absolute;left:50%;bottom:.205em;width:.2em;height:.2em;margin:0 0 -.1em -.1em;border-radius:999px;border:.04em solid #ff3e9a;box-sizing:border-box;opacity:0;pointer-events:none}
 .hring.r2{border-width:.016em}
 .ia .hring{animation:ringA .85s cubic-bezier(.1,.75,.3,1) 3.48s forwards}.ib .hring{animation:ringB .85s cubic-bezier(.1,.75,.3,1) 3.48s forwards}
 .ia .hring.r2{animation-name:ringA2;animation-delay:3.56s;animation-duration:1.15s}.ib .hring.r2{animation-name:ringB2;animation-delay:3.56s;animation-duration:1.15s}
@@ -106,19 +106,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes liteA{from{opacity:.75}to{opacity:0}}@keyframes liteB{from{opacity:.75}to{opacity:0}}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,1%)}}
 .leak,.leak2{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen}
-.leak{background:radial-gradient(closest-side,rgba(255,69,39,.4),rgba(255,69,39,0));width:70%;height:70%;animation:leak 14s ease-in-out infinite alternate}
+.leak{background:radial-gradient(closest-side,rgba(255,62,154,.4),rgba(255,62,154,0));width:70%;height:70%;animation:leak 14s ease-in-out infinite alternate}
 .leak2{background:radial-gradient(closest-side,rgba(255,62,154,.4),rgba(255,62,154,0));width:60%;height:60%;left:auto;top:auto;right:-20%;bottom:-20%;animation:leak2 11s ease-in-out infinite alternate}
 @keyframes leak{0%{transform:translate(-10%,-10%);opacity:.25}50%{opacity:.85}100%{transform:translate(55%,35%);opacity:.35}}
 @keyframes leak2{0%{transform:translate(10%,10%);opacity:.2}60%{opacity:.7}100%{transform:translate(-45%,-30%);opacity:.3}}
 .corner{position:absolute;width:28px;height:28px;border-style:solid;border-color:#fafbff;opacity:.85}
-.rec{width:10px;height:10px;border-radius:999px;background:#ff4527;animation:rec 1s steps(1) infinite}
+.rec{width:10px;height:10px;border-radius:999px;background:#ff3e9a;animation:rec 1s steps(1) infinite}
 @keyframes rec{50%{opacity:0}}
 .ff{display:inline-block;height:1.25em;line-height:1.25em;overflow:hidden;vertical-align:bottom}
 .ff-col{display:flex;flex-direction:column;animation:ff 1s steps(24) infinite}
 .ff-col span{height:1.25em;line-height:1.25em}
 @keyframes ff{to{transform:translateY(-30em)}}
 .fw{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:clamp(72px,12vw,184px);line-height:1;font-weight:500;letter-spacing:-0.045em;opacity:0;z-index:2;animation:flash 6s linear infinite}
-.fbg{position:absolute;inset:0;background:#ff4527;opacity:0;z-index:1;animation:flashbg 6s linear infinite;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fbg{position:absolute;inset:0;background:#ff3e9a;opacity:0;z-index:1;animation:flashbg 6s linear infinite;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .flock{display:inline-flex;align-items:center;gap:clamp(20px,2.6vw,40px);vertical-align:middle}
 .fico{height:clamp(110px,13.5vw,196px);width:auto;display:block;animation:fico 6s linear infinite}
 .fwm{height:clamp(60px,7.6vw,112px);width:auto;display:block}
@@ -131,7 +131,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes cur{from{transform:translate(0,0)}to{transform:translate(-18px,8px)}}
 .flash-static{display:none}
 @media (prefers-reduced-motion: reduce){.flash-stage{display:none}.flash-static{display:flex}}
-.svc-arrow{display:inline-block;margin-left:.18em;font-size:.55em;vertical-align:.2em;color:#ff4527;transition:opacity .3s ease,transform .3s ease}
+.svc-arrow{display:inline-block;margin-left:.18em;font-size:.55em;vertical-align:.2em;color:#ff3e9a;transition:opacity .3s ease,transform .3s ease}
 .clip-a{animation:clipA .8s cubic-bezier(.65,0,.35,1) both}.clip-b{animation:clipB .8s cubic-bezier(.65,0,.35,1) both}
 @keyframes clipA{from{clip-path:inset(100% 0 0 0);transform:scale(1.12)}to{clip-path:inset(0 0 0 0);transform:none}}@keyframes clipB{from{clip-path:inset(100% 0 0 0);transform:scale(1.12)}to{clip-path:inset(0 0 0 0);transform:none}}
 .num-a{animation:numA .6s cubic-bezier(.3,1.5,.5,1) both}.num-b{animation:numB .6s cubic-bezier(.3,1.5,.5,1) both}
@@ -155,7 +155,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .ftile.on img{filter:none;opacity:1;animation:none}
 @keyframes flipI{from{transform:rotateX(-100deg);opacity:0}to{transform:none;opacity:1}}@keyframes flipA{from{transform:rotateX(-100deg);opacity:0}to{transform:none;opacity:1}}@keyframes flipB{from{transform:rotateX(-100deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes popA{0%,55%{filter:none;opacity:1}100%{filter:grayscale(1);opacity:.6}}@keyframes popB{0%,55%{filter:none;opacity:1}100%{filter:grayscale(1);opacity:.6}}
-@keyframes edgeA{from{box-shadow:inset 0 0 0 2px #ff4527}to{box-shadow:inset 0 0 0 2px rgba(255,69,39,0)}}@keyframes edgeB{from{box-shadow:inset 0 0 0 2px #ff4527}to{box-shadow:inset 0 0 0 2px rgba(255,69,39,0)}}
+@keyframes edgeA{from{box-shadow:inset 0 0 0 2px #ff3e9a}to{box-shadow:inset 0 0 0 2px rgba(255,62,154,0)}}@keyframes edgeB{from{box-shadow:inset 0 0 0 2px #ff3e9a}to{box-shadow:inset 0 0 0 2px rgba(255,62,154,0)}}
 .pillnav a{color:#fafbff;text-decoration:none;font-size:15px;padding:10px 14px;border-radius:999px}
 .pillnav a:hover{background:#162843;color:#fafbff}
 @media (prefers-reduced-motion: reduce){.intro{display:none}*{animation:none !important;transition:none !important}}
@@ -183,7 +183,7 @@ ${v?.introOn ? html`<div class="intro" aria-hidden="true"><div class="lockrow"><
 <header style="max-width: 1440px; margin: 0 auto; padding: 24px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" style="height: 28px; width: auto; display: block" />
 <span class="lbl">Sinich, Meran · ${v?.clock}</span>
-<a href="#v2-kontakt" class="btn-o" style="background: #ff4527; color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 22px; border-radius: 999px">Projekt anfragen</a>
+<a href="#v2-kontakt" class="btn-o" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 22px; border-radius: 999px">Projekt anfragen</a>
 </header>
 
 <section style="max-width: 1440px; margin: 0 auto; padding: 56px 48px 0; box-sizing: border-box">
@@ -191,7 +191,7 @@ ${v?.introOn ? html`<div class="intro" aria-hidden="true"><div class="lockrow"><
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 40px 0 48px">
 <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #4b5a72; max-width: 620px">Schluss mit Buzzword-Bingo und Algorithmus-Akrobatik! Wir haben ein Auge für inspirierende Geschichten, die Scrollern eine Reaktion abverlangen und sie von ihrer Lieblingsbeschäftigung abhalten. Wie man eine Kamera bedient, wissen wir auch.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#v2-kontakt" class="btn-o lift" style="background: #ff4527; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 16px 28px; border-radius: 999px">Projekt anfragen →</a>
+<a href="#v2-kontakt" class="btn-o lift" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 16px 28px; border-radius: 999px">Projekt anfragen →</a>
 <a href="#v2-formate" class="lift" style="border: 1.5px solid #0b1a30; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 14.5px 26px; border-radius: 999px">Formate ansehen</a>
 </div>
 </div>
@@ -201,11 +201,11 @@ ${v?.introOn ? html`<div class="intro" aria-hidden="true"><div class="lockrow"><
 <div style="position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 2400 / 1266; background: #0b1a30">
 ${v?.reelClosed ? html`<video class="heroimg" src="assets/570e0fb9cf498f8986686d7713396654.mp4" poster="assets/a076edb08072289c6c79631e40eb7061.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel von mava, ohne Ton" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>` : null}
 ${v?.reelOpen ? html`<video src="assets/570e0fb9cf498f8986686d7713396654.mp4" poster="assets/a076edb08072289c6c79631e40eb7061.jpg" autoplay controls playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b1a30; display: block"></video><button type="button" onClick=${v?.closeReel} aria-label="Showreel schließen" style="position: absolute; top: 18px; right: 18px; z-index: 3; font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 999px; border: none; background: #fafbff; color: #0b1a30; cursor: pointer">✕ Schließen</button>` : null}
-${v?.reelClosed ? html`<button type="button" onClick=${v?.openReel} aria-label="Showreel mit Ton abspielen" style="position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 999px; border: none; background: #fafbff; color: #0b1a30; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer"><span style="width: 40px; height: 40px; border-radius: 999px; background: #ff4527; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0b1a30"></path></svg></span>Showreel · 0:26</button>
+${v?.reelClosed ? html`<button type="button" onClick=${v?.openReel} aria-label="Showreel mit Ton abspielen" style="position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 999px; border: none; background: #fafbff; color: #0b1a30; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer"><span style="width: 40px; height: 40px; border-radius: 999px; background: #ff3e9a; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0b1a30"></path></svg></span>Showreel · 0:26</button>
 <nav class="pillnav" aria-label="Hauptmenü" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 18px; border-radius: 999px; background: #0b1a30">
 <img src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="height: 18px; width: auto; margin-right: 10px; display: block" />
 <a href="#v2-formate">Formate</a><a href="#v2-leistungen">Leistungen</a><a href="#v2-team">Über uns</a>
-<a href="#v2-kontakt" style="background: #ff4527; color: #0b1a30; font-weight: 500">Kontakt</a>
+<a href="#v2-kontakt" style="background: #ff3e9a; color: #0b1a30; font-weight: 500">Kontakt</a>
 </nav>` : null}
 </div>
 </div>
@@ -310,9 +310,9 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 <span class="fw" style="animation-delay: 5.5s"><span class="flock"><img class="fico" src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" style="animation-delay: 5.5s" /><img src="assets/15d70d9f0a29aee2b5d0df4f99536005.svg" alt="" class="fwm" /></span></span>
 </div>
 <div aria-hidden="true" class="flash-static" style="max-width: 1440px; margin: 0 auto; padding: 128px 48px; box-sizing: border-box; flex-direction: column; gap: 8px; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500">
-<span>weniger blabla, <span style="color: #ff4527">mehr mava.</span></span>
-<span>weniger so lala, <span style="color: #ff4527">mehr mava.</span></span>
-<span>weniger jajaja, <span style="color: #ff4527">mehr mava.</span></span>
+<span>weniger blabla, <span style="color: #ff3e9a">mehr mava.</span></span>
+<span>weniger so lala, <span style="color: #ff3e9a">mehr mava.</span></span>
+<span>weniger jajaja, <span style="color: #ff3e9a">mehr mava.</span></span>
 </div>
 </section>
 
@@ -324,7 +324,7 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 <a href="#v2-kontakt" style="color: #0b1a30; font-weight: 500">Projekt anfragen →</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 72px; align-items: flex-start">
-<div class=${v?.svcNumAnim} aria-hidden="true" style="flex: 0 0 180px; font-size: 260px; line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; color: #ff4527">${v?.svcNum}</div>
+<div class=${v?.svcNumAnim} aria-hidden="true" style="flex: 0 0 180px; font-size: 260px; line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; color: #ff3e9a">${v?.svcNum}</div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 ${(v?.services || []).map((s) => html`<button type="button" class="svcw" onMouseEnter=${s?.pick} onFocus=${s?.pick} onClick=${s?.pick} aria-pressed=${s?.on} style="font-size: clamp(56px, 7.4vw, 112px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 500; color: ${s?.color}">${s?.word}<span aria-hidden="true" class="svc-arrow" style="opacity: ${s?.arrow}">→</span></button>`)}
 </div>
@@ -336,7 +336,7 @@ ${(v?.services || []).map((s) => html`<button type="button" class="svcw" onMouse
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: #3e5170; font-size: 16px">
 ${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #a9c6e6; padding-top: 8px">${i}</li>`)}
 </ul>
-<a href="#v2-kontakt" onClick=${v?.svcCtaPick} class="btn-o lift" style="align-self: flex-start; background: #ff4527; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 14px 24px; border-radius: 999px; margin-top: 6px">${v?.svcCta}</a>
+<a href="#v2-kontakt" onClick=${v?.svcCtaPick} class="btn-o lift" style="align-self: flex-start; background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 14px 24px; border-radius: 999px; margin-top: 6px">${v?.svcCta}</a>
 </div>
 </div>
 </div>
@@ -353,7 +353,7 @@ ${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #a9c6e6; 
 <div aria-hidden="true" onMouseEnter=${v?.pauseOn} onMouseLeave=${v?.pauseOff} style="min-height: clamp(150px, 15vw, 210px); display: flex; flex-direction: column; justify-content: flex-end">
 <div class=${v?.gAnim} style="display: flex; flex-direction: column; gap: 18px">
 <div style="font-size: clamp(44px, 6.4vw, 96px); line-height: 1; letter-spacing: -0.035em; font-weight: 500">${v?.gName}</div>
-<div style="font-size: clamp(18px, 1.6vw, 22px); color: #ff4527">${v?.gFormat}</div>
+<div style="font-size: clamp(18px, 1.6vw, 22px); color: #ff3e9a">${v?.gFormat}</div>
 </div>
 </div>
 </div>
@@ -367,13 +367,13 @@ ${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #a9c6e6; 
 ${v?.refHasPhoto ? html`<img src=${v?.refPhoto} alt=${v?.refAlt} style="width: 100%; height: 100%; object-fit: cover; display: block" />` : null}
 ${v?.refNoPhoto ? html`<div style="width: 100%; height: 100%; background: #d7ebff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><span style="font-size: 72px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">${v?.refInitials}</span><span class="lbl">Foto folgt</span></div>` : null}
 </div>
-<span class=${v?.refPop} aria-hidden="true" style="position: absolute; right: -22px; top: -40px; font-size: 140px; line-height: 1; font-weight: 500; color: #ff4527">“</span>
+<span class=${v?.refPop} aria-hidden="true" style="position: absolute; right: -22px; top: -40px; font-size: 140px; line-height: 1; font-weight: 500; color: #ff3e9a">“</span>
 </div>
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div class="lbl" style="display: flex; justify-content: space-between; gap: 12px"><span>(Stimmen)</span><span style="font-variant-numeric: tabular-nums">${v?.refCounter}</span></div>
 <blockquote class=${v?.refAnim} style="margin: 0; min-height: 8.4em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">${v?.refText}</blockquote>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div class=${v?.refAnim} style="border-left: 2px solid #ff4527; padding-left: 12px"><div style="font-size: 16px; font-weight: 500">${v?.refName}</div><div class="lbl">${v?.refRole}</div></div>
+<div class=${v?.refAnim} style="border-left: 2px solid #ff3e9a; padding-left: 12px"><div style="font-size: 16px; font-weight: 500">${v?.refName}</div><div class="lbl">${v?.refRole}</div></div>
 <div style="display: flex; gap: 8px">
 <button type="button" class="arrow-btn" onClick=${v?.refPrev} aria-label="Vorherige Stimme" style="width: 44px; height: 44px">←</button>
 <button type="button" class="arrow-btn" onClick=${v?.refNext} aria-label="Nächste Stimme" style="width: 44px; height: 44px">→</button>
@@ -409,7 +409,7 @@ ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} 
 </div>
 </div>
 <div style="flex: 1.1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500">Zwei Brüder, eine Mission:<br /><span style="color: #ff4527">erzählen, was zählt.</span></h2>
+<h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500">Zwei Brüder, eine Mission:<br /><span style="color: #ff3e9a">erzählen, was zählt.</span></h2>
 <p style="margin: 8px 0 0; font-size: 22px; line-height: 1.4; font-weight: 500">2027. Die meisten Agenturen denken entweder kreativ oder strategisch. Selten beides. Oft gar nicht.</p>
 <p style="margin: 0; color: #c3ccda; max-width: 600px">mava sind zwei Brüder aus Meran, die beides zusammenbringen. Max kommt aus der Musik und der Creative Direction, Valentin aus Business und Growth Management.</p>
 </div>
@@ -435,7 +435,7 @@ ${(v?.topics || []).map((t) => html`<button type="button" onClick=${t?.pick} ari
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #aab6c8">E-Mail<input type="email" placeholder="sarah@firma.it" style="font: inherit; font-size: 16px; padding: 14px 16px; border-radius: 8px; border: 1px solid #2a3b57; background: #162843; color: #fafbff" /></label>
 </div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #aab6c8">Nachricht<textarea rows="4" placeholder=${v?.topicHint} style="font: inherit; font-size: 16px; padding: 14px 16px; border-radius: 8px; border: 1px solid #2a3b57; background: #162843; color: #fafbff; resize: vertical"></textarea></label>
-<button type="button" class="btn-o lift" style="align-self: flex-start; font: inherit; font-weight: 500; background: #ff4527; color: #0b1a30; border: none; padding: 16px 28px; border-radius: 999px; cursor: pointer">Anfrage senden →</button>
+<button type="button" class="btn-o lift" style="align-self: flex-start; font: inherit; font-weight: 500; background: #ff3e9a; color: #0b1a30; border: none; padding: 16px 28px; border-radius: 999px; cursor: pointer">Anfrage senden →</button>
 </form>
 </div>
 </div>

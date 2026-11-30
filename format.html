@@ -20,8 +20,8 @@ body{margin:0;background:#fafbff}
 a{color:#c4321a}a:hover{color:#0b1a30}
 .lbl{font-size:14px}
 .lift{transition:transform .2s ease}.lift:hover{transform:translateY(-3px)}
-.btn-o:hover{background:#ff6b52 !important}
-a:focus-visible,button:focus-visible{outline:2px solid #ff4527;outline-offset:2px}
+.btn-o:hover{background:#ff66b0 !important}
+a:focus-visible,button:focus-visible{outline:2px solid #ff3e9a;outline-offset:2px}
 .roll-a{animation:rollA .7s cubic-bezier(.2,.7,.2,1) both}.roll-b{animation:rollB .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rollA{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes rollB{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .pop-a{animation:popA .8s cubic-bezier(.3,1.5,.5,1) both}.pop-b{animation:popB .8s cubic-bezier(.3,1.5,.5,1) both}
@@ -29,13 +29,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #ff4527;outline-offset:2p
 .tile{transition:transform .3s cubic-bezier(.2,.8,.2,1)}.tile:hover{transform:translateY(-4px)}
 .fpill{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}
 .lp{transition:background .2s ease,color .2s ease}.lp:hover{background:#0b1a30 !important;color:#fafbff !important}
-.jbtn{transition:transform .2s ease,background .2s ease}.jbtn:hover{transform:scale(1.03);background:#ff6b52 !important}
+.jbtn{transition:transform .2s ease,background .2s ease}.jbtn:hover{transform:scale(1.03);background:#ff66b0 !important}
 .eprow{transition:background .2s ease}.eprow:hover{background:#162843}
 .bar{transition:background .25s ease}
 .soonimg{animation:soonZoom 14s ease-in-out infinite alternate}
 .rcard{transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s ease,box-shadow .5s ease}
 .rarrow{width:48px;height:48px;border-radius:999px;border:1.5px solid #2a3b57;background:transparent;color:#fafbff;font:inherit;font-size:20px;cursor:pointer;transition:background .2s ease,border-color .2s ease}.rarrow:hover{background:#162843;border-color:#d7ebff}
-.rsound{transition:transform .2s ease,background .2s ease}.rsound:hover{transform:translateX(-50%) scale(1.04) !important;background:#ff6b52 !important}
+.rsound{transition:transform .2s ease,background .2s ease}.rsound:hover{transform:translateX(-50%) scale(1.04) !important;background:#ff66b0 !important}
 .rdot{width:8px;height:8px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:width .3s ease,background .3s ease}
 @keyframes soonZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
@@ -59,7 +59,7 @@ const __tpl = (v) => html`<div style="background: #fafbff; color: #0b1a30; font-
 <header style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" style="color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 14px">← Zur Startseite</a>
 <img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" style="height: 22px; width: auto; display: block" />
-<a href="index.html#v2-kontakt" class="btn-o" style="background: #ff4527; color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 18px; border-radius: 999px">Projekt anfragen</a>
+<a href="index.html#v2-kontakt" class="btn-o" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 18px; border-radius: 999px">Projekt anfragen</a>
 </header>
 
 <nav aria-label="Formate" style="max-width: 1280px; margin: 0 auto; padding: 0 40px 20px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
@@ -91,7 +91,7 @@ ${(v?.facts || []).map((k) => html`<div style="display: flex; flex-direction: co
 ${(v?.tags || []).map((t) => html`<span style="border: 1px solid #c9d2e0; color: #0b1a30; font-size: 13px; padding: 5px 12px; border-radius: 999px">${t}</span>`)}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px">
-${(v?.links || []).map((l) => html`<a href=${l?.url} target="_blank" rel="noopener" class="lp" style="background: #eef6ff; color: #0b1a30; text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px">${l?.label} <span style="color: #ff4527">↗</span></a>`)}
+${(v?.links || []).map((l) => html`<a href=${l?.url} target="_blank" rel="noopener" class="lp" style="background: #eef6ff; color: #0b1a30; text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px">${l?.label} <span style="color: #ff3e9a">↗</span></a>`)}
 </div>
 </div>
 ${v?.hasPlayer ? html`
@@ -105,12 +105,12 @@ ${v?.hasPlayer ? html`
 ${(v?.pl?.bars || []).map((b) => html`<span class="bar" style="flex: 1; height: ${b?.h}%; background: ${b?.c}; border-radius: 2px"></span>`)}
 </div>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<button type="button" class="jbtn" onClick=${v?.pl?.toggle} style="display: flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 500; padding: 7px 18px 7px 7px; border-radius: 999px; border: none; background: #ff4527; color: #0b1a30; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 999px; background: #0b1a30; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d=${v?.pl?.icon} fill="#fafbff"></path></svg></span>${v?.pl?.btn}</button>
+<button type="button" class="jbtn" onClick=${v?.pl?.toggle} style="display: flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 500; padding: 7px 18px 7px 7px; border-radius: 999px; border: none; background: #ff3e9a; color: #0b1a30; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 999px; background: #0b1a30; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d=${v?.pl?.icon} fill="#fafbff"></path></svg></span>${v?.pl?.btn}</button>
 <a href=${v?.pl?.url} target="_blank" rel="noopener" style="color: #d7ebff; font-size: 15px; font-weight: 500; text-decoration: none">${v?.pl?.urlLabel} ↗</a>
 </div>
 <audio src=${v?.pl?.audio} preload="metadata" onTimeUpdate=${v?.pl?.onTime} onEnded=${v?.pl?.onEnd}></audio>
 <div class="lbl" style="color: #aab6c8; margin: 22px 0 6px">(Letzte Folgen)</div>
-${(v?.pl?.eps || []).map((e) => html`<a href=${e?.url} target="_blank" rel="noopener" class="eprow" style="display: flex; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px; border-radius: 12px; color: #fafbff; text-decoration: none"><span style="width: 38px; height: 38px; flex: none; border-radius: 10px; background: #162843; display: flex; align-items: center; justify-content: center; font-size: 19px">${e?.emoji}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 15px; font-weight: 500">${e?.title}</span><span class="lbl" style="color: #aab6c8">${e?.meta}</span></span><span style="color: #ff4527">↗</span></a>`)}
+${(v?.pl?.eps || []).map((e) => html`<a href=${e?.url} target="_blank" rel="noopener" class="eprow" style="display: flex; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px; border-radius: 12px; color: #fafbff; text-decoration: none"><span style="width: 38px; height: 38px; flex: none; border-radius: 10px; background: #162843; display: flex; align-items: center; justify-content: center; font-size: 19px">${e?.emoji}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 15px; font-weight: 500">${e?.title}</span><span class="lbl" style="color: #aab6c8">${e?.meta}</span></span><span style="color: #ff3e9a">↗</span></a>`)}
 </div>
 ` : null}
 </section>
@@ -121,7 +121,7 @@ ${v?.hasSoon ? html`
 <img class="soonimg" src=${v?.soonImg} alt=${v?.soonAlt} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" />
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,48,0) 40%, rgba(11,26,48,0.82) 100%)"></div>
 <div style="position: absolute; left: 32px; right: 32px; bottom: 28px; color: #fafbff; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #ff4527; color: #0b1a30; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.02em">Coming soon</span><span style="font-size: clamp(26px, 3vw, 44px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500">${v?.soonTitle}</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #ff3e9a; color: #0b1a30; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.02em">Coming soon</span><span style="font-size: clamp(26px, 3vw, 44px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500">${v?.soonTitle}</span></div>
 <span class="lbl" style="color: #d7ebff; max-width: 360px">${v?.soonText}</span>
 </div>
 </div>
@@ -141,8 +141,8 @@ ${r?.showImg ? html`<img src=${r?.poster} alt=${r?.alt} style="width: 100%; heig
 ${r?.showLoop ? html`<video src=${r?.src} poster=${r?.poster} autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block"></video>` : null}
 ${r?.showSound ? html`<video src=${r?.src} poster=${r?.poster} autoplay controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: block"></video>` : null}
 ${r?.isIg ? html`<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,48,0.1) 30%, rgba(11,26,48,0.85) 100%); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; padding: 24px"><span style="font-size: 13px; color: #d7ebff">Instagram</span><span style="font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em">${r?.t1}</span><a href=${r?.url} class="igopen" data-ig=${r?.igId} target="_blank" rel="noopener" style="background: #fafbff; color: #0b1a30; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 18px; border-radius: 999px">Reel ansehen ↗</a></div>` : null}
-${r?.hasBadge ? html`<span style="position: absolute; left: 14px; top: 14px; background: #ff4527; color: #0b1a30; font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px">${r?.badge}</span>` : null}
-${r?.showSoundBtn ? html`<button type="button" class="rsound" onClick=${r?.sound} style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; font: inherit; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 999px; border: none; background: #ff4527; color: #0b1a30; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="#0b1a30"></path></svg>Mit Ton ansehen</button>` : null}
+${r?.hasBadge ? html`<span style="position: absolute; left: 14px; top: 14px; background: #ff3e9a; color: #0b1a30; font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px">${r?.badge}</span>` : null}
+${r?.showSoundBtn ? html`<button type="button" class="rsound" onClick=${r?.sound} style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; font: inherit; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 999px; border: none; background: #ff3e9a; color: #0b1a30; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="#0b1a30"></path></svg>Mit Ton ansehen</button>` : null}
 </div>
 `)}
 </div>
@@ -176,7 +176,7 @@ ${(v?.pills || []).map((p) => html`<button type="button" class="fpill" onClick=$
 </nav>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
 <span style="font-size: 20px; font-weight: 500">Worauf wartest du?</span>
-<a href="index.html#v2-kontakt" class="btn-o lift" style="background: #ff4527; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 13px 24px; border-radius: 999px">Projekt anfragen →</a>
+<a href="index.html#v2-kontakt" class="btn-o lift" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 13px 24px; border-radius: 999px">Projekt anfragen →</a>
 </div>
 </div>
 <div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 28px; box-sizing: border-box; border-top: 1px solid #2a3b57; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: #aab6c8">
@@ -288,7 +288,7 @@ class Component extends DCLogic {
         audio: B + pl.audio, url: pl.url, urlLabel: pl.urlLabel,
         cur: mmss(jT), dur: mmss(pl.dur),
         btn: st.jPlay ? 'Pause' : 'Jingle abspielen', icon: st.jPlay ? PAUSE : PLAY,
-        bars: pl.peaks.map((h, bi) => ({ h: h, c: (bi + 0.5) / pl.peaks.length <= prog ? '#ff4527' : '#2a3b57' })),
+        bars: pl.peaks.map((h, bi) => ({ h: h, c: (bi + 0.5) / pl.peaks.length <= prog ? '#ff3e9a' : '#2a3b57' })),
         eps: pl.eps.map((e) => ({ emoji: e[0], title: e[1], meta: e[2], url: e[3] || pl.url })),
         toggle: (e) => {
           const a = e.currentTarget.closest('.player').querySelector('audio');
@@ -321,7 +321,7 @@ class Component extends DCLogic {
       rPrev: () => this.setState({ ri: (ri - 1 + nR) % nR, rs: false }),
       rNext: () => this.setState({ ri: (ri + 1) % nR, rs: false }),
       rcT: f.pieces[ri][3], rcC: f.pieces[ri][4],
-      rDots: f.pieces.map((p, k) => ({ pick: () => this.setState({ ri: k, rs: false }), label: 'Reel ' + (k + 1), w: k === ri ? 24 : 8, c: k === ri ? '#ff4527' : '#2a3b57' })),
+      rDots: f.pieces.map((p, k) => ({ pick: () => this.setState({ ri: k, rs: false }), label: 'Reel ' + (k + 1), w: k === ri ? 24 : 8, c: k === ri ? '#ff3e9a' : '#2a3b57' })),
       hasQuote: !!q,
       qPhoto: q ? B + q.photo : '', qAlt: q ? 'Porträt von ' + q.name : '', qText: q ? '„' + q.text + '“' : '', qName: q ? q.name : '', qRole: q ? q.role : ''
     };
