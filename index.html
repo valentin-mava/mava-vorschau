@@ -78,8 +78,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes fico{0%{transform:scale(.72) rotate(-10deg)}2.5%{transform:scale(1.06) rotate(2deg)}4.5%,100%{transform:scale(1) rotate(0)}}
 @keyframes flash{0%{opacity:1;transform:translateY(-50%) scale(.86)}2%{transform:translateY(-50%) scale(1.05)}4%{transform:translateY(-50%) scale(1)}8.2%{opacity:1;transform:translateY(-50%) scale(1)}8.33%,100%{opacity:0}}
 @keyframes flashbg{0%{opacity:1}8.2%{opacity:1}8.33%,100%{opacity:0}}
-.fframe{position:absolute;left:12%;right:12%;top:50%;height:260px;margin-top:-130px;border:1.5px solid #d7ebff;z-index:3;pointer-events:none;mix-blend-mode:difference}
-.fh{position:absolute;width:9px;height:9px;background:#d7ebff}
+.fframe{position:absolute;left:12%;right:12%;top:50%;height:260px;margin-top:-130px;border:1.5px solid #d7ebff;border-radius:48px;z-index:3;pointer-events:none;mix-blend-mode:difference}
+.fh{position:absolute;width:10px;height:10px;border-radius:999px;background:#d7ebff}
 .fcur{position:absolute;right:-64px;bottom:-34px;font-size:12px;font-weight:500;color:#0b1a30;background:#d7ebff;padding:3px 8px;border-radius:999px;animation:cur 3s ease-in-out infinite alternate}
 @keyframes cur{from{transform:translate(0,0)}to{transform:translate(-18px,8px)}}
 .flash-static{display:none}
@@ -246,7 +246,7 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 <span class="fbg" style="animation-delay: 1.5s"></span><span class="fbg" style="animation-delay: 3.5s"></span><span class="fbg" style="animation-delay: 5.5s"></span>
 <span class="lbl" style="position: absolute; left: 48px; top: 40px; color: #aab6c8; z-index: 3">(Wie wir arbeiten)</span>
 <div class="fframe">
-<span class="fh" style="left: -5px; top: -5px"></span><span class="fh" style="right: -5px; top: -5px"></span><span class="fh" style="left: -5px; bottom: -5px"></span><span class="fh" style="right: -5px; bottom: -5px"></span>
+<span class="fh" style="left: 7px; top: 7px"></span><span class="fh" style="right: 7px; top: 7px"></span><span class="fh" style="left: 7px; bottom: 7px"></span><span class="fh" style="right: 7px; bottom: 7px"></span>
 <span class="fcur">mava</span>
 </div>
 <span class="fw" style="animation-delay: 0.0s; color: #fafbff">weniger</span>
