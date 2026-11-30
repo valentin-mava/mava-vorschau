@@ -6,7 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>mava creative media – Podcasts und Videos aus Südtirol</title>
 <link rel="icon" href="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/unbounded-latin-900-normal.woff2" crossorigin>
 <style>
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:900;font-display:swap;src:url(assets/unbounded-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:900;font-display:swap;src:url(assets/unbounded-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Urbanist';font-style:normal;font-weight:400;font-display:swap;src:url(assets/urbanist-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Urbanist';font-style:normal;font-weight:500;font-display:swap;src:url(assets/urbanist-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Urbanist';font-style:normal;font-weight:400;font-display:swap;src:url(assets/urbanist-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -26,27 +29,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .ia .lockrow{animation:rowA .8s cubic-bezier(.65,0,.35,1) .8s both}.ib .lockrow{animation:rowB .8s cubic-bezier(.65,0,.35,1) .8s both}
 .ia .ic{animation:icA .8s cubic-bezier(.3,1.5,.5,1) .1s both}.ib .ic{animation:icB .8s cubic-bezier(.3,1.5,.5,1) .1s both}
 .ia .wm{animation:wmA .8s cubic-bezier(.65,0,.35,1) .85s both}.ib .wm{animation:wmB .8s cubic-bezier(.65,0,.35,1) .85s both}
-.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .08em 0;margin:0 -.08em -.08em 0}
-.hw>i{display:inline-block;font-style:normal}
+.heroh{font-family:'Unbounded','Urbanist',system-ui,sans-serif;font-weight:900}
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.16em .06em .12em 0;margin:-.16em -.06em -.12em 0;white-space:nowrap}
+.hw>i,.slamw>b,.hdot>b{display:inline-block;font-style:normal;font-weight:inherit}
+.ia .hw>i{animation:upA .8s cubic-bezier(.16,1,.3,1) both}.ib .hw>i{animation:upB .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes upA{from{transform:translateY(115%) rotate(6deg)}to{transform:none}}@keyframes upB{from{transform:translateY(115%) rotate(6deg)}to{transform:none}}
 .slamw{position:relative;display:inline-block;color:#ff4527;white-space:nowrap}
-.slamw b{display:inline-block;font-weight:inherit}
 .ia .slamw b{animation:slamA .6s cubic-bezier(.2,1.5,.35,1) both}.ib .slamw b{animation:slamB .6s cubic-bezier(.2,1.5,.35,1) both}
 @keyframes slamA{0%{opacity:0;transform:translateY(-.4em) scale(2.8) rotate(-8deg);filter:blur(12px)}55%{opacity:1;transform:translateY(.02em) scale(.88) rotate(0);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @keyframes slamB{0%{opacity:0;transform:translateY(-.4em) scale(2.8) rotate(-8deg);filter:blur(12px)}55%{opacity:1;transform:translateY(.02em) scale(.88) rotate(0);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
-.slamline{position:absolute;left:.02em;right:.06em;bottom:.02em;height:.07em;border-radius:999px;background:#0b1a30;transform-origin:left;transform:scaleX(0)}
-.ia .slamline{animation:lineA .5s cubic-bezier(.7,0,.2,1) 3.15s both}.ib .slamline{animation:lineB .5s cubic-bezier(.7,0,.2,1) 3.15s both}
-@keyframes lineA{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes lineB{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ia .heroh{animation:shakeA .42s ease 3.08s both}.ib .heroh{animation:shakeB .42s ease 3.08s both}
-@keyframes shakeA{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
-@keyframes shakeB{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
-.slamline{transform:scaleX(1)}.ia .slamline,.ib .slamline{transform:scaleX(0)}
-.ia .hw>i{animation:upA .9s cubic-bezier(.2,.7,.2,1) both}.ib .hw>i{animation:upB .9s cubic-bezier(.2,.7,.2,1) both}
+.hdot{position:relative;display:inline-block;color:#ff4527}
+.hdot>b{transform-origin:50% 92%}
+.ia .hdot>b{animation:dropA .62s 3.2s both}.ib .hdot>b{animation:dropB .62s 3.2s both}
+@keyframes dropA{0%{opacity:0;transform:translateY(-2.6em) scale(.8,1.25);animation-timing-function:cubic-bezier(.6,0,1,.6)}10%{opacity:1}45%{transform:translateY(0) scale(1.5,.55);animation-timing-function:cubic-bezier(0,.6,.4,1)}65%{transform:translateY(-.2em) scale(.9,1.12);animation-timing-function:cubic-bezier(.6,0,1,.6)}80%{transform:translateY(0) scale(1.12,.9)}100%{opacity:1;transform:none}}
+@keyframes dropB{0%{opacity:0;transform:translateY(-2.6em) scale(.8,1.25);animation-timing-function:cubic-bezier(.6,0,1,.6)}10%{opacity:1}45%{transform:translateY(0) scale(1.5,.55);animation-timing-function:cubic-bezier(0,.6,.4,1)}65%{transform:translateY(-.2em) scale(.9,1.12);animation-timing-function:cubic-bezier(.6,0,1,.6)}80%{transform:translateY(0) scale(1.12,.9)}100%{opacity:1;transform:none}}
+.hring{position:absolute;left:50%;bottom:.245em;width:.2em;height:.2em;margin:0 0 -.1em -.1em;border-radius:999px;border:.04em solid #ff4527;box-sizing:border-box;opacity:0;pointer-events:none}
+.hring.r2{border-width:.016em}
+.ia .hring{animation:ringA .85s cubic-bezier(.1,.75,.3,1) 3.48s forwards}.ib .hring{animation:ringB .85s cubic-bezier(.1,.75,.3,1) 3.48s forwards}
+.ia .hring.r2{animation-name:ringA2;animation-delay:3.56s;animation-duration:1.15s}.ib .hring.r2{animation-name:ringB2;animation-delay:3.56s;animation-duration:1.15s}
+@keyframes ringA{0%{opacity:1;width:.2em;height:.2em;margin:0 0 -.1em -.1em}40%{opacity:.85}100%{opacity:0;width:2.6em;height:2.6em;margin:0 0 -1.3em -1.3em}}@keyframes ringB{0%{opacity:1;width:.2em;height:.2em;margin:0 0 -.1em -.1em}40%{opacity:.85}100%{opacity:0;width:2.6em;height:2.6em;margin:0 0 -1.3em -1.3em}}
+@keyframes ringA2{0%{opacity:.9;width:.2em;height:.2em;margin:0 0 -.1em -.1em}100%{opacity:0;width:4.4em;height:4.4em;margin:0 0 -2.2em -2.2em}}@keyframes ringB2{0%{opacity:.9;width:.2em;height:.2em;margin:0 0 -.1em -.1em}100%{opacity:0;width:4.4em;height:4.4em;margin:0 0 -2.2em -2.2em}}
+.ia .heroh{animation:tapA .3s ease 3.05s,shakeA .6s cubic-bezier(.3,.7,.4,1) 3.48s}.ib .heroh{animation:tapB .3s ease 3.05s,shakeB .6s cubic-bezier(.3,.7,.4,1) 3.48s}
+@keyframes tapA{0%,100%{transform:none}35%{transform:translate(-3px,2px)}70%{transform:translate(2px,-1px)}}@keyframes tapB{0%,100%{transform:none}35%{transform:translate(-3px,2px)}70%{transform:translate(2px,-1px)}}
+@keyframes shakeA{0%,100%{transform:none}8%{transform:translate(0,9px) scale(.992)}22%{transform:translate(-7px,-4px) rotate(-.5deg)}40%{transform:translate(6px,3px) rotate(.4deg)}58%{transform:translate(-4px,-2px) rotate(-.2deg)}76%{transform:translate(2px,1px)}}
+@keyframes shakeB{0%,100%{transform:none}8%{transform:translate(0,9px) scale(.992)}22%{transform:translate(-7px,-4px) rotate(-.5deg)}40%{transform:translate(6px,3px) rotate(.4deg)}58%{transform:translate(-4px,-2px) rotate(-.2deg)}76%{transform:translate(2px,1px)}}
 .ia .heroimg{animation:zoomA 1.8s cubic-bezier(.2,.7,.2,1) 2.2s both}.ib .heroimg{animation:zoomB 1.8s cubic-bezier(.2,.7,.2,1) 2.2s both}
 @keyframes panA{to{transform:translateY(-100%)}}@keyframes panB{to{transform:translateY(-100%)}}
 @keyframes rowA{from{transform:translateX(175px)}to{transform:none}}@keyframes rowB{from{transform:translateX(175px)}to{transform:none}}
 @keyframes icA{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}@keyframes icB{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}
 @keyframes wmA{from{clip-path:inset(0 100% 0 0);transform:translateX(-24px)}to{clip-path:inset(0 0 0 0);transform:none}}@keyframes wmB{from{clip-path:inset(0 100% 0 0);transform:translateX(-24px)}to{clip-path:inset(0 0 0 0);transform:none}}
-@keyframes upA{from{transform:translateY(105%)}to{transform:none}}@keyframes upB{from{transform:translateY(105%)}to{transform:none}}
 @keyframes zoomA{from{transform:scale(1.08)}to{transform:none}}@keyframes zoomB{from{transform:scale(1.08)}to{transform:none}}
 .roll-a{animation:rollA .7s cubic-bezier(.2,.7,.2,1) both}.roll-b{animation:rollB .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rollA{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes rollB{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -176,7 +187,7 @@ ${v?.introOn ? html`<div class="intro" aria-hidden="true"><div class="lockrow"><
 </header>
 
 <section style="max-width: 1440px; margin: 0 auto; padding: 56px 48px 0; box-sizing: border-box">
-<h1 class="heroh" aria-label="Erzählen, was zählt." style="margin: 8px 0 0; font-size: clamp(64px, 9.8vw, 152px); line-height: 0.92; letter-spacing: -0.045em; font-weight: 500"><span aria-hidden="true"><span class="hw"><i style="animation-delay: 2.3s">Erzählen,</i></span><br /><span class="hw"><i style="animation-delay: 2.5s">was</i></span> <span class="slamw"><b style="animation-delay: 2.72s">z</b><b style="animation-delay: 2.78s">ä</b><b style="animation-delay: 2.84s">h</b><b style="animation-delay: 2.90s">l</b><b style="animation-delay: 2.96s">t</b><b style="animation-delay: 3.02s">.</b><span class="slamline"></span></span></span></h1>
+<h1 class="heroh" aria-label="Erzählen, was zählt." style="margin: 8px 0 0; font-size: clamp(56px, 11.2vw, 172px); line-height: 0.98; letter-spacing: -0.045em"><span aria-hidden="true"><span class="hw"><i style="animation-delay: 2.30s">E</i><i style="animation-delay: 2.33s">r</i><i style="animation-delay: 2.37s">z</i><i style="animation-delay: 2.41s">ä</i><i style="animation-delay: 2.44s">h</i><i style="animation-delay: 2.48s">l</i><i style="animation-delay: 2.51s">e</i><i style="animation-delay: 2.55s">n</i><i style="animation-delay: 2.58s">,</i></span><br /><span class="hw"><i style="animation-delay: 2.56s">w</i><i style="animation-delay: 2.60s">a</i><i style="animation-delay: 2.63s">s</i></span> <span class="slamw"><b style="animation-delay: 2.74s">z</b><b style="animation-delay: 2.80s">ä</b><b style="animation-delay: 2.86s">h</b><b style="animation-delay: 2.92s">l</b><b style="animation-delay: 2.98s">t</b></span><span class="hdot"><b>.</b><span class="hring"></span><span class="hring r2"></span></span></span></h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 40px 0 48px">
 <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #4b5a72; max-width: 620px">Schluss mit Buzzword-Bingo und Algorithmus-Akrobatik! Wir haben ein Auge für inspirierende Geschichten, die Scrollern eine Reaktion abverlangen und sie von ihrer Lieblingsbeschäftigung abhalten. Wie man eine Kamera bedient, wissen wir auch.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
