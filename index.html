@@ -57,6 +57,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .loop-a{animation:loopA 1s cubic-bezier(.65,0,.35,1) both}.loop-b{animation:loopB 1s cubic-bezier(.65,0,.35,1) both}
 @keyframes loopA{from{clip-path:inset(0 100% 0 0);transform:rotate(-8deg) scale(.92)}to{clip-path:inset(0 0 0 0);transform:none}}@keyframes loopB{from{clip-path:inset(0 100% 0 0);transform:rotate(-8deg) scale(.92)}to{clip-path:inset(0 0 0 0);transform:none}}
 .kb{animation:kb 16s ease-in-out infinite alternate;transform-origin:60% 40%}
+.flip3d{position:absolute;inset:0;perspective:1400px}
+.slat{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.pfa .slat{animation:slatA 1.4s cubic-bezier(.7,0,.25,1) both}.pfb .slat{animation:slatB 1.4s cubic-bezier(.7,0,.25,1) both}
+@keyframes slatA{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) translateZ(60px)}100%{transform:rotateY(180deg)}}@keyframes slatB{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) translateZ(60px)}100%{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:700% 100%;background-repeat:no-repeat}
+.face.back{transform:rotateY(180deg)}
+.face{animation-delay:inherit}
+.pfa .face::after,.pfb .face::after{content:"";position:absolute;inset:0;background:#0b1a30;opacity:0;animation-delay:inherit}
+.pfa .face::after{animation:shadeA 1.4s ease both;animation-delay:inherit}.pfb .face::after{animation:shadeB 1.4s ease both;animation-delay:inherit}
+@keyframes shadeA{0%{opacity:0}50%{opacity:.55}100%{opacity:0}}@keyframes shadeB{0%{opacity:0}50%{opacity:.55}100%{opacity:0}}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,1%)}}
 .leak,.leak2{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen}
 .leak{background:radial-gradient(closest-side,rgba(255,69,39,.4),rgba(255,69,39,0));width:70%;height:70%;animation:leak 14s ease-in-out infinite alternate}
@@ -365,7 +375,7 @@ ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} 
 <div id="v2-team" style="max-width: 1440px; margin: 0 auto; padding: 128px 48px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <div style="flex: 1 1 440px; min-width: 0">
 <div style="position: relative; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #162843">
-<img class="kb" src="assets/1824a0176425f2ed17337df0ae954d2b.jpg" alt="Max und Valentin Zischg am Schnittplatz im mava-Studio" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" />
+<div class="flip3d ${v?.pfClass}" role="img" aria-label="Max und Valentin Zischg und das mava-Studio in Sinich">${(v?.pfSlats || []).map((sl) => html`<div class="slat" style="left: ${sl?.l}; width: ${sl?.w}; animation-delay: ${sl?.d}"><div class="face" style="background-image: url(${sl?.front}); background-position: ${sl?.p} 0"></div><div class="face back" style="background-image: url(${sl?.back}); background-position: ${sl?.p} 0"></div></div>`)}</div>
 <div class="leak" aria-hidden="true"></div>
 </div>
 </div>
@@ -538,6 +548,15 @@ class Component extends DCLogic {
     return {
       introClass: run % 2 ? 'ib' : 'ia',
       introOn: (this.props.intro ?? 'an') === 'an',
+      ...(() => {
+        const PH = ['e7948447626ef4b40cb7c9e54a263071.jpg', 'a2782b44fc5d3640b42823552c1775b2.jpg', 'bce490f2bcb7162f9f0848d6d6e24943.jpg', '716b4f96d049e6ff38f8b6bcdbd5cc8a.jpg', 'd785fe311e20b2bf1119d82ea062e8e0.jpg', 'bbb591913c684fc4bc2926a06400ec06.jpg', '39fd4013c9b1a2d5d40028d750a6fb55.jpg', 'f0b68bf9ced9eb97916a6437b9bb42f7.jpg', 'e9e0d80ab7118ff29de46ffe09b10d90.jpg'];
+        const step = Math.floor(tick / 2); const n = PH.length; const N = 7;
+        const front = B + PH[(step - 1 + n) % n]; const back = B + PH[step % n];
+        return {
+          pfClass: step % 2 ? 'pfb' : 'pfa',
+          pfSlats: Array.from({ length: N }, (_, i) => ({ l: 'calc(100% * ' + i + ' / ' + N + ')', w: 'calc(100% / ' + N + ' + 1px)', d: (i * 0.1).toFixed(2) + 's', p: (i / (N - 1) * 100).toFixed(4) + '%', front: front, back: back }))
+        };
+      })(),
       reelOpen: !!st.reel, reelClosed: !st.reel,
       openReel: () => this.setState({ reel: true }),
       closeReel: () => this.setState({ reel: false }),
