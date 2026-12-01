@@ -245,8 +245,8 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <div>
 <div class="hdrstick">
 <header class="hdr">
-<a href="#hero" class="hdr-logo" aria-label="mava, zum Seitenanfang"><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" /></a>
-<nav class="hdr-nav" aria-label="Hauptmenü"><a href="#was">Was</a><a href="#wow">Wow</a><a href="#wie">Wie</a><a href="#wer">Wer</a></nav>
+<a href="#intro" class="hdr-logo" aria-label="mava, zurück zu Home"><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" /></a>
+<nav class="hdr-nav" aria-label="Hauptmenü"><a href="#was">Was</a><a href="#wie">Wie</a><a href="#wow">Wow</a><a href="#wer">Wer</a></nav>
 <a href="#kontakt" class="pill pill-pink">Projekt anfragen</a>
 </header>
 </div>
@@ -354,34 +354,6 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 </div>
 </section>
 
-<section id="wow" class="scr" aria-label="Wow: Referenzen" style="overflow: hidden">
-<img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; right: -130px; bottom: -160px; width: 560px; height: auto; opacity: 0.035; pointer-events: none" />
-<div class="scr-in" style="position: relative; max-width: 1180px; gap: 56px">
-<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 0 0 280px; position: relative">
-<div class=${v?.refClip} style="width: 280px; height: 280px; border-radius: 999px; overflow: hidden">
-${v?.refHasPhoto ? html`<img src=${v?.refPhoto} alt=${v?.refAlt} style="width: 100%; height: 100%; object-fit: cover; display: block" />` : null}
-${v?.refNoPhoto ? html`<div style="width: 100%; height: 100%; background: rgba(11,26,48,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><span style="font-size: 72px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">${v?.refInitials}</span><span class="lbl">Foto folgt</span></div>` : null}
-</div>
-<span class=${v?.refPop} aria-hidden="true" style="position: absolute; right: -22px; top: -40px; font-size: 140px; line-height: 1; font-weight: 500; color: #ff3e9a">“</span>
-</div>
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div class="lbl" style="display: flex; justify-content: space-between; gap: 12px"><span>(Referenzen)</span><span style="font-variant-numeric: tabular-nums">${v?.refCounter}</span></div>
-<blockquote class=${v?.refAnim} style="margin: 0; min-height: 8.4em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">${v?.refText}</blockquote>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div class=${v?.refAnim} style="border-left: 2px solid #ff3e9a; padding-left: 12px"><div style="font-size: 16px; font-weight: 500">${v?.refName}</div><div class="lbl">${v?.refRole}</div></div>
-<div style="display: flex; gap: 8px">
-<button type="button" class="iconbtn" onClick=${v?.refPrev} aria-label="Vorherige Stimme">←</button>
-<button type="button" class="iconbtn" onClick=${v?.refNext} aria-label="Nächste Stimme">→</button>
-</div>
-</div>
-<div style="display: flex; gap: 8px">
-${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=${b?.pick} aria-label=${b?.label} aria-current=${b?.cur}><span class="bar-track"><i class=${b?.cls}></i></span></button>`)}
-</div>
-</div>
-</div>
-</div>
-</section>
 
 
 <section id="wie" class="scr" aria-label="Wie: Leistungen" style="overflow: hidden">
@@ -410,6 +382,35 @@ ${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #dde3ee; 
 </div>
 </section>
 
+
+<section id="wow" class="scr" aria-label="Wow: Referenzen" style="overflow: hidden">
+<img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; right: -130px; bottom: -160px; width: 560px; height: auto; opacity: 0.035; pointer-events: none" />
+<div class="scr-in" style="position: relative; max-width: 1180px; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 0 0 280px; position: relative">
+<div class=${v?.refClip} style="width: 280px; height: 280px; border-radius: 999px; overflow: hidden">
+${v?.refHasPhoto ? html`<img src=${v?.refPhoto} alt=${v?.refAlt} style="width: 100%; height: 100%; object-fit: cover; display: block" />` : null}
+${v?.refNoPhoto ? html`<div style="width: 100%; height: 100%; background: rgba(11,26,48,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><span style="font-size: 72px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">${v?.refInitials}</span><span class="lbl">Foto folgt</span></div>` : null}
+</div>
+<span class=${v?.refPop} aria-hidden="true" style="position: absolute; right: -22px; top: -40px; font-size: 140px; line-height: 1; font-weight: 500; color: #ff3e9a">“</span>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="lbl" style="display: flex; justify-content: space-between; gap: 12px"><span>(Referenzen)</span><span style="font-variant-numeric: tabular-nums">${v?.refCounter}</span></div>
+<blockquote class=${v?.refAnim} style="margin: 0; min-height: 8.4em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">${v?.refText}</blockquote>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div class=${v?.refAnim} style="border-left: 2px solid #ff3e9a; padding-left: 12px"><div style="font-size: 16px; font-weight: 500">${v?.refName}</div><div class="lbl">${v?.refRole}</div></div>
+<div style="display: flex; gap: 8px">
+<button type="button" class="iconbtn" onClick=${v?.refPrev} aria-label="Vorherige Stimme">←</button>
+<button type="button" class="iconbtn" onClick=${v?.refNext} aria-label="Nächste Stimme">→</button>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=${b?.pick} aria-label=${b?.label} aria-current=${b?.cur}><span class="bar-track"><i class=${b?.cls}></i></span></button>`)}
+</div>
+</div>
+</div>
+</div>
+</section>
 
 <section id="partner" class="scr" style="overflow: hidden">
 <div class="scr-in" style="gap: 28px">
