@@ -195,6 +195,11 @@ a{color:#0b1a30}a:hover{color:#ff3e9a}
 .reelov video{width:min(1280px,90vw);max-height:78vh;border-radius:16px;background:#000;display:block}
 .fmsurf{transition:background .45s ease}
 .bar-track{display:block;height:2px;background:#dde3ee}
+.cube{transform:translateZ(-220px) rotateY(-90deg)}
+.cface.f1{transform:translateZ(220px)}
+.cface.f2{transform:rotateY(90deg) translateZ(220px)}
+@keyframes cubeA{0%{transform:translateZ(-220px) rotateY(0)}50%{transform:translateZ(-360px) rotateY(-45deg) rotateX(4deg)}100%{transform:translateZ(-220px) rotateY(-90deg)}}
+@keyframes cubeB{0%{transform:translateZ(-220px) rotateY(0)}50%{transform:translateZ(-360px) rotateY(-45deg) rotateX(4deg)}100%{transform:translateZ(-220px) rotateY(-90deg)}}
 </style>
 </head>
 <body>
@@ -241,7 +246,7 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <div class="hdrstick">
 <header class="hdr">
 <a href="#hero" class="hdr-logo" aria-label="mava, zum Seitenanfang"><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" /></a>
-<nav class="hdr-nav" aria-label="Hauptmenü"><a href="#formate">Formate</a><a href="#leistungen">Leistungen</a><a href="#stimmen">Stimmen</a><a href="#team">Über uns</a></nav>
+<nav class="hdr-nav" aria-label="Hauptmenü"><a href="#formate">Formate</a><a href="#leistungen">Leistungen</a><a href="#referenzen">Referenzen</a><a href="#team">Über uns</a></nav>
 <a href="#kontakt" class="pill pill-pink">Projekt anfragen</a>
 </header>
 </div>
@@ -308,8 +313,8 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 </section>
 
 <section id="formate" class="scr">
-<div style="min-height: inherit; padding: 120px 0 72px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
-<div style="width: 100%; max-width: 1440px; margin: 0 auto 44px; padding: 0 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="min-height: inherit; padding: 112px 0 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+<div style="width: 100%; max-width: 1440px; margin: 0 auto 32px; padding: 0 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 0.18em 0.32em"><span>Produziert von</span><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" style="height: 0.8em; width: auto; display: block; transform: translateY(0.06em)" /><span>creative media</span></h2>
 <p style="margin: 0; color: #4b5a72; max-width: 460px">Ein paar Impressionen aus vergangenen Projekten.</p>
@@ -325,7 +330,7 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <div class="fmrow">
 ${(v?.formats || []).map((f) => html`
 <a href="format.html?name=${f?.name}" class="fmcard" onClick=${f?.click} onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} aria-label="${f?.name}: Format ansehen" style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px; color: #0b1a30; text-decoration: none">
-<div class="fmsurf" style="position: relative; height: 420px; border-radius: 24px; overflow: hidden; background: ${f?.surf}">
+<div class="fmsurf" style="position: relative; height: 350px; border-radius: 24px; overflow: hidden; background: ${f?.surf}">
 ${(f?.pieces || []).map((p) => html`
 ${p?.isImg ? html`<img class="pc" src=${p?.src} alt=${p?.alt} draggable="false" style="width: ${p?.w}px; height: ${p?.h}px; transform: ${p?.t}; z-index: ${p?.z}" />` : null}
 ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; transform: ${p?.t}; z-index: ${p?.z}; box-sizing: border-box; border: 1.5px dashed #6b6b66; box-shadow: none; background: #e9e8e4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #3c3c38; text-align: center">Reel<br />folgt</div>` : null}
@@ -334,10 +339,12 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 6px">
 <div style="min-width: 0; display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; border-radius: 999px; background: ${f?.dot}"></span><div style="min-width: 0"><div style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15">${f?.name}</div><div class="lbl">${f?.client}</div></div></div>
-<span class="tag">${f?.fact}</span>
+<span class="fmbtn" style="align-self: center; margin-top: 0">Format ansehen <span class="fmarr" aria-hidden="true">→</span></span>
 </div>
-<p style="margin: 0; font-size: 20px; line-height: 1.35">${f?.line}</p>
-<span class="fmbtn">Format ansehen <span class="fmarr" aria-hidden="true">→</span></span>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<p style="margin: 0; font-size: 19px; line-height: 1.35">${f?.line}</p>
+<span class="tag" style="flex: none">${f?.fact}</span>
+</div>
 </a>
 `)}
 </div>
@@ -347,33 +354,7 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 </div>
 </section>
 
-<section id="leistungen" class="scr" style="overflow: hidden">
-<img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; left: -120px; bottom: -150px; width: 620px; height: auto; opacity: 0.035; pointer-events: none" />
-<div class="scr-in" style="position: relative">
-<div style="padding-bottom: 24px; border-bottom: 1px solid #dde3ee">
-<p style="margin: 0; font-size: 17px; max-width: 420px">Unsere Stärken. Übrigens auch in Kombination.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 56px; align-items: flex-start">
-<div class=${v?.svcNumAnim} aria-hidden="true" style="flex: 0 0 180px; font-size: 260px; line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; color: #ff3e9a">${v?.svcNum}</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-${(v?.services || []).map((s) => html`<button type="button" class="svcw" onMouseEnter=${s?.pick} onFocus=${s?.pick} onClick=${s?.pick} aria-pressed=${s?.on} style="font-size: clamp(56px, 7.4vw, 112px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 500; color: ${s?.color}">${s?.word}<span aria-hidden="true" class="svc-arrow" style="opacity: ${s?.arrow}">→</span></button>`)}
-</div>
-<div style="flex: 0 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="border-radius: 18px; overflow: hidden; background: #0b1a30"><img class=${v?.svcClip} src=${v?.svcImg} alt=${v?.svcAlt} style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block" /></div>
-<div class=${v?.svcAnim} style="display: flex; flex-direction: column; gap: 14px">
-<span class="lbl">${v?.svcLabel}</span>
-<p style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">${v?.svcLine}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: #4b5a72; font-size: 16px">
-${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #dde3ee; padding-top: 8px">${i}</li>`)}
-</ul>
-<a href="#kontakt" onClick=${v?.svcCtaPick} class="pill pill-pink" style="align-self: flex-start; margin-top: 6px">${v?.svcCta}</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="stimmen" class="scr" style="overflow: hidden">
+<section id="referenzen" class="scr" style="overflow: hidden">
 <img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; right: -130px; bottom: -160px; width: 560px; height: auto; opacity: 0.035; pointer-events: none" />
 <div class="scr-in" style="position: relative; max-width: 1180px; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
@@ -399,6 +380,44 @@ ${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=$
 </div>
 </div>
 </div>
+</div>
+</section>
+
+
+<section id="leistungen" class="scr" style="overflow: hidden">
+<img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; left: -120px; bottom: -150px; width: 620px; height: auto; opacity: 0.035; pointer-events: none" />
+<div class="scr-in" style="position: relative; padding-top: 112px; padding-bottom: 48px">
+<div style="padding-bottom: 24px; border-bottom: 1px solid #dde3ee">
+<p style="margin: 0; font-size: 17px; max-width: 420px">Unsere Stärken. Übrigens auch in Kombination.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px; align-items: flex-start">
+<div class=${v?.svcNumAnim} aria-hidden="true" style="flex: 0 0 150px; font-size: 200px; line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; color: #ff3e9a">${v?.svcNum}</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+${(v?.services || []).map((s) => html`<button type="button" class="svcw" onMouseEnter=${s?.pick} onFocus=${s?.pick} onClick=${s?.pick} aria-pressed=${s?.on} style="font-size: clamp(48px, 6.2vw, 92px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 500; color: ${s?.color}">${s?.word}<span aria-hidden="true" class="svc-arrow" style="opacity: ${s?.arrow}">→</span></button>`)}
+</div>
+<div style="flex: 0 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="border-radius: 18px; overflow: hidden; background: #0b1a30"><img class=${v?.svcClip} src=${v?.svcImg} alt=${v?.svcAlt} style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block" /></div>
+<div class=${v?.svcAnim} style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">${v?.svcLabel}</span>
+<p style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">${v?.svcLine}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; color: #4b5a72; font-size: 16px">
+${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #dde3ee; padding-top: 6px">${i}</li>`)}
+</ul>
+<a href="#kontakt" onClick=${v?.svcCtaPick} class="pill pill-pink" style="align-self: flex-start; margin-top: 6px">${v?.svcCta}</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="partner" class="scr" style="overflow: hidden">
+<div class="scr-in" style="gap: 28px">
+<h2 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Unsere Partner</h2>
+<p class="sr">${v?.partnerNames}</p>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} onMouseLeave=${t?.leave}><div class="fin" style="animation-delay: ${t?.delay}"><img src=${t?.src} alt="" style="height: ${t?.h}px; width: auto; max-width: 78%; display: block" /></div></div>`)}
+</div>
 <div onMouseEnter=${v?.pauseOn} onMouseLeave=${v?.pauseOff} style="position: relative; overflow: hidden; background: #0b1a30; color: #fafbff; border-radius: 24px; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
 <img src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" aria-hidden="true" style="position: absolute; left: -36px; bottom: -60px; width: 220px; height: auto; opacity: 0.06; pointer-events: none" />
 <div style="position: relative; display: flex; flex-direction: column; gap: 6px">
@@ -413,21 +432,11 @@ ${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=$
 </div>
 </section>
 
-<section id="partner" class="scr" style="overflow: hidden">
-<div class="scr-in" style="gap: 28px">
-<h2 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Unsere Partner</h2>
-<p class="sr">${v?.partnerNames}</p>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
-${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} onMouseLeave=${t?.leave}><div class="fin" style="animation-delay: ${t?.delay}"><img src=${t?.src} alt="" style="height: ${t?.h}px; width: auto; max-width: 78%; display: block" /></div></div>`)}
-</div>
-</div>
-</section>
-
 <section id="team" class="scr" style="background: #0b1a30; color: #fafbff">
 <div class="scr-in">
 <div style="display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
-<div style="flex: 0 0 560px; min-width: 0">
-<div style="position: relative; width: 560px; height: 700px; border-radius: 24px; overflow: hidden; background: #0b1a30">
+<div style="flex: 0 0 440px; min-width: 0">
+<div style="position: relative; width: 440px; height: 550px; border-radius: 24px; overflow: hidden; background: #0b1a30">
 <div class="cubewrap ${v?.pfClass}" role="img" aria-label="Max und Valentin Zischg und das mava-Studio in Sinich"><div class="cube"><div class="cface f1" style="background-image: url(${v?.pfFront})"></div><div class="cface f2" style="background-image: url(${v?.pfBack})"></div></div></div>
 <div class="leak" aria-hidden="true"></div>
 </div>
