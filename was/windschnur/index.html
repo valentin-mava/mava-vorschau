@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Windschnur – ein Format von mava</title>
+<link rel="icon" href="../../assets/a7d2fc064eff26a7a21c536442d6c7e2.svg">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/urbanist-latin-600-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/urbanist-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/urbanist-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/urbanist-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/urbanist-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/urbanist-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Urbanist';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/urbanist-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<style>
+body{margin:0;background:#fafbff}
+a{color:#c4321a}a:hover{color:#0b1a30}
+.lbl{font-size:14px}
+.lift{transition:transform .2s ease}.lift:hover{transform:translateY(-3px)}
+.btn-o:hover{background:#ff66b0 !important}
+a:focus-visible,button:focus-visible{outline:2px solid #ff3e9a;outline-offset:2px}
+.roll-a{animation:rollA .7s cubic-bezier(.2,.7,.2,1) both}.roll-b{animation:rollB .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rollA{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes rollB{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pop-a{animation:popA .8s cubic-bezier(.3,1.5,.5,1) both}.pop-b{animation:popB .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popA{from{opacity:0;transform:rotate(-10deg) scale(.8)}to{opacity:1;transform:rotate(3deg)}}@keyframes popB{from{opacity:0;transform:rotate(-10deg) scale(.8)}to{opacity:1;transform:rotate(3deg)}}
+.tile{transition:transform .3s cubic-bezier(.2,.8,.2,1)}.tile:hover{transform:translateY(-4px)}
+.fpill{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}
+.lp{transition:background .2s ease,color .2s ease}.lp:hover{background:#0b1a30 !important;color:#fafbff !important}
+.jbtn{transition:transform .2s ease,background .2s ease}.jbtn:hover{transform:scale(1.03);background:#ff66b0 !important}
+.eprow{transition:background .2s ease}.eprow:hover{background:#162843}
+.bar{transition:background .25s ease}
+.soonimg{animation:soonZoom 14s ease-in-out infinite alternate}
+.rcard{transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s ease,box-shadow .5s ease}
+.rarrow{width:48px;height:48px;border-radius:999px;border:1.5px solid #2a3b57;background:transparent;color:#fafbff;font:inherit;font-size:20px;cursor:pointer;transition:background .2s ease,border-color .2s ease}.rarrow:hover{background:#162843;border-color:#d7ebff}
+.rsound{transition:transform .2s ease,background .2s ease}.rsound:hover{transform:translateX(-50%) scale(1.04) !important;background:#ff66b0 !important}
+.rdot{width:8px;height:8px;border-radius:999px;border:none;padding:0;cursor:pointer;transition:width .3s ease,background .3s ease}
+@keyframes soonZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/preact.umd.js"></script>
+<script src="../../assets/htm.umd.js"></script>
+<script>
+(function () {
+const { h, render, Component: PC } = window.preact;
+const html = window.htm.bind(h);
+class DCLogic extends PC {
+  constructor(props) { super(props); this.state = {}; }
+  render() { const v = this.renderVals() || {}; return __tpl(v); }
+}
+
+const __tpl = (v) => html`<div style="background: #fafbff; color: #0b1a30; font-family: 'Urbanist', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="../../index.html#was" style="color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 14px">← Zur Startseite</a>
+<img src="../../assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" style="height: 22px; width: auto; display: block" />
+<a href="../../index.html#kontakt" class="btn-o" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 18px; border-radius: 999px">Projekt anfragen</a>
+</header>
+
+<nav aria-label="Formate" style="max-width: 1280px; margin: 0 auto; padding: 0 40px 20px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+${(v?.pills || []).map((p) => html`<button type="button" class="fpill" onClick=${p?.pick} aria-pressed=${p?.on} style="border: 1.5px solid ${p?.border}; background: ${p?.bg}; color: ${p?.fg}">${p?.name}</button>`)}
+</nav>
+
+<section style="background: ${v?.bg}; color: ${v?.fg}; transition: background .5s ease, color .5s ease">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div class=${v?.anim} style="flex: 1.6 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span class="lbl" style="color: ${v?.sub}">${v?.counter} · ${v?.client}</span>
+${v?.hasLogo ? html`<img src=${v?.logo} alt=${v?.logoAlt} style="height: 46px; width: auto; align-self: flex-start; display: block; margin: 4px 0 2px" />` : null}
+<h1 style="margin: 0; font-size: clamp(44px, 5.2vw, 76px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 500">${v?.name}</h1>
+<p style="margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.3; max-width: 560px">${v?.claim}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 36px; padding-top: 10px">
+${(v?.facts || []).map((k) => html`<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: clamp(26px, 2.4vw, 34px); line-height: 1; font-weight: 500; letter-spacing: -0.02em">${k?.n}</span><span class="lbl" style="color: ${v?.sub}">${k?.l}</span></div>`)}
+</div>
+</div>
+<div style="flex: 0 1 240px; min-width: 0; display: flex; justify-content: center">
+<img class=${v?.popAnim} src=${v?.cover} alt=${v?.coverAlt} style="width: 100%; max-width: 230px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; display: block; box-shadow: 0 20px 44px rgba(11,26,48,0.3)" />
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div class=${v?.anim} style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500">${v?.lead}</p>
+<p style="margin: 0; color: #3e4c63">${v?.text}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px">
+${(v?.tags || []).map((t) => html`<span style="border: 1px solid #c9d2e0; color: #0b1a30; font-size: 13px; padding: 5px 12px; border-radius: 999px">${t}</span>`)}
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px">
+${(v?.links || []).map((l) => html`<a href=${l?.url} target="_blank" rel="noopener" class="lp" style="background: #eef6ff; color: #0b1a30; text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px">${l?.label} <span style="color: #ff3e9a">↗</span></a>`)}
+</div>
+</div>
+${v?.hasPlayer ? html`
+<div class="player" style="flex: 0 1 360px; min-width: 0; background: #0b1a30; color: #fafbff; border-radius: 26px; padding: 18px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(11,26,48,0.22)">
+<img src=${v?.pl?.cover} alt=${v?.pl?.coverAlt} style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; display: block" />
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 16px">
+<div style="min-width: 0"><div style="font-size: 19px; font-weight: 500; line-height: 1.2">${v?.pl?.title}</div><div class="lbl" style="color: #aab6c8">${v?.pl?.sub}</div></div>
+<span class="lbl" style="color: #aab6c8; white-space: nowrap">${v?.pl?.cur} / ${v?.pl?.dur}</span>
+</div>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 2px; height: 44px; margin: 14px 0 16px">
+${(v?.pl?.bars || []).map((b) => html`<span class="bar" style="flex: 1; height: ${b?.h}%; background: ${b?.c}; border-radius: 2px"></span>`)}
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" class="jbtn" onClick=${v?.pl?.toggle} style="display: flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 500; padding: 7px 18px 7px 7px; border-radius: 999px; border: none; background: #ff3e9a; color: #0b1a30; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 999px; background: #0b1a30; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d=${v?.pl?.icon} fill="#fafbff"></path></svg></span>${v?.pl?.btn}</button>
+<a href=${v?.pl?.url} target="_blank" rel="noopener" style="color: #d7ebff; font-size: 15px; font-weight: 500; text-decoration: none">${v?.pl?.urlLabel} ↗</a>
+</div>
+<audio src=${v?.pl?.audio} preload="metadata" onTimeUpdate=${v?.pl?.onTime} onEnded=${v?.pl?.onEnd}></audio>
+<div class="lbl" style="color: #aab6c8; margin: 22px 0 6px">(Letzte Folgen)</div>
+${(v?.pl?.eps || []).map((e) => html`<a href=${e?.url} target="_blank" rel="noopener" class="eprow" style="display: flex; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px; border-radius: 12px; color: #fafbff; text-decoration: none"><span style="width: 38px; height: 38px; flex: none; border-radius: 10px; background: #162843; display: flex; align-items: center; justify-content: center; font-size: 19px">${e?.emoji}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 15px; font-weight: 500">${e?.title}</span><span class="lbl" style="color: #aab6c8">${e?.meta}</span></span><span style="color: #ff3e9a">↗</span></a>`)}
+</div>
+` : null}
+</section>
+
+${v?.hasSoon ? html`
+<section style="max-width: 1280px; margin: 0 auto; padding: 8px 40px 40px; box-sizing: border-box">
+<div style="position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 21 / 9; background: #0b1a30">
+<img class="soonimg" src=${v?.soonImg} alt=${v?.soonAlt} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" />
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,48,0) 40%, rgba(11,26,48,0.82) 100%)"></div>
+<div style="position: absolute; left: 32px; right: 32px; bottom: 28px; color: #fafbff; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; background: #ff3e9a; color: #0b1a30; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.02em">Coming soon</span><span style="font-size: clamp(26px, 3vw, 44px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500">${v?.soonTitle}</span></div>
+<span class="lbl" style="color: #d7ebff; max-width: 360px">${v?.soonText}</span>
+</div>
+</div>
+</section>
+` : null}
+
+<section style="background: #0b1a30; color: #fafbff; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 56px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl" style="color: #aab6c8">(Reels und Content)</span><span style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1">Was daraus entstanden ist.</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><span class="lbl" style="color: #aab6c8">${v?.rCounter}</span><button type="button" class="rarrow" onClick=${v?.rPrev} aria-label="Vorheriges Reel">←</button><button type="button" class="rarrow" onClick=${v?.rNext} aria-label="Nächstes Reel">→</button></div>
+</div>
+<div style="position: relative; height: 600px; perspective: 1800px">
+${(v?.reels || []).map((r) => html`
+<div class="rcard" onClick=${r?.pick} style="position: absolute; left: 50%; top: 0; width: 320px; height: 569px; margin-left: -160px; border-radius: 24px; overflow: hidden; background: #162843; transform: ${r?.t}; z-index: ${r?.z}; opacity: ${r?.o}; filter: ${r?.f}; pointer-events: ${r?.pe}; cursor: ${r?.cur}; box-shadow: ${r?.sh}">
+${r?.showImg ? html`<img src=${r?.poster} alt=${r?.alt} style="width: 100%; height: 100%; object-fit: cover; display: block" />` : null}
+${r?.showLoop ? html`<video src=${r?.src} poster=${r?.poster} autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block"></video>` : null}
+${r?.showSound ? html`<video src=${r?.src} poster=${r?.poster} autoplay controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: block"></video>` : null}
+${r?.isIg ? html`<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,48,0.1) 30%, rgba(11,26,48,0.85) 100%); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; padding: 24px"><span style="font-size: 13px; color: #d7ebff">Instagram</span><span style="font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em">${r?.t1}</span><a href=${r?.url} class="igopen" data-ig=${r?.igId} target="_blank" rel="noopener" style="background: #fafbff; color: #0b1a30; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 18px; border-radius: 999px">Reel ansehen ↗</a></div>` : null}
+${r?.hasBadge ? html`<span style="position: absolute; left: 14px; top: 14px; background: #ff3e9a; color: #0b1a30; font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px">${r?.badge}</span>` : null}
+${r?.showSoundBtn ? html`<button type="button" class="rsound" onClick=${r?.sound} style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; font: inherit; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 999px; border: none; background: #ff3e9a; color: #0b1a30; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="#0b1a30"></path></svg>Mit Ton ansehen</button>` : null}
+</div>
+`)}
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 18px; text-align: center">
+<span style="font-size: 20px; font-weight: 500">${v?.rcT}</span>
+<span class="lbl" style="color: #aab6c8">${v?.rcC}</span>
+<div style="display: flex; gap: 6px; margin-top: 14px">${(v?.rDots || []).map((d) => html`<button type="button" class="rdot" onClick=${d?.pick} aria-label=${d?.label} style="width: ${d?.w}px; background: ${d?.c}"></button>`)}</div>
+</div>
+</div>
+</section>
+
+${v?.hasQuote ? html`
+<section style="background: #eef6ff">
+<div style="max-width: 1000px; margin: 0 auto; padding: 44px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<img src=${v?.qPhoto} alt=${v?.qAlt} style="width: 72px; height: 72px; object-fit: cover; border-radius: 999px; display: block; flex: none" />
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 500">${v?.qText}</blockquote>
+<div class="lbl"><span style="font-weight: 500">${v?.qName}</span> <span style="color: #4b5a72">· ${v?.qRole}</span></div>
+</div>
+</div>
+</section>
+` : null}
+
+<section style="background: #0b1a30; color: #fafbff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<nav aria-label="Alle Formate" style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="lbl" style="color: #aab6c8">(Alle Formate)</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+${(v?.pills || []).map((p) => html`<button type="button" class="fpill" onClick=${p?.pick} aria-pressed=${p?.on} style="border: 1.5px solid ${p?.dborder}; background: ${p?.dbg}; color: ${p?.dfg}">${p?.name}</button>`)}
+</div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<span style="font-size: 20px; font-weight: 500">Worauf wartest du?</span>
+<a href="../../index.html#kontakt" class="btn-o lift" style="background: #ff3e9a; color: #0b1a30; text-decoration: none; font-weight: 500; padding: 13px 24px; border-radius: 999px">Projekt anfragen →</a>
+</div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 28px; box-sizing: border-box; border-top: 1px solid #2a3b57; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: #aab6c8">
+<span>Mava Creative Media GmbH · Otto Huber Str. 20, 39012 Meran (BZ) · MwSt.-Nr. IT03221220217</span>
+<span style="display: flex; gap: 18px"><a href="https://www.instagram.com/mava.creative.media" target="_blank" rel="noopener" style="color: #fafbff">Instagram</a><a href="https://www.youtube.com/@MAVA-CreativeMedia" target="_blank" rel="noopener" style="color: #fafbff">YouTube</a><a href="https://www.linkedin.com/company/mava-creativemedia" target="_blank" rel="noopener" style="color: #fafbff">LinkedIn</a><a href="../../impressum.html" style="color: #fafbff">Impressum</a></span>
+</div>
+</section>
+
+</div>`;
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const B = '../../assets/';
+    const pad = (n) => String(n).padStart(2, '0');
+    const mmss = (s) => Math.floor(s / 60) + ':' + pad(Math.floor(s % 60));
+    const SP_TRENKER = 'https://open.spotify.com/show/29aDGcE71t7jax7eIZGWSw';
+    const SP_SVP = 'https://open.spotify.com/show/6BCrY5Bph3DClZphUIImzB';
+    const YT_MM = 'https://www.youtube.com/watch?v=gLm-_adMs3U&t=57s';
+    const Q = {
+      pamer: { text: 'Die Zusammenarbeit mit mava ist kommunikativ ein echter Mehrwert. Sie verstehen es, meine Botschaften authentisch und wirkungsvoll zu platzieren, ohne zu polarisieren. Ihre frischen Ansätze haben meine Reichweite deutlich erhöht und bringen mich immer wieder zum Schmunzeln.', name: 'Rosmarie Pamer', role: 'Landesrätin und Landeshauptmannstellvertreterin', photo: '9cee5faf2bf069e29d9aa1a3b00617c5.jpg' },
+      wind: { text: 'Was ich an der Zusammenarbeit besonders schätze: Sie tauchen wirklich in den Kosmos meiner Figuren ein und verstehen, wie meine Charaktere funktionieren. Das geht weit über reines Filmen hinaus. Sie bringen kreativen Input ein und feilen mit mir an Konzepten – gerade bei Kooperationen mit Werbepartnern ist das eine echte Bereicherung.', name: 'Jakob Windschnur', role: 'Comedian', photo: '91f911885ff4a0db369c151ce97512ab.jpg' },
+      marth: { text: 'Das Polit-Appdate, das wir gemeinsam mit mava regelmäßig veröffentlichen, begeistert viele junge Menschen – nicht zuletzt dank dem wiedererkennbaren Charakter, den mava durch hochwertige Produktionsqualität und guten Ideen mitbringt.', name: 'Thomas Marth', role: 'Youth App', photo: '4639b3a7a8670a61fd923610aae0b362.jpg' },
+      haller: { text: 'Max und Valentin haben tolle Arbeit geleistet – von der sorgfältigen Recherche über die durchdachte Konzeption bis hin zu den hochwertigen Aufzeichnungen. Besonders beeindruckt hat uns ihr Gespür für die Geschichte des Deutschen Ordens.', name: 'Sepp Haller', role: 'Generaldirektor Deutscher Orden', photo: 'dd731d5df9f24e6ff64c1aaacd64d1bd.jpg' }
+    };
+    // pieces: [type v|i, src, poster, title, caption, badge]
+    const F = [
+      { name: 'Trenker Talks', client: 'Luis Trenker', claim: 'Wo Südtiroler Mode auf Gespräch trifft.', bg: '#a3232b', fg: '#fafbff', sub: '#f6d3cf', cover: '0433e5b3d7874e27d4d05e0cc3073bb5.jpg',
+        logo: 'da495ed7c52b9148b007316d785cad13.png',
+        facts: [['12', 'Folgen'], ['1 Mio.+', 'Impressionen auf Instagram'], ['25.000+', 'Likes beim stärksten Reel']],
+        lead: 'Eine Marke wird 30. Kein Jubiläumsband, keine Festrede, sondern zwölf Gespräche, die zeigen, wofür Luis Trenker wirklich steht.',
+        text: 'Luis Trenker steht seit 1995 für langlebige Mode und handgefertigte Schuhe. Unsere Antwort auf 30 Jahre Markengeschichte: ein Podcast mit den spannendsten Stimmen der Region. Konzept, Look, Jingle, Produktion und Social Media aus einer Hand.',
+        tags: ['Podcast-Produktion', 'Branding', 'Jingle', 'Video und Editing', 'Social Media'],
+        links: [['Auf Spotify hören', SP_TRENKER], ['Reel auf Instagram', 'https://www.instagram.com/reel/DPMS9nrDQHG/']],
+        player: { cover: 'e03f8fd5ad86361528bcc3357ea6f9b5.jpg', title: 'Trenker Talks', sub: 'Jingle · mava Sound', audio: '9938849b802fe29449eb3b14b381a39e.mp4', dur: 29.4, url: 'https://open.spotify.com/episode/4T7kF0FP0NH7H7TzgBKhTa', urlLabel: 'Zur Folge',
+          peaks: [55, 59, 53, 57, 62, 56, 94, 66, 59, 72, 97, 85, 58, 78, 86, 68, 80, 50, 70, 80, 94, 78, 82, 47, 45, 87, 72, 96, 88, 90, 84, 86, 97, 56, 51, 79, 89, 92, 79, 94, 99, 100, 94, 56, 51, 80, 52, 63, 32, 24, 16, 13, 12, 12, 12, 12],
+          eps: [['⛷️', 'Gustav Thöni', 'Ski-Legende', 'https://open.spotify.com/episode/4T7kF0FP0NH7H7TzgBKhTa'], ['👔', 'Michi Klemera', 'CEO von Luis Trenker', 'https://open.spotify.com/episode/2X7IYeeXzVXvfXcAa464lb'], ['🎬', 'Hans Sigl', 'Schauspieler', 'https://open.spotify.com/episode/1GZlgLjv0utrGOk4wjK1fY']] },
+        pieces: [['v', '8ba4e1172e9d72687bb795653f94ad95.mp4', '0f73eb54e5886fa3ad5e99ae1e8a66ba.jpg', 'Hans Sigl', 'Reel'], ['v', 'dac187869f7503ac41b3ef3e1809ace3.mp4', '1a73f1341e72326706275403aed9ce9b.jpg', '„Scheißegal, was du anhast“', 'Reel'], ['v', '4c6b6a8a18992ba9175da626478035c1.mp4', '4b073da1927f49eb1f0d0eb780529fde.jpg', 'Reel', 'aus dem Store'], ['ig', 'DPMS9nrDQHG', 'e03f8fd5ad86361528bcc3357ea6f9b5.jpg', 'Reel auf Instagram', 'Trenker Talks auf Instagram'], ['i', '01069d140cc0626b659195d1d68dd7ce.jpg', '', 'Gustav Thöni', 'Episoden-Cover']],
+        quote: null },
+      { name: 'Unverblümt', client: 'SVP · Der Edelweiß-Podcast', claim: 'Politik ohne Floskeln. Unverblümt eben.', bg: '#1b1b1b', fg: '#fafbff', sub: '#c4c4c4', cover: 'cf1f1ec3b4ba7eedd7be9c00d5a15b2f.jpg',
+        facts: [['1×', 'pro Monat'], ['3', 'Formate, eine Mission'], ['100.000+', 'Menschen erreicht']],
+        lead: 'In einer Zeit, in der politische Kommunikation oft laut und polarisierend ist, setzen wir auf Fakten und echte Gespräche.',
+        text: 'Einmal im Monat trifft Landesgeschäftsführer Martin Karl Pircher die Köpfe der Südtiroler Volkspartei. Kein Skript, dafür persönliche Einblicke und klare Positionen. Naming, Cover, Intro, Konzept und Produktion kommen von uns, dazu Reels und Event-Begleitung.',
+        tags: ['Podcast-Produktion', 'Wahlkampf-Begleitung', 'Content Creation', 'Politische Kommunikation', 'Event-Begleitung'],
+        links: [['Auf Spotify hören', SP_SVP], ['Videopodcast auf YouTube', 'https://www.youtube.com/watch?v=kRpPvkSFPiY'], ['Mehr dazu auf salto.bz', 'https://salto.bz/de/article/27082024/je-mehr-desto-besser']],
+        player: { cover: 'c6b88b5666e0ed948d164970d391c89c.jpg', title: 'Unverblümt', sub: 'Intro · Der Edelweiß-Podcast', audio: 'f3d0d21add5e79ef2c6adeb347d8ee75.mp4', dur: 15.6, url: SP_SVP, urlLabel: 'Zur Folge',
+          peaks: [12, 12, 50, 55, 45, 37, 36, 56, 42, 42, 15, 16, 40, 53, 44, 35, 39, 43, 37, 39, 23, 23, 25, 25, 35, 100, 80, 71, 71, 58, 67, 68, 84, 53, 43, 77, 84, 80, 76, 67, 70, 58, 88, 65, 62, 45, 18, 14, 13, 12, 12, 12, 12, 12, 12, 12],
+          eps: [['🌿', 'Rosmarie Pamer', 'Landesrätin'], ['🏔️', 'Arno Kompatscher', 'Landeshauptmann'], ['🗳️', 'Dieter Steger', 'SVP-Obmann']] },
+        pieces: [['i', 'bc029fd2b3388b2bc484a5a4f8afd16a.jpg', '', 'Event-Begleitung', 'für die SVP'], ['v', 'a7ac1baee20377425bfc53f6ae66987a.mp4', '6adc279ba522094a4cf77c77ecf3119a.jpg', 'Rosmarie Pamer', 'Reel'], ['v', '07ff0e475f06e5a0d6ccf6a52a9b7550.mp4', 'f91b91a716de3baa485423920aba058b.jpg', 'Reel', 'aus dem Videopodcast'], ['v', 'f399c13925eca0b4e92ad701f2c07342.mp4', '6194ff4123e00009bbe3fb3b9d43908e.jpg', 'Reel', 'aus dem Videopodcast']],
+        quote: 'pamer' },
+      { name: 'Windschnur', client: 'Comedian Jakob Windschnur', claim: 'Herzlich, widersprüchlich und manchmal einfach absurd.', bg: '#d9d7d2', fg: '#0b1a30', sub: '#4b5a72', cover: '950daef7da269b4c81d9efeeb2b76cde.jpg',
+        facts: [['600K+', 'erreichte Personen pro Reel, mehrmals'], ['1', 'Werbespot für Brimi']],
+        lead: 'Er schlüpft immer wieder in andere Rollen und unterhält das ganze Land. Südtirols beliebtester Newcomer-Comedian.',
+        text: 'Wir filmen, beraten, schreiben Skripte und entwickeln seine Figuren weiter, ohne seine Handschrift zu verlieren. Das gilt auch für Werbepartner: Für Brimi haben wir mit Windschnur einen ganzen Werbespot umgesetzt.',
+        tags: ['Creative Direction', 'Scripting', 'Content Production', 'Reel-Formate', 'Werbespot'],
+        links: [],
+        player: null,
+        pieces: [['v', 'f66d2fa7333c74eea3d758fd1ebe3504.mp4', '2d1b1f27f219d4f2e9c97b259e341b99.jpg', 'Turi', 'Reel'], ['v', 'b35275c6d12747cfb6adc22b03bede1c.mp4', 'ac68fd8fbec19a1009dc9a09015f9ee7.jpg', 'Brimi', 'Werbespot', 'Werbespot'], ['v', '124899146e4bf5aacbb2ffaaf7042dff.mp4', '4ae3e6578d9e3e25b3b22c615b8b0c36.jpg', 'Luis Kalle', 'Reel'], ['i', '52e7df3075d06e97f66697561620012f.jpg', '', 'Jakob Windschnur', 'hinter den Kulissen']],
+        quote: 'wind' },
+      { name: 'Polit-Appdate', client: 'mit dem Jugenddienst Bozen', claim: 'Die monatliche Portion Politik auf deine Ohren.', bg: '#f28c28', fg: '#0b1a30', sub: '#3a2410', cover: 'cd181d1df4e0d54e744c78bfeeec1940.jpg',
+        facts: [['100K+', 'erreichte Personen'], ['10.000', 'Streams pro Folge bei Michl Mittendrin'], ['0 €', 'Werbebudget. Nur Inhalt.']],
+        lead: 'Südtirol, 2023. Landtagswahlen, rund 430.000 Wahlberechtigte. Junge Menschen schauen weg, weil politische Inhalte nicht einladend genug sind.',
+        text: 'Angefangen hat alles mit Michl Mittendrin, unserem Podcast zu den Landtagswahlen: sechs Folgen, im Schnitt 10.000 Streams pro Folge. Daraus ist mit dem Jugenddienst Bozen das Polit-Appdate entstanden. Schnelle Schnitte, klare Sprache, keine Vereinfachung.',
+        tags: ['Social Media', 'Content Strategy', 'Editing', 'Jingle', 'Politische Kommunikation'],
+        links: [['Polit-Appdate hören', 'https://politappdate.mava-creativemedia.com/'], ['Auch auf salto.bz', 'https://salto.bz/de/polit-appdate']],
+        player: { cover: '14e2dcabb20f2cc53e2075ba5fd31ad6.jpg', title: 'Michl Mittendrin', sub: 'Jingle · Der Wahl-Podcast', audio: '3d93754c246e012c0fade591f3d2cc68.mp4', dur: 18.2, url: YT_MM, urlLabel: 'Zur Folge',
+          peaks: [12, 14, 44, 44, 43, 44, 44, 43, 41, 44, 42, 37, 42, 41, 37, 37, 37, 34, 41, 37, 41, 40, 42, 43, 42, 32, 100, 98, 60, 97, 96, 58, 97, 96, 60, 97, 97, 57, 96, 96, 56, 96, 96, 55, 96, 95, 57, 97, 92, 41, 22, 18, 16, 15, 14, 13],
+          eps: [['🗳️', 'Arno Kompatscher', 'Folge 6'], ['🍔', 'Burger', 'Folge 4'], ['🎤', 'Florian Pallua', 'Folge 3'], ['👫', 'Katha und Tom', 'Folge 2']] },
+        pieces: [['i', '6ad44d93b329632d9ed3aa12609b7f72.jpg', '', 'Der erste Kuss', 'Polit-Appdate, Folgen-Cover'], ['v', '6fda540754032f5748bdbffcf48d6e94.mp4', '5bae2186dee7cb28d28852e75641a0a5.jpg', 'Florian Pallua', 'Michl Mittendrin, Folge 3'], ['v', 'e94a557cf3a6cecbfc81c2ac6a01915a.mp4', '92429e1782e84f345ad4359983da97fb.jpg', 'Katha und Tom', 'Michl Mittendrin, Folge 2'], ['v', 'b260e95443951228fe1035dd9083c94c.mp4', '988a1d5922e93e7f3e5ce9cbe938989c.jpg', 'Burger', 'Michl Mittendrin, Folge 4'], ['v', '610ad9e1802be11705e7aa827eaa3166.mp4', '98791899f36d12e5b98a094ea9272a43.jpg', 'Tourismus', 'Polit-Appdate, Ankündigung']],
+        quote: 'marth' },
+      { name: 'Deutscher Orden', client: 'mit dem Krankenhaus St. Josef', claim: '800 Jahre Geschichte. Kein Staub.', bg: '#e8e0d2', fg: '#0b1a30', sub: '#4b5a72', cover: '34be9142864c5cf0c774538714ce6af3.jpg',
+        facts: [['Film', 'Gespräche und Porträts'], ['Reels', 'für Social Media'], ['St. Josef', 'Gesundheit verständlich']],
+        lead: 'Sorgfältige Recherche, durchdachte Konzeption und hochwertige Aufzeichnungen: So erzählen wir die Geschichte des Deutschen Ordens.',
+        text: 'Wir führen Gespräche mit Hochmeister Frank Bayard, den Althochmeistern Bruno Platter und Arnold Wieland und Pater Stefan Walder und machen daraus Filme und Reels. Für das Krankenhaus St. Josef übersetzen wir Gesundheitsthemen in kurze Formate, von der Augenheilkunde bis zu Allergien.',
+        tags: ['Recherche', 'Konzeption', 'Interviews', 'Film', 'Reels'],
+        links: [],
+        player: null,
+        soon: { img: 'fc59e353bcce6ec91b636fff43a0e54b.jpg', title: 'Der Film mit Pater Stefan Walder', text: 'Unser erster langer Film für den Deutschen Orden. Bald hier zu sehen.' },
+        pieces: [['v', '3f8b6b378c0d88fe4f1a24822dbf9a17.mp4', '4ecfde5e9164cb60b037b7557ce3b14b.jpg', 'Althochmeister Bruno Platter', 'Regionen gestaltet'], ['v', 'd74602078e95b1dec1810cdb432e8382.mp4', 'c0d5cddf529c4485a1ebc095210bb1bf.jpg', 'Althochmeister Bruno Platter', 'Der Anfang des Ordens'], ['v', 'e491566cc80bd93163d6e9f58ff5d49d.mp4', '293fe438ac961ccd77220c1e61a576c2.jpg', 'St. Josef', 'Allergien: Die Fakten'], ['v', 'a78e182211354f7c1400d5cbf02976fd.mp4', '1f89e887569da37c1612c64abee20c6c.jpg', 'St. Josef', 'Augen lasern?']],
+        quote: 'haller' }
+    ];
+    const i = st.f ?? 2;
+    const f = F[i];
+    const q = f.quote ? Q[f.quote] : null;
+    const par = (st.n ?? 0) % 2;
+    const stopAudio = () => { try { document.querySelectorAll('.player audio').forEach((a) => a.pause()); } catch (e) {} };
+    const go = (k) => { stopAudio(); this.setState({ f: k, n: (st.n ?? 0) + 1, jT: 0, jPlay: false, ri: null, rs: false }); };
+    const nR = f.pieces.length;
+    const ri = Math.min(st.ri ?? Math.floor((nR - 1) / 2), nR - 1);
+    const pl = f.player;
+    const jT = st.jT ?? 0;
+    const prog = pl ? Math.min(1, jT / pl.dur) : 0;
+    const PLAY = 'M8 5v14l11-7z';
+    const PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
+    return {
+      pills: F.map((x, k) => ({ name: x.name, on: k === i ? 'true' : 'false', pick: () => { if (k !== i) location.href = '../' + x.name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/'; }, bg: k === i ? '#0b1a30' : 'transparent', fg: k === i ? '#fafbff' : '#0b1a30', border: k === i ? '#0b1a30' : '#c9d2e0', dbg: k === i ? '#d7ebff' : 'transparent', dfg: k === i ? '#0b1a30' : '#fafbff', dborder: k === i ? '#d7ebff' : '#2a3b57' })),
+      bg: f.bg, fg: f.fg, sub: f.sub,
+      anim: par ? 'roll-b' : 'roll-a',
+      popAnim: par ? 'pop-b' : 'pop-a',
+      counter: pad(i + 1) + ' / ' + pad(F.length),
+      client: f.client, name: f.name, claim: f.claim,
+      hasLogo: !!f.logo, logo: f.logo ? B + f.logo : '', logoAlt: f.client + ' Logo',
+      facts: f.facts.map((x) => ({ n: x[0], l: x[1] })),
+      cover: B + f.cover, coverAlt: 'Bild zu ' + f.name,
+      lead: f.lead, text: f.text, tags: f.tags,
+      links: f.links.map((l) => ({ label: l[0], url: l[1] })),
+      hasPlayer: !!pl,
+      pl: pl ? {
+        cover: B + pl.cover, coverAlt: 'Cover von ' + pl.title, title: pl.title, sub: pl.sub,
+        audio: B + pl.audio, url: pl.url, urlLabel: pl.urlLabel,
+        cur: mmss(jT), dur: mmss(pl.dur),
+        btn: st.jPlay ? 'Pause' : 'Jingle abspielen', icon: st.jPlay ? PAUSE : PLAY,
+        bars: pl.peaks.map((h, bi) => ({ h: h, c: (bi + 0.5) / pl.peaks.length <= prog ? '#ff3e9a' : '#2a3b57' })),
+        eps: pl.eps.map((e) => ({ emoji: e[0], title: e[1], meta: e[2], url: e[3] || pl.url })),
+        toggle: (e) => {
+          const a = e.currentTarget.closest('.player').querySelector('audio');
+          if (!a) return;
+          if (a.paused) { a.play(); this.setState({ jPlay: true }); } else { a.pause(); this.setState({ jPlay: false }); }
+        },
+        onTime: (e) => this.setState({ jT: e.currentTarget.currentTime }),
+        onEnd: () => this.setState({ jPlay: false, jT: 0 })
+      } : { cover: '', coverAlt: '', title: '', sub: '', audio: '', url: '#', urlLabel: '', cur: '', dur: '', btn: '', icon: PLAY, bars: [], eps: [], toggle: () => {}, onTime: () => {}, onEnd: () => {} },
+      hasSoon: !!f.soon,
+      soonImg: f.soon ? B + f.soon.img : '', soonAlt: f.soon ? f.soon.title : '', soonTitle: f.soon ? f.soon.title : '', soonText: f.soon ? f.soon.text : '',
+      reels: f.pieces.map((p, k) => {
+        const d = k - ri; const ad = Math.abs(d); const sg = d < 0 ? -1 : 1;
+        const tx = ad === 0 ? 0 : sg * (ad === 1 ? 290 : 500 + (ad - 2) * 150);
+        const sc = [1, 0.8, 0.64, 0.52][Math.min(ad, 3)];
+        const ry = ad === 0 ? 0 : -sg * 16;
+        const act = ad === 0; const vid = p[0] === 'v';
+        return {
+          t: 'translateX(' + tx + 'px) scale(' + sc + ') rotateY(' + ry + 'deg)', z: 20 - ad, o: ad > 2 ? 0 : 1, pe: ad > 2 ? 'none' : 'auto',
+          f: act ? 'none' : 'brightness(0.5) saturate(0.8)', cur: act ? 'default' : 'pointer', sh: act ? '0 40px 90px rgba(0,0,0,0.5)' : '0 20px 40px rgba(0,0,0,0.3)',
+          pick: () => { if (!act) this.setState({ ri: k, rs: false }); },
+          showImg: !vid || !act, showLoop: vid && act && !st.rs, showSound: vid && act && !!st.rs, showSoundBtn: vid && act && !st.rs,
+          sound: (e) => { e.stopPropagation(); this.setState({ rs: true }); },
+          isIg: p[0] === 'ig', url: p[0] === 'ig' ? 'https://www.instagram.com/reel/' + p[1] + '/' : '', igId: p[0] === 'ig' ? p[1] : '', t1: p[3],
+          src: vid ? B + p[1] : '', poster: p[0] === 'i' ? B + p[1] : B + p[2], alt: p[3] + ', ' + p[4],
+          hasBadge: !!p[5], badge: p[5] || ''
+        };
+      }),
+      rCounter: pad(ri + 1) + ' / ' + pad(nR),
+      rPrev: () => this.setState({ ri: (ri - 1 + nR) % nR, rs: false }),
+      rNext: () => this.setState({ ri: (ri + 1) % nR, rs: false }),
+      rcT: f.pieces[ri][3], rcC: f.pieces[ri][4],
+      rDots: f.pieces.map((p, k) => ({ pick: () => this.setState({ ri: k, rs: false }), label: 'Reel ' + (k + 1), w: k === ri ? 24 : 8, c: k === ri ? '#ff3e9a' : '#2a3b57' })),
+      hasQuote: !!q,
+      qPhoto: q ? B + q.photo : '', qAlt: q ? 'Porträt von ' + q.name : '', qText: q ? '„' + q.text + '“' : '', qName: q ? q.name : '', qRole: q ? q.role : ''
+    };
+  }
+}
+render(h(Component, {}), document.getElementById('app'));
+})();
+</script>
+<style>
+.igov{position:fixed;inset:0;z-index:1000;background:rgba(11,26,48,.92);display:flex;align-items:center;justify-content:center;font-family:Urbanist,system-ui,sans-serif}
+.igbox{position:relative;width:400px;max-width:92vw}
+.igbox iframe{width:100%;height:min(82vh,720px);border:0;border-radius:16px;background:#fff;display:block}
+.igbox p{margin:10px 0 0;color:#aab6c8;font-size:13px;text-align:center}
+.igx{position:absolute;top:-48px;right:0;font:inherit;font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;border:none;background:#fafbff;color:#0b1a30;cursor:pointer}
+</style>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.igopen');
+  if (!a) return;
+  e.preventDefault();
+  var id = a.getAttribute('data-ig');
+  var ov = document.createElement('div');
+  ov.className = 'igov';
+  ov.innerHTML = '<div class="igbox"><button type="button" class="igx">\u2715 Schlie\u00dfen</button><iframe src="https://www.instagram.com/reel/' + id + '/embed/" allowfullscreen scrolling="no" title="Instagram Reel"></iframe><p>Inhalt von Instagram, geladen nach deinem Klick.</p></div>';
+  ov.addEventListener('click', function (ev) { if (ev.target === ov || ev.target.classList.contains('igx')) ov.remove(); });
+  document.body.appendChild(ov);
+});
+</script>
+</body>
+</html>

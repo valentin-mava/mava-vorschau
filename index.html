@@ -246,7 +246,7 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <div class="hdrstick">
 <header class="hdr">
 <a href="#hero" class="hdr-logo" aria-label="mava, zum Seitenanfang"><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" /></a>
-<nav class="hdr-nav" aria-label="Hauptmenü"><a href="#formate">Formate</a><a href="#leistungen">Leistungen</a><a href="#referenzen">Referenzen</a><a href="#team">Über uns</a></nav>
+<nav class="hdr-nav" aria-label="Hauptmenü"><a href="#was">Was</a><a href="#wow">Wow</a><a href="#wie">Wie</a><a href="#wer">Wer</a></nav>
 <a href="#kontakt" class="pill pill-pink">Projekt anfragen</a>
 </header>
 </div>
@@ -266,7 +266,7 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <p style="margin: 0; font-size: 20px; line-height: 1.5; color: rgba(250,251,255,.86); max-width: 560px">Schluss mit Buzzword-Bingo und Algorithmus-Akrobatik! Wir haben Ohr und Auge für inspirierende Geschichten – und wissen auch eine Kamera zu bedienen.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#kontakt" class="pill pill-pink">Projekt anfragen →</a>
-<a href="#formate" class="pill pill-light">Zu den Formaten</a>
+<a href="#was" class="pill pill-light">Zu den Formaten</a>
 </div>
 </div>
 </div>
@@ -312,7 +312,7 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 </div>
 </section>
 
-<section id="formate" class="scr">
+<section id="was" class="scr" aria-label="Was: Formate">
 <div style="min-height: inherit; padding: 112px 0 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
 <div style="width: 100%; max-width: 1440px; margin: 0 auto 32px; padding: 0 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -329,7 +329,7 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <div class="fmscroll" onScroll=${v?.fmScroll} onMouseDown=${v?.fmDown} onMouseMove=${v?.fmMove} onMouseUp=${v?.fmUp} onMouseLeave=${v?.fmUp}>
 <div class="fmrow">
 ${(v?.formats || []).map((f) => html`
-<a href="format.html?name=${f?.name}" class="fmcard" onClick=${f?.click} onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} aria-label="${f?.name}: Format ansehen" style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px; color: #0b1a30; text-decoration: none">
+<a href="was/${f?.slug}/" class="fmcard" onClick=${f?.click} onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} aria-label="${f?.name}: Format ansehen" style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px; color: #0b1a30; text-decoration: none">
 <div class="fmsurf" style="position: relative; height: 350px; border-radius: 24px; overflow: hidden; background: ${f?.surf}">
 ${(f?.pieces || []).map((p) => html`
 ${p?.isImg ? html`<img class="pc" src=${p?.src} alt=${p?.alt} draggable="false" style="width: ${p?.w}px; height: ${p?.h}px; transform: ${p?.t}; z-index: ${p?.z}" />` : null}
@@ -354,7 +354,7 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 </div>
 </section>
 
-<section id="referenzen" class="scr" style="overflow: hidden">
+<section id="wow" class="scr" aria-label="Wow: Referenzen" style="overflow: hidden">
 <img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; right: -130px; bottom: -160px; width: 560px; height: auto; opacity: 0.035; pointer-events: none" />
 <div class="scr-in" style="position: relative; max-width: 1180px; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
@@ -384,7 +384,7 @@ ${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=$
 </section>
 
 
-<section id="leistungen" class="scr" style="overflow: hidden">
+<section id="wie" class="scr" aria-label="Wie: Leistungen" style="overflow: hidden">
 <img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; left: -120px; bottom: -150px; width: 620px; height: auto; opacity: 0.035; pointer-events: none" />
 <div class="scr-in" style="position: relative; padding-top: 112px; padding-bottom: 48px">
 <div style="padding-bottom: 24px; border-bottom: 1px solid #dde3ee">
@@ -432,7 +432,7 @@ ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} 
 </div>
 </section>
 
-<section id="team" class="scr" style="background: #0b1a30; color: #fafbff">
+<section id="wer" class="scr" aria-label="Wer: Über uns" style="background: #0b1a30; color: #fafbff">
 <div class="scr-in">
 <div style="display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <div style="flex: 0 0 440px; min-width: 0">
@@ -503,6 +503,12 @@ class Component extends DCLogic {
       this.io.observe(el);
     }, 60);
     this.heroFallback = setTimeout(() => this.setState({ heroIn: true }), 15000);
+    try {
+      if (location.hash === '#studio') {
+        this.setState({ svc: 2, svcN: 1 });
+        setTimeout(() => { const w = document.getElementById('wie'); if (w) w.scrollIntoView(); }, 120);
+      }
+    } catch (e) {}
     this.timer = setInterval(() => {
       const st = this.state || {};
       const g = st.gIdx ?? 0;
@@ -560,7 +566,7 @@ class Component extends DCLogic {
         return { isImg: kind !== 'ph', isPh: kind === 'ph', src: id ? B + id : '', alt: 'Content Piece aus ' + f.name, w: sq ? 210 : 170, h: sq ? 210 : 302, z: i + 1, t: 'translate(-50%, -50%) translate(' + dx + 'px, ' + dy + 'px) rotate(' + r + 'deg)' };
       });
       const real = f.pieces.filter((p) => p[1] !== 'ph').length;
-      return { name: f.name, client: f.client, line: f.line, fact: f.fact, bg: f.bg, surf: hov ? f.bg : 'rgba(11,26,48,.06)', dot: f.bg, pieces, count: real + ' Content Pieces', click: (e) => { if (this._fmMoved) e.preventDefault(); }, enter: () => this.setState({ fmHover: fi }), leave: () => this.setState({ fmHover: null }) };
+      return { name: f.name, client: f.client, line: f.line, fact: f.fact, bg: f.bg, surf: hov ? f.bg : 'rgba(11,26,48,.06)', dot: f.bg, slug: f.name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), pieces, count: real + ' Content Pieces', click: (e) => { if (this._fmMoved) e.preventDefault(); }, enter: () => this.setState({ fmHover: fi }), leave: () => this.setState({ fmHover: null }) };
     });
     const fm = st.fm ?? 0;
 
