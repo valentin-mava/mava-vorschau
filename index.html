@@ -288,7 +288,8 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <div style="font-size: 15px; color: #4b5a72">Sagt zumindest die Mama.</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
-<a href="https://open.spotify.com/show/3xmXxt1YsPBAJqMbSqzlav" target="_blank" rel="noopener" class="pill pill-pink">Auf Spotify anhören ↗</a>
+<a href="was/bernardi-zischg/" class="pill pill-pink">Zum Projekt →</a>
+<a href="https://open.spotify.com/show/3xmXxt1YsPBAJqMbSqzlav" target="_blank" rel="noopener" class="pill pill-line">Auf Spotify anhören ↗</a>
 <a href="https://www.youtube.com/watch?v=xrjs1f4H0o4&list=PL1UNxZRXE2FFjFCDN-1EWQJqNrjtcShEp" target="_blank" rel="noopener" class="pill pill-line">Auf YouTube ansehen ↗</a>
 </div>
 </div>
@@ -548,10 +549,12 @@ class Component extends DCLogic {
 
     const fmData = [
       { name: 'Trenker Talks', client: 'Luis Trenker', line: '„30 Jahre Marke. 12 Gespräche. Eine Stimme.“', fact: '1 Mio.+ Impressionen', bg: '#a3232b', pieces: [['4b073da1927f49eb1f0d0eb780529fde.jpg', 'r'], ['01069d140cc0626b659195d1d68dd7ce.jpg', 'r'], ['0f73eb54e5886fa3ad5e99ae1e8a66ba.jpg', 'r'], ['e03f8fd5ad86361528bcc3357ea6f9b5.jpg', 's']] },
-      { name: 'Unverblümt', client: 'SVP', line: '„Politik ohne Floskeln. Unverblümt eben.“', fact: 'Monatlicher Videopodcast', bg: '#1b1b1b', pieces: [['6adc279ba522094a4cf77c77ecf3119a.jpg', 'r'], ['f91b91a716de3baa485423920aba058b.jpg', 'r'], ['c6b88b5666e0ed948d164970d391c89c.jpg', 's']] },
-      { name: 'Windschnur', client: 'Comedian Jakob Windschnur', line: '„Wir nehmen ihn ernst, damit ihr lachen könnt.“', fact: '600.000+ pro Reel', bg: '#d9d7d2', pieces: [['ac68fd8fbec19a1009dc9a09015f9ee7.jpg', 'r'], ['2d1b1f27f219d4f2e9c97b259e341b99.jpg', 'r'], ['950daef7da269b4c81d9efeeb2b76cde.jpg', 's']] },
-      { name: 'Polit-Appdate', client: 'mit Youth Info', line: '„Politik, die man freiwillig anhört.“', fact: 'Aus Michl Mittendrin', bg: '#f28c28', pieces: [['92429e1782e84f345ad4359983da97fb.jpg', 'r'], ['98791899f36d12e5b98a094ea9272a43.jpg', 'r'], ['14e2dcabb20f2cc53e2075ba5fd31ad6.jpg', 's'], ['cd181d1df4e0d54e744c78bfeeec1940.jpg', 's']] },
-      { name: 'Deutscher Orden', client: 'mit dem Krankenhaus St. Josef', line: '„800 Jahre Geschichte. Kein Staub.“', fact: 'Film coming soon', bg: '#e8e0d2', pieces: [['c0d5cddf529c4485a1ebc095210bb1bf.jpg', 'r'], ['1f89e887569da37c1612c64abee20c6c.jpg', 'r'], ['293fe438ac961ccd77220c1e61a576c2.jpg', 'r'], ['34be9142864c5cf0c774538714ce6af3.jpg', 'r']] }
+      { name: 'SVP', client: 'Südtiroler Volkspartei', line: '„Politik ohne Floskeln. Unverblümt eben.“', fact: 'Unverblümt und mehr', bg: '#141414', pieces: [['a93419524d7f717857a101c236975dfb.jpg', 'r'], ['6adc279ba522094a4cf77c77ecf3119a.jpg', 'r'], ['6d50690cd888abdf11d2fab8d2d634fe.jpg', 'r'], ['c6b88b5666e0ed948d164970d391c89c.jpg', 's']] },
+      { name: 'Michl Mittendrin', client: 'Der Wahl-Podcast 2023', line: '„Politik für alle, die sonst wegschauen.“', fact: '10.000 Streams pro Folge', bg: '#62392b', pieces: [['5bae2186dee7cb28d28852e75641a0a5.jpg', 'r'], ['0e1c93f51650bd54100fffc967fb0f36.jpg', 'r'], ['92429e1782e84f345ad4359983da97fb.jpg', 'r'], ['14e2dcabb20f2cc53e2075ba5fd31ad6.jpg', 's']] },
+      { name: 'Polit-Appdate', client: 'mit dem Jugenddienst Bozen', line: '„Politik, die man freiwillig anhört.“', fact: '100K+ erreichte Personen', bg: '#dc652c', pieces: [['21eb50cef957af258eee9de44722e889.jpg', 'r'], ['dbf7225ecddfebc369dcdb2a79830340.jpg', 'r'], ['1495892592103914e928e13066f55875.jpg', 'r'], ['2eb908ff242760b83c631e9031097ccf.jpg', 's']] },
+      { name: 'Windschnur', client: 'Comedian Jakob Windschnur', line: '„Wir nehmen ihn ernst, damit ihr lachen könnt.“', fact: '600.000+ pro Reel', bg: '#050505', pieces: [['ac68fd8fbec19a1009dc9a09015f9ee7.jpg', 'r'], ['2d1b1f27f219d4f2e9c97b259e341b99.jpg', 'r'], ['950daef7da269b4c81d9efeeb2b76cde.jpg', 's']] },
+      { name: 'Deutscher Orden', client: 'Der Deutsche Orden im Gespräch', line: '„800 Jahre Geschichte. Kein Staub.“', fact: 'Film coming soon', bg: '#0e0e0e', pieces: [['3712ee4787205bb347583daf07f96307.jpg', 'r'], ['4ecfde5e9164cb60b037b7557ce3b14b.jpg', 'r'], ['422e19b870b4a7d4c6d975055e49f2c5.jpg', 'r'], ['c5ee4964ad68dd924ff6d6fe7cf627b2.jpg', 'r']] },
+      { name: 'St. Josef', client: 'Krankenhaus St. Josef', line: '„Gesundheit, die man versteht.“', fact: 'Augen und Allergien', bg: '#9b8b7a', pieces: [['5f44cea198032654902f391b64c436fa.jpg', 'r'], ['be8f50b580404ab4843e09ff94e21f20.jpg', 'r'], ['bcf5d657d310d794474da761353ca2a4.jpg', 'r'], ['478055467040ecd13a62b1da9d85d5e0.jpg', 's']] }
     ];
     const fh = st.fmHover;
     const formats = fmData.map((f, fi) => {
