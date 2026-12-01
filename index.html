@@ -200,6 +200,129 @@ a{color:#0b1a30}a:hover{color:#ff3e9a}
 .cface.f2{transform:rotateY(90deg) translateZ(220px)}
 @keyframes cubeA{0%{transform:translateZ(-220px) rotateY(0)}50%{transform:translateZ(-360px) rotateY(-45deg) rotateX(4deg)}100%{transform:translateZ(-220px) rotateY(-90deg)}}
 @keyframes cubeB{0%{transform:translateZ(-220px) rotateY(0)}50%{transform:translateZ(-360px) rotateY(-45deg) rotateX(4deg)}100%{transform:translateZ(-220px) rotateY(-90deg)}}
+/* ---------------------------------------------------------------- mobile (Handy) */
+.mnav-btn,.mmenu,.mbr,.monly,.svcseg{display:none}
+@media (max-width: 760px){
+html{scroll-snap-type:none}
+.scr{min-height:0}
+#intro{min-height:100vh;min-height:100svh}
+.scr-in{padding:84px 20px 56px;min-height:0}
+.pill{font-size:15px;padding:14px 20px}
+.pill-sm{font-size:14px;padding:11px 16px}
+/* header + menu */
+.hdr{top:10px;left:12px;right:12px;height:56px;padding:0 6px 0 18px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hdr.hdr-hide{transform:translateY(-84px)}
+.hdr-nav,.hdr>.pill{display:none}
+.hdr-logo img{height:21px}
+.mnav-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border-radius:999px;border:none;background:#ff3e9a;cursor:pointer;padding:0}
+.mnav-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#0b1a30}
+.mmenu{display:flex;position:fixed;inset:0;z-index:200;background:#0b1a30;color:#fafbff;flex-direction:column;padding:10px 12px 28px;box-sizing:border-box;overflow-y:auto;animation:mmIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mmIn{from{opacity:0}to{opacity:1}}
+.mmenu-top{flex:none;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 18px}
+.mmenu-top img{height:21px;width:auto;display:block;filter:brightness(0) invert(1)}
+.mnav-x{width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(250,251,255,.45);background:transparent;color:#fafbff;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.mmenu-nav{display:flex;flex-direction:column;padding:24px 8px 0}
+.mmenu-nav a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0 14px;border-bottom:1px solid #22344f;color:#fafbff;text-decoration:none;font-size:46px;line-height:1;font-weight:500;letter-spacing:-.035em;animation:mmL .5s cubic-bezier(.2,.8,.2,1) both}
+.mmenu-nav a:nth-child(2){animation-delay:.05s}.mmenu-nav a:nth-child(3){animation-delay:.1s}.mmenu-nav a:nth-child(4){animation-delay:.15s}
+.mmenu-nav a small{font-size:14px;letter-spacing:0;font-weight:400;color:#aab6c8;text-align:right}
+.mmenu-nav a:active,.mmenu-nav a:hover{color:#ff3e9a}
+@keyframes mmL{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mmenu-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:32px 8px 0}
+.mmenu-foot .pill-pink{justify-content:center;padding:16px 20px}
+.mmenu-row{display:flex;flex-wrap:wrap;gap:8px}
+/* intro */
+.fw{font-size:17vw}
+.fico{height:20.5vw}
+.fwm{height:11.3vw}
+.flock{gap:3.6vw}
+.cue{bottom:28px}
+/* hero */
+.hin{padding:0 20px 30px !important;gap:20px !important}
+.heroh{font-size:15.4vw !important;white-space:normal;line-height:1.02 !important}
+.mbr{display:inline}
+.hsub{display:none}
+.hbtns{gap:10px !important;flex-wrap:nowrap !important}
+.hbtns .pill{font-size:14px;padding:13px 16px}
+.hshade{background:linear-gradient(180deg,rgba(11,26,48,.55) 0%,rgba(11,26,48,0) 15%,rgba(11,26,48,0) 56%,rgba(11,26,48,.92) 82%)}
+.monly{display:block}
+.mintro{background:#0b1a30;color:rgba(250,251,255,.86);padding:6px 20px 48px}
+.mintro p{margin:0;font-size:19px;line-height:1.5}
+/* das mava original */
+#bz .scr-in{padding-top:56px}
+.bzrow{gap:36px !important}
+#bz h2{font-size:36px !important}
+.bzcover{width:56px !important;height:56px !important;border-radius:12px !important}
+.bzclaim{font-size:22px !important}
+.bzstim{font-size:25px !important}
+.bzbtns{gap:10px !important}
+.bzcard{padding:34px 10px 26px !important;gap:10px !important;flex-wrap:nowrap !important;border-radius:24px !important;flex-basis:auto !important}
+.bzcard figure img{width:84px !important;height:84px !important;border-width:3px !important}
+.bzcard figure:not(.bzg){margin-top:14px !important}
+.bzcard .bzg img,.bzcard .bzg .gring{width:112px !important;height:112px !important}
+.bzcard .bzg .gring{margin-left:-56px !important}
+.bzcard figcaption{font-size:13px !important}
+.bzcard .floaty{width:150px !important}
+/* was: formate */
+.fmwrap{padding:84px 0 40px !important}
+.fmhead{padding:0 20px !important;margin-bottom:22px !important}
+.fmhead h2{font-size:30px !important}
+.fmarrows{display:none !important}
+.fmscroll{scroll-padding-left:20px}
+.fmrow{gap:12px;padding:0 20px}
+.fmcard{width:calc(100vw - 64px) !important;max-width:420px;gap:10px !important}
+.fmsurf{height:240px !important;border-radius:18px !important}
+.fmcard .fmbtn{display:none}
+.fmname{font-size:22px !important}
+.fmline{flex-wrap:wrap;gap:8px !important}
+.fmline p{font-size:16px !important}
+.fmbar{margin:28px 20px 0}
+/* wie */
+.wiein{padding-top:84px !important;padding-bottom:56px !important}
+.svcnum,.svcwords{display:none !important}
+.svcseg{display:flex;margin-top:22px;padding:4px;border:1.5px solid #0b1a30;border-radius:999px;gap:2px}
+.svcseg button{flex:1;font:inherit;font-size:14px;font-weight:500;letter-spacing:.06em;line-height:1;padding:13px 0;border:none;border-radius:999px;background:transparent;color:#0b1a30;cursor:pointer;transition:background .25s ease,color .25s ease}
+.svcseg button[aria-pressed="true"]{background:#0b1a30;color:#fafbff}
+.svcrow{margin-top:20px !important;gap:20px !important}
+.svccol{flex:1 1 100% !important}
+/* wow: referenzen */
+.wowin{gap:32px !important}
+.refrow{gap:30px !important}
+.refpic{flex:0 0 auto !important;margin:0 auto}
+.refcirc{width:200px !important;height:200px !important}
+.refq{font-size:104px !important;right:-14px !important;top:-30px !important}
+.refbody{flex:1 1 100% !important;gap:20px !important}
+.refbq{min-height:0 !important;font-size:18px !important}
+/* partner + gaeste */
+.partin{gap:20px !important}
+.wallgrid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}
+.wallgrid>div:nth-child(10){display:none}
+.ftile{height:84px;border-radius:12px}
+.ftile:hover{transform:none;box-shadow:none}
+.gcard{padding:26px 22px !important;flex-direction:column;align-items:flex-start !important;gap:14px !important;border-radius:20px !important}
+.gcard>div>span{font-size:18px !important}
+.gright{text-align:left !important;width:100%}
+.gname{font-size:30px !important;min-height:2em;display:flex;align-items:flex-end}
+/* wer */
+#wer .scr-in{padding-top:72px}
+.werrow{gap:32px !important}
+.werpic{flex:1 1 100% !important;display:flex;justify-content:center}
+.werbox{width:320px !important;height:400px !important;border-radius:20px !important}
+.werbox .cube{transform:translateZ(-160px) rotateY(-90deg)}
+.werbox .cface.f1{transform:translateZ(160px)}
+.werbox .cface.f2{transform:rotateY(90deg) translateZ(160px)}
+.werbox .pfa .cube{animation-name:cubeAm}.werbox .pfb .cube{animation-name:cubeBm}
+.werh{font-size:36px !important}
+.werlead{font-size:19px !important}
+/* kontakt */
+.krow{gap:36px !important;padding-bottom:56px !important}
+.kh{font-size:42px !important}
+.topicrow{flex-wrap:nowrap !important;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.topicrow::-webkit-scrollbar{display:none}
+.topicrow button{flex:none}
+.footin{padding:28px 20px 32px !important;gap:36px !important}
+}
+@keyframes cubeAm{0%{transform:translateZ(-160px) rotateY(0)}50%{transform:translateZ(-260px) rotateY(-45deg) rotateX(4deg)}100%{transform:translateZ(-160px) rotateY(-90deg)}}
+@keyframes cubeBm{0%{transform:translateZ(-160px) rotateY(0)}50%{transform:translateZ(-260px) rotateY(-45deg) rotateX(4deg)}100%{transform:translateZ(-160px) rotateY(-90deg)}}
 </style>
 </head>
 <body>
@@ -244,12 +367,21 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 
 <div>
 <div class="hdrstick">
-<header class="hdr">
+<header class="hdr ${v?.hdrCls}">
 <a href="#intro" class="hdr-logo" aria-label="mava, zurück zu Home"><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" /></a>
 <nav class="hdr-nav" aria-label="Hauptmenü"><a href="#was">Was</a><a href="#wie">Wie</a><a href="#wow">Wow</a><a href="#wer">Wer</a></nav>
 <a href="#kontakt" class="pill pill-pink">Projekt anfragen</a>
+<button type="button" class="mnav-btn" onClick=${v?.menuToggle} aria-label="Menü öffnen" aria-expanded=${v?.menuExp}><span></span><span></span></button>
 </header>
 </div>
+${v?.menuOpen ? html`<div class="mmenu" role="dialog" aria-modal="true" aria-label="Menü">
+<div class="mmenu-top"><a href="#intro" onClick=${v?.menuClose} aria-label="mava, zurück zu Home"><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" /></a><button type="button" class="mnav-x" onClick=${v?.menuClose} aria-label="Menü schließen"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"></path></svg></button></div>
+<nav class="mmenu-nav" aria-label="Hauptmenü"><a href="#was" onClick=${v?.menuClose}>Was<small>Projekte und Formate</small></a><a href="#wie" onClick=${v?.menuClose}>Wie<small>Podcast, Video, Studio</small></a><a href="#wow" onClick=${v?.menuClose}>Wow<small>Stimmen und Partner</small></a><a href="#wer" onClick=${v?.menuClose}>Wer<small>Zwei Brüder aus Meran</small></a></nav>
+<div class="mmenu-foot">
+<a href="#kontakt" onClick=${v?.menuClose} class="pill pill-pink">Projekt anfragen →</a>
+<div class="mmenu-row"><a href="mailto:info@mava-creativemedia.com" class="pill pill-light pill-sm">E-Mail schreiben</a><a href="tel:+393288938773" class="pill pill-light pill-sm">Anrufen</a><a href="https://www.instagram.com/mava.creative.media" target="_blank" rel="noopener" class="pill pill-light pill-sm">Instagram</a></div>
+</div>
+</div>` : null}
 
 <section id="hero" class="scr hero ${v?.heroClass}" style="overflow: hidden; background: #0b1a30; color: #fafbff">
 <div class="hstage">
@@ -260,11 +392,11 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 </div>
 <div class="hshade" aria-hidden="true"></div>
 <div class="hlayer">
-<div style="width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 48px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h1 class="heroh" aria-label="Erzählen, was zählt." style="margin: 0; font-size: clamp(48px, 7.4vw, 116px); line-height: 1; letter-spacing: -0.045em; color: #fafbff"><span aria-hidden="true"><span class="hw"><i style="animation-delay: 0.25s">E</i><i style="animation-delay: 0.28s">r</i><i style="animation-delay: 0.32s">z</i><i style="animation-delay: 0.36s">ä</i><i style="animation-delay: 0.39s">h</i><i style="animation-delay: 0.43s">l</i><i style="animation-delay: 0.46s">e</i><i style="animation-delay: 0.50s">n</i><i style="animation-delay: 0.53s">,</i></span> <span class="hw"><i style="animation-delay: 0.51s">w</i><i style="animation-delay: 0.55s">a</i><i style="animation-delay: 0.58s">s</i></span> <span class="slamw"><b style="animation-delay: 0.69s">z</b><b style="animation-delay: 0.75s">ä</b><b style="animation-delay: 0.81s">h</b><b style="animation-delay: 0.87s">l</b><b style="animation-delay: 0.93s">t</b></span><span class="hdot"><b>.</b><span class="hring"></span><span class="hring r2"></span></span></span></h1>
+<div class="hin" style="width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 48px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<h1 class="heroh" aria-label="Erzählen, was zählt." style="margin: 0; font-size: clamp(48px, 7.4vw, 116px); line-height: 1; letter-spacing: -0.045em; color: #fafbff"><span aria-hidden="true"><span class="hw"><i style="animation-delay: 0.25s">E</i><i style="animation-delay: 0.28s">r</i><i style="animation-delay: 0.32s">z</i><i style="animation-delay: 0.36s">ä</i><i style="animation-delay: 0.39s">h</i><i style="animation-delay: 0.43s">l</i><i style="animation-delay: 0.46s">e</i><i style="animation-delay: 0.50s">n</i><i style="animation-delay: 0.53s">,</i></span><br class="mbr" /> <span class="hw"><i style="animation-delay: 0.51s">w</i><i style="animation-delay: 0.55s">a</i><i style="animation-delay: 0.58s">s</i></span> <span class="slamw"><b style="animation-delay: 0.69s">z</b><b style="animation-delay: 0.75s">ä</b><b style="animation-delay: 0.81s">h</b><b style="animation-delay: 0.87s">l</b><b style="animation-delay: 0.93s">t</b></span><span class="hdot"><b>.</b><span class="hring"></span><span class="hring r2"></span></span></span></h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<p style="margin: 0; font-size: 20px; line-height: 1.5; color: rgba(250,251,255,.86); max-width: 560px">Schluss mit Buzzword-Bingo und Algorithmus-Akrobatik! Wir haben Ohr und Auge für inspirierende Geschichten – und wissen auch eine Kamera zu bedienen.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<p class="hsub" style="margin: 0; font-size: 20px; line-height: 1.5; color: rgba(250,251,255,.86); max-width: 560px">Schluss mit Buzzword-Bingo und Algorithmus-Akrobatik! Wir haben Ohr und Auge für inspirierende Geschichten – und wissen auch eine Kamera zu bedienen.</p>
+<div class="hbtns" style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#kontakt" class="pill pill-pink">Projekt anfragen →</a>
 <a href="#was" class="pill pill-light">Zu den Formaten</a>
 </div>
@@ -272,34 +404,35 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 </div>
 </div>
 </section>
+<div class="monly mintro"><p>Schluss mit Buzzword-Bingo und Algorithmus-Akrobatik! Wir haben Ohr und Auge für inspirierende Geschichten – und wissen auch eine Kamera zu bedienen.</p></div>
 
 <section id="bz" class="scr">
 <div class="scr-in">
-<div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div class="bzrow" style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <span class="lbl" style="color: #ff3e9a">(Das mava Original)</span>
 <div style="display: flex; align-items: center; gap: 18px">
-<img src="assets/0808d4d0a37bc7d5df3ffc55a41edbcc.jpg" alt="Cover von Bernardi & Zischg" style="width: 72px; height: 72px; border-radius: 14px; object-fit: cover; display: block" />
+<img src="assets/0808d4d0a37bc7d5df3ffc55a41edbcc.jpg" alt="Cover von Bernardi & Zischg" class="bzcover" style="width: 72px; height: 72px; border-radius: 14px; object-fit: cover; display: block" />
 <h2 style="margin: 0; font-size: clamp(40px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.03em; font-weight: 500">Bernardi & Zischg</h2>
 </div>
-<p style="margin: 0; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.25; letter-spacing: -0.01em; color: #ff3e9a">„Drei Mikros. Treffen sich zwoa, kimmp no oane/r.“</p>
+<p style="margin: 0; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.25; letter-spacing: -0.01em; color: #ff3e9a" class="bzclaim">„Treffen sich zwoa, kimmp no oane/r.“</p>
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0">
-<div style="font-size: 32px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em"><span style="text-decoration: underline; text-decoration-color: #ff3e9a; text-decoration-thickness: 4px; text-underline-offset: 8px">Südtirols schönste Stimmen.</span></div>
+<div class="bzstim" style="font-size: 32px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em"><span style="text-decoration: underline; text-decoration-color: #ff3e9a; text-decoration-thickness: 4px; text-underline-offset: 8px">Südtirols schönste Stimmen.</span></div>
 <div style="font-size: 15px; color: #4b5a72">Sagt zumindest die Mama.</div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<div class="bzbtns" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
 <a href="was/bernardi-zischg/" class="pill pill-pink">Zum Projekt →</a>
 <a href="https://open.spotify.com/show/3xmXxt1YsPBAJqMbSqzlav" target="_blank" rel="noopener" class="pill pill-line">Auf Spotify anhören ↗</a>
 <a href="https://www.youtube.com/watch?v=xrjs1f4H0o4&list=PL1UNxZRXE2FFjFCDN-1EWQJqNrjtcShEp" target="_blank" rel="noopener" class="pill pill-line">Auf YouTube ansehen ↗</a>
 </div>
 </div>
-<div style="flex: 1 1 600px; min-width: 0; position: relative; background: #0b1a30; border-radius: 32px; padding: 56px 32px 40px; box-sizing: border-box; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px">
+<div class="bzcard" style="flex: 1 1 600px; min-width: 0; position: relative; background: #0b1a30; border-radius: 32px; padding: 56px 32px 40px; box-sizing: border-box; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px">
 <img src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" aria-hidden="true" class="floaty" style="position: absolute; right: -40px; top: -30px; width: 240px; opacity: 0.07; pointer-events: none" />
 <figure style="margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fafbff">
 <img src="assets/c97f5abacc8c788a1e5b9386657037c8.jpg" alt="Sarah Bernardi" style="width: 168px; height: 168px; border-radius: 999px; object-fit: cover; display: block; border: 4px solid #2a3b57" />
 <figcaption style="font-size: 15px; font-weight: 500; color: #fafbff">Sarah</figcaption>
 </figure>
-<figure class=${v?.bzAnim} aria-live="off" style="margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #ff3e9a">
+<figure class="bzg ${v?.bzAnim}" aria-live="off" style="margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #ff3e9a">
 <img class="gimg" src=${v?.bzGuestImg} alt=${v?.bzGuestAlt} style="width: 168px; height: 168px; border-radius: 999px; object-fit: cover; display: block; border: 4px solid #ff3e9a" />
 <span class="gring" aria-hidden="true" style="position: absolute; top: 0; left: 50%; width: 168px; height: 168px; margin-left: -84px; border-radius: 999px; border: 3px solid #ff3e9a; box-sizing: border-box; pointer-events: none"></span>
 <figcaption style="font-size: 15px; font-weight: 500; color: #ff3e9a; text-align: center">${v?.bzGuestName}<br /><span style="font-weight: 400; font-size: 13px; color: #aab6c8">kimmp no dazu</span></figcaption>
@@ -314,13 +447,13 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 </section>
 
 <section id="was" class="scr" aria-label="Was: Formate">
-<div style="min-height: inherit; padding: 112px 0 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
-<div style="width: 100%; max-width: 1440px; margin: 0 auto 32px; padding: 0 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div class="fmwrap" style="min-height: inherit; padding: 112px 0 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+<div class="fmhead" style="width: 100%; max-width: 1440px; margin: 0 auto 32px; padding: 0 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 0.18em 0.32em"><span>Produziert von</span><img src="assets/c79640ca76fd916eced840057b2b4f6c.svg" alt="mava" style="height: 0.8em; width: auto; display: block; transform: translateY(0.06em)" /><span>creative media</span></h2>
 <p style="margin: 0; color: #4b5a72; max-width: 460px">Ein paar Impressionen aus vergangenen Projekten.</p>
 </div>
-<div style="display: flex; align-items: center; gap: 12px">
+<div class="fmarrows" style="display: flex; align-items: center; gap: 12px">
 <button type="button" class="iconbtn" onClick=${v?.fmPrev} aria-label="Vorheriges Format">←</button>
 <button type="button" class="iconbtn" onClick=${v?.fmNext} aria-label="Nächstes Format">→</button>
 </div>
@@ -338,10 +471,10 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 <span class="tag" style="position: absolute; left: 18px; top: 18px; z-index: 10; background: #fafbff">${f?.count}</span>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 6px">
-<div style="min-width: 0; display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; border-radius: 999px; background: ${f?.dot}"></span><div style="min-width: 0"><div style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15">${f?.name}</div><div class="lbl">${f?.client}</div></div></div>
+<div style="min-width: 0; display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; border-radius: 999px; background: ${f?.dot}"></span><div style="min-width: 0"><div class="fmname" style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15">${f?.name}</div><div class="lbl">${f?.client}</div></div></div>
 <span class="fmbtn" style="align-self: center; margin-top: 0">Format ansehen <span class="fmarr" aria-hidden="true">→</span></span>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div class="fmline" style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <p style="margin: 0; font-size: 19px; line-height: 1.35">${f?.line}</p>
 <span class="tag" style="flex: none">${f?.fact}</span>
 </div>
@@ -358,16 +491,17 @@ ${p?.isPh ? html`<div class="pc" style="width: ${p?.w}px; height: ${p?.h}px; tra
 
 <section id="wie" class="scr" aria-label="Wie: Leistungen" style="overflow: hidden">
 <img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; left: -120px; bottom: -150px; width: 620px; height: auto; opacity: 0.035; pointer-events: none" />
-<div class="scr-in" style="position: relative; padding-top: 112px; padding-bottom: 48px">
+<div class="scr-in wiein" style="position: relative; padding-top: 112px; padding-bottom: 48px">
 <div style="padding-bottom: 24px; border-bottom: 1px solid #dde3ee">
 <p style="margin: 0; font-size: 17px; max-width: 420px">Unsere Stärken. Übrigens auch in Kombination.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px; align-items: flex-start">
-<div class=${v?.svcNumAnim} aria-hidden="true" style="flex: 0 0 150px; font-size: 200px; line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; color: #ff3e9a">${v?.svcNum}</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div class="svcseg" role="group" aria-label="Leistung wählen">${(v?.services || []).map((s) => html`<button type="button" onClick=${s?.pick} aria-pressed=${s?.on}>${s?.word}</button>`)}</div>
+<div class="svcrow" style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px; align-items: flex-start">
+<div class="svcnum ${v?.svcNumAnim}" aria-hidden="true" style="flex: 0 0 150px; font-size: 200px; line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; color: #ff3e9a">${v?.svcNum}</div>
+<div class="svcwords" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 ${(v?.services || []).map((s) => html`<button type="button" class="svcw" onMouseEnter=${s?.pick} onFocus=${s?.pick} onClick=${s?.pick} aria-pressed=${s?.on} style="font-size: clamp(48px, 6.2vw, 92px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 500; color: ${s?.color}">${s?.word}<span aria-hidden="true" class="svc-arrow" style="opacity: ${s?.arrow}">→</span></button>`)}
 </div>
-<div style="flex: 0 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="svccol" style="flex: 0 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="border-radius: 18px; overflow: hidden; background: #0b1a30"><img class=${v?.svcClip} src=${v?.svcImg} alt=${v?.svcAlt} style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block" /></div>
 <div class=${v?.svcAnim} style="display: flex; flex-direction: column; gap: 10px">
 <span class="lbl">${v?.svcLabel}</span>
@@ -385,18 +519,18 @@ ${(v?.svcItems || []).map((i) => html`<li style="border-top: 1px solid #dde3ee; 
 
 <section id="wow" class="scr" aria-label="Wow: Referenzen" style="overflow: hidden">
 <img src="assets/81c35d28f49454b6ed0377e1ae08f626.svg" alt="" aria-hidden="true" style="position: absolute; right: -130px; bottom: -160px; width: 560px; height: auto; opacity: 0.035; pointer-events: none" />
-<div class="scr-in" style="position: relative; max-width: 1180px; gap: 56px">
-<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 0 0 280px; position: relative">
-<div class=${v?.refClip} style="width: 280px; height: 280px; border-radius: 999px; overflow: hidden">
+<div class="scr-in wowin" style="position: relative; max-width: 1180px; gap: 56px">
+<div class="refrow" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div class="refpic" style="flex: 0 0 280px; position: relative">
+<div class="refcirc ${v?.refClip}" style="width: 280px; height: 280px; border-radius: 999px; overflow: hidden">
 ${v?.refHasPhoto ? html`<img src=${v?.refPhoto} alt=${v?.refAlt} style="width: 100%; height: 100%; object-fit: cover; display: block" />` : null}
 ${v?.refNoPhoto ? html`<div style="width: 100%; height: 100%; background: rgba(11,26,48,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><span style="font-size: 72px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">${v?.refInitials}</span><span class="lbl">Foto folgt</span></div>` : null}
 </div>
-<span class=${v?.refPop} aria-hidden="true" style="position: absolute; right: -22px; top: -40px; font-size: 140px; line-height: 1; font-weight: 500; color: #ff3e9a">“</span>
+<span class="refq ${v?.refPop}" aria-hidden="true" style="position: absolute; right: -22px; top: -40px; font-size: 140px; line-height: 1; font-weight: 500; color: #ff3e9a">“</span>
 </div>
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="refbody" onTouchStart=${v?.refTS} onTouchEnd=${v?.refTE} style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div class="lbl" style="display: flex; justify-content: space-between; gap: 12px"><span>(Referenzen)</span><span style="font-variant-numeric: tabular-nums">${v?.refCounter}</span></div>
-<blockquote class=${v?.refAnim} style="margin: 0; min-height: 8.4em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">${v?.refText}</blockquote>
+<blockquote class="refbq ${v?.refAnim}" style="margin: 0; min-height: 8.4em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">${v?.refText}</blockquote>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
 <div class=${v?.refAnim} style="border-left: 2px solid #ff3e9a; padding-left: 12px"><div style="font-size: 16px; font-weight: 500">${v?.refName}</div><div class="lbl">${v?.refRole}</div></div>
 <div style="display: flex; gap: 8px">
@@ -413,20 +547,20 @@ ${(v?.refBars || []).map((b) => html`<button type="button" class="bar" onClick=$
 </section>
 
 <section id="partner" class="scr" style="overflow: hidden">
-<div class="scr-in" style="gap: 28px">
+<div class="scr-in partin" style="gap: 28px">
 <h2 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Unsere Partner</h2>
 <p class="sr">${v?.partnerNames}</p>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+<div aria-hidden="true" class="wallgrid" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
 ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} onMouseLeave=${t?.leave}><div class="fin" style="animation-delay: ${t?.delay}"><img src=${t?.src} alt="" style="height: ${t?.h}px; width: auto; max-width: 78%; display: block" /></div></div>`)}
 </div>
-<div onMouseEnter=${v?.pauseOn} onMouseLeave=${v?.pauseOff} style="position: relative; overflow: hidden; background: #0b1a30; color: #fafbff; border-radius: 24px; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div class="gcard" onMouseEnter=${v?.pauseOn} onMouseLeave=${v?.pauseOff} style="position: relative; overflow: hidden; background: #0b1a30; color: #fafbff; border-radius: 24px; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
 <img src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" aria-hidden="true" style="position: absolute; left: -36px; bottom: -60px; width: 220px; height: auto; opacity: 0.06; pointer-events: none" />
 <div style="position: relative; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 22px; font-weight: 500; letter-spacing: -0.01em">Gäste bei Formaten von mava</span>
 </div>
 <p class="sr">${v?.guestNames}</p>
-<div aria-hidden="true" class=${v?.gAnim} style="position: relative; text-align: right">
-<div style="font-size: clamp(32px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.03em; font-weight: 500">${v?.gName}</div>
+<div aria-hidden="true" class="gright ${v?.gAnim}" style="position: relative; text-align: right">
+<div class="gname" style="font-size: clamp(32px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.03em; font-weight: 500">${v?.gName}</div>
 <div style="font-size: 17px; color: #ff3e9a; margin-top: 10px">${v?.gFormat}</div>
 </div>
 </div>
@@ -435,16 +569,16 @@ ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} 
 
 <section id="wer" class="scr" aria-label="Wer: Über uns" style="background: #0b1a30; color: #fafbff">
 <div class="scr-in">
-<div style="display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
-<div style="flex: 0 0 440px; min-width: 0">
-<div style="position: relative; width: 440px; height: 550px; border-radius: 24px; overflow: hidden; background: #0b1a30">
+<div class="werrow" style="display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+<div class="werpic" style="flex: 0 0 440px; min-width: 0">
+<div class="werbox" style="position: relative; width: 440px; height: 550px; border-radius: 24px; overflow: hidden; background: #0b1a30">
 <div class="cubewrap ${v?.pfClass}" role="img" aria-label="Max und Valentin Zischg und das mava-Studio in Sinich"><div class="cube"><div class="cface f1" style="background-image: url(${v?.pfFront})"></div><div class="cface f2" style="background-image: url(${v?.pfBack})"></div></div></div>
 <div class="leak" aria-hidden="true"></div>
 </div>
 </div>
 <div style="flex: 1.1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500">Zwei Brüder, eine Mission:<br /><span style="color: #ff3e9a">erzählen, was zählt.</span></h2>
-<p style="margin: 8px 0 0; font-size: 22px; line-height: 1.4; font-weight: 500">2027. Die meisten Agenturen denken entweder kreativ oder strategisch. Selten beides. Oft gar nicht.</p>
+<h2 class="werh" style="margin: 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500">Zwei Brüder, eine Mission:<br /><span style="color: #ff3e9a">erzählen, was zählt.</span></h2>
+<p class="werlead" style="margin: 8px 0 0; font-size: 22px; line-height: 1.4; font-weight: 500">2027. Die meisten Agenturen denken entweder kreativ oder strategisch. Selten beides. Oft gar nicht.</p>
 <p style="margin: 0; color: #c3ccda; max-width: 600px">mava sind zwei Brüder aus Meran, die beides zusammenbringen. Max kommt aus der Musik und der Creative Direction, Valentin aus Business und Growth Management.</p>
 </div>
 </div>
@@ -453,10 +587,10 @@ ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} 
 
 <section id="kontakt" class="scr" style="background: #0b1a30; color: #fafbff">
 <div class="scr-in" style="padding-bottom: 0">
-<div style="display: flex; flex-wrap: wrap; gap: 64px; padding-bottom: 96px">
+<div class="krow" style="display: flex; flex-wrap: wrap; gap: 64px; padding-bottom: 96px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <span class="lbl" style="color: #aab6c8">(Kontakt)</span>
-<h3 style="margin: 0; font-size: clamp(44px, 5vw, 76px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500">Worauf wartest du?</h3>
+<h3 class="kh" style="margin: 0; font-size: clamp(44px, 5vw, 76px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500">Worauf wartest du?</h3>
 <p style="margin: 0; color: #aab6c8">Sag uns kurz, was du vorhast. Wir melden uns innerhalb von zwei Werktagen.</p>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; padding-top: 8px">
 <a href="mailto:info@mava-creativemedia.com" class="pill pill-light pill-sm" style="align-self: flex-start">info@mava-creativemedia.com</a>
@@ -464,9 +598,9 @@ ${(v?.wall || []).map((t) => html`<div class=${t?.cls} onMouseEnter=${t?.enter} 
 </div>
 </div>
 <form style="flex: 1.4 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<fieldset style="border: none; margin: 0; padding: 0; min-width: 0">
 <legend style="font-size: 14px; color: #aab6c8; margin-bottom: 12px">Worum geht's?</legend>
-${(v?.topics || []).map((t) => html`<button type="button" onClick=${t?.pick} aria-pressed=${t?.on} style="font: inherit; font-size: 15px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1.5px solid ${t?.border}; background: ${t?.bg}; color: ${t?.fg}">${t?.label}</button>`)}
+<div class="topicrow" style="display: flex; flex-wrap: wrap; gap: 10px">${(v?.topics || []).map((t) => html`<button type="button" onClick=${t?.pick} aria-pressed=${t?.on} style="font: inherit; font-size: 15px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1.5px solid ${t?.border}; background: ${t?.bg}; color: ${t?.fg}">${t?.label}</button>`)}</div>
 </fieldset>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #aab6c8">Name<input type="text" placeholder="Sarah Muster" style="font: inherit; font-size: 16px; padding: 14px 16px; border-radius: 8px; border: 1px solid #2a3b57; background: #162843; color: #fafbff" /></label>
@@ -478,7 +612,7 @@ ${(v?.topics || []).map((t) => html`<button type="button" onClick=${t?.pick} ari
 </div>
 </div>
 <footer style="border-top: 1px solid #2a3b57">
-<div style="max-width: 1440px; margin: 0 auto; padding: 32px 48px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+<div class="footin" style="max-width: 1440px; margin: 0 auto; padding: 32px 48px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #aab6c8">
 <span>Mava Creative Media GmbH · Otto Huber Str. 20, 39012 Meran (BZ) · MwSt.-Nr. IT03221220217</span>
 <span style="display: flex; flex-wrap: wrap; gap: 8px"><a href="https://www.instagram.com/mava.creative.media" target="_blank" rel="noopener" class="pill pill-light pill-sm">Instagram</a><a href="https://www.youtube.com/@MAVA-CreativeMedia" target="_blank" rel="noopener" class="pill pill-light pill-sm">YouTube</a><a href="https://www.linkedin.com/company/mava-creativemedia" target="_blank" rel="noopener" class="pill pill-light pill-sm">LinkedIn</a><a href="impressum.html" class="pill pill-light pill-sm">Impressum</a></span>
@@ -494,6 +628,32 @@ ${(v?.topics || []).map((t) => html`<button type="button" onClick=${t?.pick} ari
 class Component extends DCLogic {
   componentDidMount() {
     if (this.timer) return;
+    try {
+      this.mq = window.matchMedia('(max-width: 760px)');
+      this.mqH = () => { if (!!(this.state || {}).mob !== this.mq.matches) this.setState({ mob: this.mq.matches }); };
+      this.mqH();
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.mqH); else if (this.mq.addListener) this.mq.addListener(this.mqH);
+    } catch (e) {}
+    this.lastY = 0;
+    this.onScr = () => {
+      const y = window.scrollY || 0;
+      const st = this.state || {};
+      if (st.menuOpen) return;
+      const bz = document.getElementById('bz');
+      const lim = bz ? bz.offsetTop - 80 : 1200;
+      if (y > this.lastY + 4 && y > lim) { if (!st.hdrHide) this.setState({ hdrHide: true }); }
+      else if (y < this.lastY - 4 || y < lim) { if (st.hdrHide) this.setState({ hdrHide: false }); }
+      this.lastY = y;
+    };
+    try { window.addEventListener('scroll', this.onScr, { passive: true }); } catch (e) {}
+    try {
+      this.vio = new IntersectionObserver((es) => es.forEach((x) => {
+        if (!(this.state || {}).mob) return;
+        const v = x.target;
+        if (x.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+      }), { threshold: 0.1 });
+      this.vscan = setInterval(() => { document.querySelectorAll('video[autoplay]').forEach((v) => { if (!v.__mobObs) { v.__mobObs = 1; this.vio.observe(v); } }); }, 1200);
+    } catch (e) {}
     this.heroT = setTimeout(() => {
       let el = null;
       try { el = document.getElementById('hero'); } catch (e) { el = null; }
@@ -507,7 +667,7 @@ class Component extends DCLogic {
     this.fmInit = setTimeout(() => {
       try {
         const el = document.querySelector('#was .fmscroll');
-        if (el) { el.style.scrollBehavior = 'auto'; el.scrollLeft = (el.querySelectorAll('.fmcard').length / 3) * 624; el.style.scrollBehavior = ''; el.dispatchEvent(new Event('scroll')); }
+        if (el) { el.style.scrollBehavior = 'auto'; const cs = el.querySelectorAll('.fmcard'); el.scrollLeft = (cs.length / 3) * (cs.length > 1 ? cs[1].offsetLeft - cs[0].offsetLeft : 624); el.style.scrollBehavior = ''; el.dispatchEvent(new Event('scroll')); }
       } catch (e) {}
     }, 80);
     try {
@@ -533,6 +693,11 @@ class Component extends DCLogic {
   componentWillUnmount() {
     clearInterval(this.timer);
     clearInterval(this.wallTimer);
+    try { window.removeEventListener('scroll', this.onScr); } catch (e) {}
+    try { if (this.mq) { if (this.mq.removeEventListener) this.mq.removeEventListener('change', this.mqH); else this.mq.removeListener(this.mqH); } } catch (e) {}
+    clearInterval(this.vscan);
+    if (this.vio) this.vio.disconnect();
+    try { document.documentElement.style.overflow = ''; } catch (e) {}
     clearTimeout(this.heroT);
     clearTimeout(this.heroFallback);
     clearTimeout(this.fmInit);
@@ -568,6 +733,8 @@ class Component extends DCLogic {
       { name: 'St. Josef', client: 'Krankenhaus St. Josef', line: '„Gesundheit, die man versteht.“', fact: 'Augen und Allergien', bg: '#9b8b7a', pieces: [['5f44cea198032654902f391b64c436fa.jpg', 'r'], ['be8f50b580404ab4843e09ff94e21f20.jpg', 'r'], ['bcf5d657d310d794474da761353ca2a4.jpg', 'r'], ['478055467040ecd13a62b1da9d85d5e0.jpg', 's']] }
     ];
     const fh = st.fmHover;
+    const mk = st.mob ? 0.62 : 1;
+    const fmStep = (el) => { const c = el.querySelectorAll('.fmcard'); return c.length > 1 ? (c[1].offsetLeft - c[0].offsetLeft) : 624; };
     const formats = fmData.map((f, fi) => {
       const n = f.pieces.length;
       const hov = fh === fi;
@@ -575,10 +742,10 @@ class Component extends DCLogic {
       const pieces = f.pieces.map(([id, kind], i) => {
         const c = i - (n - 1) / 2;
         const sq = kind === 's';
-        const dx = Math.round(hov ? c * sp : c * 30);
-        const dy = hov ? 0 : (i % 2 ? 12 : -8);
+        const dx = Math.round((hov ? c * sp : c * 30) * mk);
+        const dy = Math.round((hov ? 0 : (i % 2 ? 12 : -8)) * mk);
         const r = Math.round(hov ? c * 2 : c * 6);
-        return { isImg: kind !== 'ph', isPh: kind === 'ph', src: id ? B + id : '', alt: 'Content Piece aus ' + f.name, w: sq ? 210 : 170, h: sq ? 210 : 302, z: i + 1, t: 'translate(-50%, -50%) translate(' + dx + 'px, ' + dy + 'px) rotate(' + r + 'deg)' };
+        return { isImg: kind !== 'ph', isPh: kind === 'ph', src: id ? B + id : '', alt: 'Content Piece aus ' + f.name, w: Math.round((sq ? 210 : 170) * mk), h: Math.round((sq ? 210 : 302) * mk), z: i + 1, t: 'translate(-50%, -50%) translate(' + dx + 'px, ' + dy + 'px) rotate(' + r + 'deg)' };
       });
       const real = f.pieces.filter((p) => p[1] !== 'ph').length;
       return { name: f.name, client: f.client, line: f.line, fact: f.fact, bg: f.bg, surf: hov ? f.bg : 'rgba(11,26,48,.06)', dot: f.bg, slug: f.name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), pieces, count: real + ' Content Pieces', click: (e) => { if (this._fmMoved) e.preventDefault(); }, enter: () => this.setState({ fmHover: fi }), leave: () => this.setState({ fmHover: null }) };
@@ -590,9 +757,9 @@ class Component extends DCLogic {
       { word: 'VIDEO', label: '(Video und Social Content)', line: 'Inhalte, die man nicht wegwischt.', items: ['Reels und Kurzvideos', 'Interviews und Imagefilme', 'Begleitung von Kampagnen', 'Strategie und Redaktionsplan'], cta: 'Video anfragen →', img: 'fc59e353bcce6ec91b636fff43a0e54b.jpg', alt: 'Pater Stefan Walder im roten Gewand vor dem gotischen Flügelaltar, Standbild aus dem Film für den Deutschen Orden', topic: 'Video & Content', loop: 'a2f896e74aefbd313cc20dc421a5cb02.png' },
       { word: 'STUDIO', label: '(Studio mieten)', line: 'Euer Set für einen Tag.', items: ['Podcast-Studio in Sinich', 'Mikrofone, Kameras, Licht', 'Mit oder ohne unser Technik-Team', '[Preis auf Anfrage]'], cta: 'Studio anfragen →', img: '76a6e0d7cf2eaf307afdaa8580d514b4.jpg', alt: 'Die Lounge im mava-Studio mit gelben Sesseln, Teppich und Bücherregal', topic: 'Studio mieten', loop: '0fbc68a20941557aea7792c3796921a6.png' }
     ];
-    const si = st.svc ?? (Math.floor(tick / 2) % 3);
+    const si = st.svc ?? (st.mob ? 0 : Math.floor(tick / 2) % 3);
     const sv = svcData[si];
-    const sp = (st.svc !== undefined && st.svc !== null) ? (st.svcN ?? 0) % 2 : Math.floor(tick / 2) % 2;
+    const sp = (st.svc !== undefined && st.svc !== null) ? (st.svcN ?? 0) % 2 : (st.mob ? 0 : Math.floor(tick / 2) % 2);
 
     const guestList = [
       ['Dorothea Wierer', 'Bernardi & Zischg'], ['Bischof Ivo Muser', 'Bernardi & Zischg'], ['Eva Klotz', 'Bernardi & Zischg'],
@@ -613,9 +780,9 @@ class Component extends DCLogic {
     ];
     const picked = st.ref !== undefined && st.ref !== null;
     const block = Math.floor(tick / 2);
-    const ri = picked ? st.ref : block % refData.length;
+    const ri = picked ? st.ref : (st.mob ? 0 : block % refData.length);
     const rf = refData[ri];
-    const rp = picked ? (st.refN ?? 0) % 2 : block % 2;
+    const rp = picked ? (st.refN ?? 0) % 2 : (st.mob ? 0 : block % 2);
     const goRef = (i) => this.setState({ ref: i, refN: rp + 1 });
 
     const logoData = [
@@ -645,6 +812,13 @@ class Component extends DCLogic {
     const setTopic = (t) => () => this.setState({ topic: t });
 
     return {
+      menuOpen: !!st.menuOpen,
+      menuExp: st.menuOpen ? 'true' : 'false',
+      menuToggle: () => { const o = !(this.state || {}).menuOpen; try { document.documentElement.style.overflow = o ? 'hidden' : ''; } catch (e) {} this.setState({ menuOpen: o, hdrHide: false }); },
+      menuClose: () => { try { document.documentElement.style.overflow = ''; } catch (e) {} this.setState({ menuOpen: false }); },
+      hdrCls: st.hdrHide ? 'hdr-hide' : '',
+      refTS: (e) => { const t = e.touches && e.touches[0]; this._rx = t ? t.clientX : null; this._ry = t ? t.clientY : 0; },
+      refTE: (e) => { const t = e.changedTouches && e.changedTouches[0]; if (this._rx == null || !t) return; const dx = t.clientX - this._rx; const dy = t.clientY - this._ry; this._rx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) goRef(dx < 0 ? (ri + 1) % refData.length : (ri - 1 + refData.length) % refData.length); },
       heroClass: st.heroIn ? 'ia' : 'hpre',
       ...(() => {
         const PH = ['660e1f8c839074497c77e0a7866f117e.jpg', '98b40af40da677b6a9e8eaa3f401edd1.jpg', '30064bc49e778c829b8b337586a17d8b.jpg', '1c72cb339060d9bfafd3940587bd5f13.jpg'];
@@ -672,8 +846,9 @@ class Component extends DCLogic {
         const el = e.currentTarget;
         const max = el.scrollWidth - el.clientWidth;
         const ratio = el.clientWidth / el.scrollWidth;
-        const setW = fmData.length * 624;
-        const idx = ((Math.round(el.scrollLeft / 624) % fmData.length) + fmData.length) % fmData.length;
+        const stp = fmStep(el);
+        const setW = fmData.length * stp;
+        const idx = ((Math.round(el.scrollLeft / stp) % fmData.length) + fmData.length) % fmData.length;
         const th = el.parentNode && el.parentNode.querySelector('.fmthumb');
         if (th) { th.style.width = (100 / fmData.length) + '%'; th.style.transform = 'translateX(' + (idx * 100) + '%)'; }
         clearTimeout(this._fmIdle);
@@ -705,12 +880,12 @@ class Component extends DCLogic {
         if (!d.moved) return;
         this._fmMoved = true;
         d.el.classList.remove('drag');
-        d.el.scrollTo({ left: Math.round(d.el.scrollLeft / 624) * 624, behavior: 'smooth' });
+        d.el.scrollTo({ left: Math.round(d.el.scrollLeft / fmStep(d.el)) * fmStep(d.el), behavior: 'smooth' });
         setTimeout(() => { this._fmMoved = false; }, 0);
       },
       fmCounter: pad(fm + 1) + ' / ' + pad(fmData.length),
-      fmPrev: (e) => { const el = e.currentTarget.closest('section').querySelector('.fmscroll'); if (el) el.scrollBy({ left: -624, behavior: 'smooth' }); },
-      fmNext: (e) => { const el = e.currentTarget.closest('section').querySelector('.fmscroll'); if (el) el.scrollBy({ left: 624, behavior: 'smooth' }); },
+      fmPrev: (e) => { const el = e.currentTarget.closest('section').querySelector('.fmscroll'); if (el) el.scrollBy({ left: -fmStep(el), behavior: 'smooth' }); },
+      fmNext: (e) => { const el = e.currentTarget.closest('section').querySelector('.fmscroll'); if (el) el.scrollBy({ left: fmStep(el), behavior: 'smooth' }); },
       services: svcData.map((s, i) => ({ word: s.word, on: i === si ? 'true' : 'false', color: i === si ? '#0b1a30' : '#8b97ab', arrow: i === si ? '1' : '0', pick: () => { if (i !== si) this.setState({ svc: i, svcN: sp + 1 }); } })),
       svcNum: String(si + 1),
       svcAnim: sp ? 'roll-b' : 'roll-a',
@@ -754,7 +929,7 @@ class Component extends DCLogic {
       refBars: refData.map((r, i) => ({
         label: 'Stimme von ' + r.name,
         cur: i === ri ? 'true' : 'false',
-        cls: i < ri ? 'full' : i > ri ? 'empty' : (picked ? 'full' : (block % 2 ? 'fb' : 'fa')),
+        cls: i < ri ? 'full' : i > ri ? 'empty' : ((picked || st.mob) ? 'full' : (block % 2 ? 'fb' : 'fa')),
         pick: () => { if (i !== ri) goRef(i); }
       })),
       wall: order.map((_, k) => {
@@ -765,7 +940,7 @@ class Component extends DCLogic {
         const base = flips === 0 ? 'ftile fi' : (flips % 2 ? 'ftile fa' : 'ftile fb');
         return {
           src: B + l[1],
-          h: Math.round(l[2] * 0.85),
+          h: Math.round(l[2] * (st.mob ? 0.55 : 0.85)),
           cls: st.tHover === k ? base + ' on' : base,
           delay: flips === 0 ? (k * 70) + 'ms' : '0ms',
           enter: () => this.setState({ wallHover: true, tHover: k }),
