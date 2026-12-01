@@ -321,7 +321,6 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <p style="margin: 0; color: #4b5a72; max-width: 460px">Ein paar Impressionen aus vergangenen Projekten.</p>
 </div>
 <div style="display: flex; align-items: center; gap: 12px">
-<span class="lbl" style="font-variant-numeric: tabular-nums; margin-right: 4px">${v?.fmCounter}</span>
 <button type="button" class="iconbtn" onClick=${v?.fmPrev} aria-label="Vorheriges Format">←</button>
 <button type="button" class="iconbtn" onClick=${v?.fmNext} aria-label="Nächstes Format">→</button>
 </div>
@@ -329,7 +328,7 @@ const __tpl = (v) => html`<div style="position: relative; background: #fafbff; c
 <div style="width: 100%; max-width: 1440px; margin: 0 auto">
 <div class="fmscroll" onScroll=${v?.fmScroll} onMouseDown=${v?.fmDown} onMouseMove=${v?.fmMove} onMouseUp=${v?.fmUp} onMouseLeave=${v?.fmUp}>
 <div class="fmrow">
-${(v?.formats || []).map((f) => html`
+${(v?.fmLoop || []).map((f) => html`
 <a href="was/${f?.slug}/" class="fmcard" onClick=${f?.click} onMouseEnter=${f?.enter} onMouseLeave=${f?.leave} aria-label="${f?.name}: Format ansehen" style="flex: none; width: 600px; display: flex; flex-direction: column; gap: 14px; color: #0b1a30; text-decoration: none">
 <div class="fmsurf" style="position: relative; height: 350px; border-radius: 24px; overflow: hidden; background: ${f?.surf}">
 ${(f?.pieces || []).map((p) => html`
@@ -505,6 +504,12 @@ class Component extends DCLogic {
       this.io.observe(el);
     }, 60);
     this.heroFallback = setTimeout(() => this.setState({ heroIn: true }), 15000);
+    this.fmInit = setTimeout(() => {
+      try {
+        const el = document.querySelector('#was .fmscroll');
+        if (el) { el.style.scrollBehavior = 'auto'; el.scrollLeft = (el.querySelectorAll('.fmcard').length / 3) * 624; el.style.scrollBehavior = ''; el.dispatchEvent(new Event('scroll')); }
+      } catch (e) {}
+    }, 80);
     try {
       if (location.hash === '#studio') {
         this.setState({ svc: 2, svcN: 1 });
@@ -530,6 +535,8 @@ class Component extends DCLogic {
     clearInterval(this.wallTimer);
     clearTimeout(this.heroT);
     clearTimeout(this.heroFallback);
+    clearTimeout(this.fmInit);
+    clearTimeout(this._fmIdle);
     if (this.io) this.io.disconnect();
     this.timer = null;
     this.wallTimer = null;
@@ -640,7 +647,7 @@ class Component extends DCLogic {
     return {
       heroClass: st.heroIn ? 'ia' : 'hpre',
       ...(() => {
-        const PH = ['e7948447626ef4b40cb7c9e54a263071.jpg', 'a2782b44fc5d3640b42823552c1775b2.jpg', 'bce490f2bcb7162f9f0848d6d6e24943.jpg', '716b4f96d049e6ff38f8b6bcdbd5cc8a.jpg', 'd785fe311e20b2bf1119d82ea062e8e0.jpg', 'bbb591913c684fc4bc2926a06400ec06.jpg', '39fd4013c9b1a2d5d40028d750a6fb55.jpg', 'f0b68bf9ced9eb97916a6437b9bb42f7.jpg', 'e9e0d80ab7118ff29de46ffe09b10d90.jpg'];
+        const PH = ['660e1f8c839074497c77e0a7866f117e.jpg', '98b40af40da677b6a9e8eaa3f401edd1.jpg', '30064bc49e778c829b8b337586a17d8b.jpg', '1c72cb339060d9bfafd3940587bd5f13.jpg'];
         const step = Math.floor(tick / 2); const n = PH.length;
         const front = B + PH[(step - 1 + n) % n]; const back = B + PH[step % n];
         return {
@@ -660,14 +667,22 @@ class Component extends DCLogic {
       bzGuestName: bg[0],
       bzGuestAlt: bg[0] + ', zu Gast bei Bernardi & Zischg',
       formats,
+      fmLoop: formats.concat(formats, formats),
       fmScroll: (e) => {
         const el = e.currentTarget;
         const max = el.scrollWidth - el.clientWidth;
         const ratio = el.clientWidth / el.scrollWidth;
+        const setW = fmData.length * 624;
+        const idx = ((Math.round(el.scrollLeft / 624) % fmData.length) + fmData.length) % fmData.length;
         const th = el.parentNode && el.parentNode.querySelector('.fmthumb');
-        if (th) { th.style.width = (ratio * 100) + '%'; th.style.transform = 'translateX(' + (max > 0 ? (el.scrollLeft / max) * (1 / ratio - 1) * 100 : 0) + '%)'; }
-        const i = el.scrollLeft >= max - 4 ? fmData.length - 1 : Math.min(fmData.length - 1, Math.round(el.scrollLeft / 624));
-        if (i !== ((this.state || {}).fm ?? 0)) this.setState({ fm: i });
+        if (th) { th.style.width = (100 / fmData.length) + '%'; th.style.transform = 'translateX(' + (idx * 100) + '%)'; }
+        clearTimeout(this._fmIdle);
+        this._fmIdle = setTimeout(() => {
+          if (this._fd) return;
+          if (el.scrollLeft < setW - 2) el.scrollLeft += setW;
+          else if (el.scrollLeft >= 2 * setW - 2) el.scrollLeft -= setW;
+        }, 140);
+        void max; void ratio;
       },
       fmDown: (e) => {
         if (e.button !== 0) return;

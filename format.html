@@ -90,22 +90,26 @@ ${v?.coverNatural ? html`<img class=${v?.popAnim} src=${v?.cover} alt=${v?.cover
 </div>
 </section>
 
-${v?.hasInvite ? html`<section style="border-bottom: 1px solid #dde3ee">
-<div style="max-width: 1280px; margin: 0 auto; padding: 30px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px">
-<p style="margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.35; font-weight: 500; max-width: 760px">${v?.invite}</p>
-<a href="index.html#kooperation" class="pill" style="background: ${v?.acc}; color: ${v?.accFg}">${v?.inviteCta}</a>
+${v?.hasInvite ? html`<section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; box-sizing: border-box">
+<div style="position: relative; overflow: hidden; background: #0b1a30; color: #fafbff; border-radius: 24px; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<img src="assets/a7d2fc064eff26a7a21c536442d6c7e2.svg" alt="" aria-hidden="true" style="position: absolute; left: -36px; bottom: -60px; width: 220px; height: auto; opacity: 0.06; pointer-events: none" />
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px; max-width: 720px">
+<span style="font-size: clamp(28px, 2.8vw, 40px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500">${v?.inviteTitle}</span>
+<span style="font-size: 17px; line-height: 1.45; color: #c3ccda">${v?.invite}</span>
+</div>
+<a href="index.html#kooperation" class="pill" style="position: relative; background: ${v?.acc}; color: ${v?.accFg}">${v?.inviteCta}</a>
 </div>
 </section>` : null}
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div class=${v?.anim} style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="max-width: 1280px; margin: 0 auto; padding: ${v?.rowPad}; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; justify-content: center">
+<div class=${v?.anim} style="flex: 1 1 460px; min-width: 0; max-width: ${v?.rowMax}; display: flex; flex-direction: column; gap: 16px; align-items: ${v?.rowItems}; text-align: ${v?.rowTA}">
 ${v?.hasPart ? html`<h2 style="margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1">${v?.part}</h2>` : null}
 <p style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; max-width: 760px">${v?.lead}</p>
 ${v?.hasText ? html`<p style="margin: 0; color: #3e4c63; max-width: 720px">${v?.text}</p>` : null}
-<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; justify-content: ${v?.rowAlign}">
 ${(v?.tags || []).map((t) => html`<span style="background: rgba(11,26,48,.06); color: #0b1a30; font-size: 13px; font-weight: 500; line-height: 1; padding: 7px 10px; border-radius: 6px">${t}</span>`)}
 </div>
-${v?.hasLinks ? html`<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px">
+${v?.hasLinks ? html`<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; justify-content: ${v?.rowAlign}">
 ${(v?.links || []).map((l) => html`<a href=${l?.url} target="_blank" rel="noopener" class="pill pill-line">${l?.label} <span aria-hidden="true">↗</span></a>`)}
 </div>` : null}
 ${v?.hasEps ? html`<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 10px; max-width: 560px">
@@ -134,8 +138,7 @@ ${v?.hasSide ? html`<figure style="flex: 0 1 380px; min-width: 0; margin: 0; dis
 <figcaption class="lbl" style="color: #4b5a72">${v?.sideCap}</figcaption>
 </figure>` : null}
 ${v?.hasSideLogo ? html`<figure style="flex: 0 1 380px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
-<div style="width: 100%; aspect-ratio: 4 / 5; border-radius: 26px; background: ${v?.sideBg}; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(11,26,48,0.18)"><img src=${v?.sideImg} alt=${v?.sideAlt} style="width: 42%; height: auto; display: block" /></div>
-<figcaption class="lbl" style="color: #4b5a72">${v?.sideCap}</figcaption>
+<div style="width: 100%; display: flex; align-items: center; justify-content: center; padding: 8px 0"><img src=${v?.sideImg} alt=${v?.sideAlt} style="width: 220px; max-width: 60%; height: auto; display: block" /></div>
 </figure>` : null}
 </section>
 
@@ -289,14 +292,14 @@ class Component extends DCLogic {
         lead: 'Aus Michl Mittendrin ist mit dem Jugenddienst Bozen das Polit-Appdate entstanden.',
         text: 'Schnelle Schnitte, klare Sprache, keine Vereinfachung.',
         tags: ['Podcast-Produktion', 'Social Media', 'Editing', 'Jingle'],
-        links: [['Polit-Appdate hören', PA_URL], ['Auch auf salto.bz', 'https://salto.bz/de/polit-appdate']],
+        links: [['Auf Spotify anhören', 'https://open.spotify.com/show/1noOZ4qIAeYYICsvxm5S6Z'], ['Auch auf salto.bz', 'https://salto.bz/de/polit-appdate']],
         eps: [['🎧', 'Alle Folgen anhören', 'politappdate.mava-creativemedia.com', PA_URL]], epsUrl: PA_URL, epsLabel: 'Folgen',
         player: { cover: '2eb908ff242760b83c631e9031097ccf.jpg', title: 'Polit-Appdate', sub: 'Jingle · Der Youth App Podcast', audio: '4af1b2f85cf8bd55db388ef2445a6975.mp4', dur: 15.0, url: PA_URL, urlLabel: 'Zur Folge',
           peaks: [13, 14, 12, 13, 18, 16, 27, 73, 36, 38, 59, 59, 100, 61, 43, 55, 56, 58, 88, 72, 40, 58, 78, 49, 28, 17, 62, 68, 90, 29, 16, 96, 63, 42, 18, 31, 64, 95, 65, 46, 79, 76, 41, 29, 63, 69, 83, 61, 48, 80, 30, 32, 32, 21, 20, 12] },
         pieces: [['i', '21eb50cef957af258eee9de44722e889.jpg', '', 'Wohnung kaufen?', 'Folgen-Cover'], ['v', '43bf2bbf2519bebcd0197200def00ea6.mp4', 'dbf7225ecddfebc369dcdb2a79830340.jpg', 'Social-Media-Verbot', 'Reel'], ['v', 'cde23ecd4f40a52aa40c212092c6b3be.mp4', '1495892592103914e928e13066f55875.jpg', 'Zu jung?', 'Reel'], ['v', '610ad9e1802be11705e7aa827eaa3166.mp4', '98791899f36d12e5b98a094ea9272a43.jpg', 'Tourismus', 'Ankündigung'], ['i', 'a3db77500508f460971a993b0920b6cb.jpg', '', 'Home Sweet Home?!', 'Folgen-Cover']],
         quote: 'marth' },
       { name: 'Windschnur', client: 'Comedian Jakob Windschnur', claim: 'Herzlich, widersprüchlich und manchmal einfach absurd.', bg: '#050505', fg: '#fafbff', sub: '#ea59e7', num: '#ea59e7', acc: '#ea59e7', accFg: '#050505', cover: '950daef7da269b4c81d9efeeb2b76cde.jpg',
-        facts: [['600K+', 'erreichte Personen pro Reel, mehrmals'], ['1', 'Werbespot für Brimi']],
+        facts: [['600K+', 'erreichte Personen pro Reel, mehrmals']],
         lead: 'Er schlüpft immer wieder in andere Rollen und unterhält das ganze Land.',
         text: 'Wir filmen, beraten, schreiben Skripte und helfen seine Figuren weiterzuentwickeln. Für Brimi und weitere Südtiroler Kunden haben wir verschiedene Werbespots umgesetzt.',
         tags: ['Creative Direction', 'Scripting', 'Content Production', 'Werbespot'],
@@ -323,7 +326,7 @@ class Component extends DCLogic {
         text: '',
         tags: ['Interviews', 'Reels', 'Gesundheitskommunikation'],
         links: [],
-        side: ['35fe0f8d7520b8203ecac24e7f75faa2.jpg', 'Krankenhaus St. Josef'],
+        rowCenter: true,
         player: null,
         pieces: [['v', '694b4d82a9c69a949b6d9d6dc56aa330.mp4', '5f44cea198032654902f391b64c436fa.jpg', 'Augenvorsorge?', 'Augenheilkunde'], ['v', 'e491566cc80bd93163d6e9f58ff5d49d.mp4', '293fe438ac961ccd77220c1e61a576c2.jpg', 'Allergien: Die Fakten', 'Vortrag Allergien'], ['v', '6e3e89f22295b8b7b3ec4da2c1722482.mp4', 'be8f50b580404ab4843e09ff94e21f20.jpg', 'Alex-Test?', 'Vortrag Allergien'], ['v', 'a78e182211354f7c1400d5cbf02976fd.mp4', '1f89e887569da37c1612c64abee20c6c.jpg', 'Augen lasern?', 'Augenheilkunde'], ['v', 'a532a50058a3dc83059aac2260d6881c.mp4', 'bcf5d657d310d794474da761353ca2a4.jpg', 'Stall in der Stadt?', 'Vortrag Allergien']],
         quote: null },
@@ -334,7 +337,7 @@ class Component extends DCLogic {
         tags: ['Eigenes Format', 'Podcast', 'Video', 'Reels'],
         links: [['Auf Spotify anhören', SP_BZ], ['Auf YouTube ansehen', YT_BZ]],
         eps: [['🎙️', 'Dorothea Wierer', '', 'https://open.spotify.com/episode/0Or7ReudpFCljFC8Hu3e1M?si=2745510aa6ce433d'], ['🎙️', 'Bischof Ivo Muser', '', 'https://open.spotify.com/episode/7nnh89a76tCScHNB691YHy?si=12fe1059633b4415'], ['🎙️', 'Laura Margesin', '', 'https://open.spotify.com/episode/2k7gOClIegmWtsebvPJTGS?si=ac78f12ad33c49ba'], ['🎙️', 'Alex Schwazer', '', 'https://open.spotify.com/episode/60nnpKhPTyS0YSUT68GalP?si=b0de68f04e4c423d'], ['🎙️', 'Barbara Prantl', '', 'https://open.spotify.com/episode/6f570pLEopbiyx0EjTsUsD?si=d16bd2099c334c57']], epsUrl: SP_BZ,
-        invite: { text: 'Lust auf Bernardi & Zischg? Ob Event, Sponsoring oder eine gemeinsame Idee: Sag uns, was du vorhast.', cta: 'Zusammenarbeit anfragen →' },
+        invite: { title: 'Lust auf Bernardi & Zischg?', text: 'Ob Event, Sponsoring oder eine gemeinsame Idee: Sag uns, was du vorhast.', cta: 'Zusammenarbeit anfragen →' },
         side: ['f9d36a8bec533fdac17a955f2d102155.jpg', 'Max und Sarah mit Giovanni Podini', 'Max und Sarah mit Unternehmer und Menschenfreund Giovanni Podini.'],
         player: null,
         pieces: [['v', '9c30a84486d77821821e9cfc4f87fa10.mp4', 'c234a6b0bbfbebe3726280c2d240d250.jpg', 'Reel', 'Bernardi & Zischg'], ['v', 'a7919648b041c55dcca18f0e6ba0a0f7.mp4', '0bac56bd0a73b877a8eaa203a0e876f4.jpg', 'Eva Klotz', 'zu Gast'], ['v', '98b79daee161b33cdbc6416e11d26a64.mp4', 'f7adef6241009a519a5e046324399971.jpg', 'Reel', 'Bernardi & Zischg'], ['v', '041010a99801599b9c12ffeed58ea3fe.mp4', '9df07dfaae9239d15d477709233dcc86.jpg', 'Reel', 'Bernardi & Zischg']],
@@ -374,6 +377,8 @@ class Component extends DCLogic {
       hasHeroText: !!f.heroText, heroText: f.heroText || '',
       coverCrop: !!f.coverRatio, coverNatural: !f.coverRatio, coverRatio: f.coverRatio || '1 / 1',
       hasInvite: !!f.invite, invite: f.invite ? f.invite.text : '', inviteCta: f.invite ? f.invite.cta : '',
+      inviteTitle: f.invite ? f.invite.title : '',
+      rowPad: f.rowCenter ? '48px 40px 44px' : '64px 40px 56px', rowMax: f.rowCenter ? '820px' : 'none', rowAlign: f.rowCenter ? 'center' : 'flex-start', rowItems: f.rowCenter ? 'center' : 'stretch', rowTA: f.rowCenter ? 'center' : 'left',
       reelsTitle: f.reelsTitle || 'Was daraus entstanden ist.',
       hasExtra: !!f.extra, extraLabel: f.extra ? f.extra.label : '', extraTitle: f.extra ? f.extra.title : '',
       extras: f.extra ? f.extra.items.map((x) => ({ title: x.title, text: x.text, url: x.url, linkLabel: x.linkLabel, img: B + x.img, video: x.video ? B + x.video : '', isVideo: !!x.video, isImg: !x.video, ratio: x.ratio })) : [],
